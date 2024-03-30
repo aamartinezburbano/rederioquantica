@@ -1,0 +1,41 @@
+/* ///////////////////////////////////////////////
+   Useful CSSs
+     font-size: 12 px;
+     padding-left: 10px;
+     padding-right: 10px;
+     padding-bottom: 2px;
+     palette(window)
+   /////////////////////////////////////////////// */
+
+/* ///////////////////////////////////////////////
+   PyQt Widgets
+   /////////////////////////////////////////////// */
+
+QStatusBar{
+  color: rgba(255.000, 255.000, 255.000, 1.000);
+  background-color: rgba(0.000, 122.000, 204.000, 1.000);
+  border-top: 1px solid rgba(0.000, 0.000, 0.000, 0.250);
+  /* 
+  max-height: 24px;
+  background-color: qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 rgba(25,25,25,127),stop:1 rgba(53,53,53,75));
+  color: palette(mid);
+  */
+}
+
+QDockWidget::title{
+  background-color: qlineargradient(x1:0,y1:1,x2:0,y2:0,stop:0 rgba(25,25,25,127),stop:1 rgba(53,53,53,75));
+  border: 1px solid rgba(25,25,25,75);
+  border-bottom: 2px solid rgba(25,25,25,75);
+}
+
+/* ///////////////////////////////////////////////
+   UI - topFrame + contents
+   /////////////////////////////////////////////// */
+
+#topFrame {
+  background-color: palette(dark);
+}
+
+#topFrame QLabel {
+  color: palette(text);
+}
