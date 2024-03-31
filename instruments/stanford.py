@@ -11,10 +11,11 @@ except:
 def isConfigured(func):
     def func_wrapper(self, *args, **kwargs):
         #print("SELF: {}\nFUNCTION: {}\nARGS: {}\nKWARGS: {}".format(self, func, args, kwargs))
-        if self.__configured:
+        if self._configured:
             return func(self, *args, **kwargs)
         else:
-            print(f"{self.__class__}: Not configured..")
+            logging.warning(f"{self.__class__.__name__}: Not configured..")
+            return -1
     return func_wrapper
 
 
@@ -82,25 +83,23 @@ class Stanford(object):
 
     def __init__(self, address = None):
         self._rm = visa.ResourceManager('@py')
-        self.__configured = False
+        self._configured = False
 
         if address is not None:
             self._address = address
             self.connect(address)
 
-        logging.info(f"{self.__class__.__name__}: started..")
+        logging.info("Stanford started..")
 
     def getGPIBdevices(self):
         resources = self._rm.list_resources("?*")
-        if resources == ():
-            return None
         return resources
 
     def isConnected(self):
-        return self.__configured
+        return self._configured
 
     def connect(self, address):
-        self.__configured = False
+        self._configured = False
         try:
             self._instr = self._rm.open_resource(address)
             self._instr.write("*CLS")
@@ -108,9 +107,10 @@ class Stanford(object):
             raise AttributeError("Could not open resource: {}".format(address))
 
         if ("Stanford Research Systems,DG645" in self._inst.query("*IDN?")):
-            self.__configured = True
+            logging.info("Connected to Stanford DG645.")
+            self._configured = True
         else:
-            print("ERROR. Wrong instrument. Not an Stanford DG645.")
+            logging.warning("Wrong instrument. Not an Stanford DG645.")
 
     @isConfigured
     def UserMode(self):

@@ -1,4 +1,5 @@
 import sys
+import copy
 import numpy as np
 import logging
 import datetime
@@ -12,9 +13,11 @@ from PyQt5 import QtCore, QtGui, QtWidgets, uic
 
 
 class Dummy(object):
+    __name__ = "Dummy"
+
     def __init__(self, classname=None):
         if classname is not None:
-            self.__class__.__name__ = classname
+            self.__name__ = classname
     
     def __getattribute__(self, name):
         #print(f"__getattribute__: {name!r}")
@@ -34,11 +37,14 @@ class Dummy(object):
         self.__dict__[name] = value
 
     def __dir__(self):
-        return self.__dict__
+        attrs = [i for i in self.__dict__.keys()]
+        attrs.pop(attrs.index("__name__"))
+        return attrs
+        #return self.__dict__
 
     def __repr__(self):
-        return f"<{self.__class__.__name__}>: {dir(self)}"
+        return f"<{self.__name__}>: {dir(self)}"
 
     def __str__(self):
-        return f"<{self.__class__.__name__}>: {dir(self)}"
+        return f"<{self.__name__}>: {dir(self)}"
     

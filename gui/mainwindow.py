@@ -81,9 +81,6 @@ class MainWindow(QtWidgets.QMainWindow):
         # BEGIN of SIDEBAR
         # ------------------------------------------------------------
 
-        #with open("gui/theme/style.qss", "r") as f:
-        #    self.setStyleSheet(f.read())
-
         # Create SideBar
         self.myApp.sideBar = ui_SideBar(self.sideBar)
 
@@ -96,11 +93,10 @@ class MainWindow(QtWidgets.QMainWindow):
         sideBarButton.toggled.connect( lambda : self.showCenterWidget(self.myApp.HomePanel) )
 
         # ILX
-        self.myApp.ILX = ui_ILX(self, "ILX")
-        self.stackedWidget.addWidget(self.myApp.ILX)
+        self.myApp.ILXPanel = ui_ILX(self, "ILX")
+        self.stackedWidget.addWidget(self.myApp.ILXPanel)
         sideBarButton = self.myApp.sideBar.addButton("ILX", "ILX", "ic_fluent_laser_tool_20_regular.svg", self.myApp.sideBar.iconColor, True, True, False)
-        sideBarButton.toggled.connect( lambda : self.showCenterWidget(self.myApp.ILX) )
-
+        sideBarButton.toggled.connect( lambda : self.showCenterWidget(self.myApp.ILXPanel) )
 
         # Stanford 1
         self.myApp.Stanford1Panel = ui_Stanford(self, "Stanford 1")
@@ -162,6 +158,7 @@ class MainWindow(QtWidgets.QMainWindow):
         # About Button
         aboutButton = self.myApp.sideBar.addButton("About", "About", "ic_fluent_info_48_regular.svg", self.myApp.sideBar.iconColor, False, False, False)
         aboutButton.clicked.connect(self.showAbout)
+        aboutButton.setShortcut("F12")
 
         # ------------------------------------------------------------
         # END of SIDEBAR
