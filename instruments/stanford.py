@@ -82,7 +82,7 @@ class Stanford(object):
     """
 
     def __init__(self, address = None):
-        self._rm = visa.ResourceManager('@py')
+        self._rm = visa.ResourceManager()
         self._configured = False
 
         if address is not None:

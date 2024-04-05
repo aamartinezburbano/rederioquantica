@@ -20,7 +20,7 @@ def isConfigured(func):
 
 class ILX_Lightwave:
     def __init__(self, address = None):
-        self._rm = visa.ResourceManager('@py')
+        self._rm = visa.ResourceManager()
         self._configured = False
 
         if address is not None:
@@ -44,7 +44,7 @@ class ILX_Lightwave:
         except:
             raise AttributeError("Could not open resource: {}".format(address))
 
-        if not ("ILX Lightwave,7900 System" in self._instr.query("*IDN?")):
+        if ("ILX Lightwave,7900 System" in self._instr.query("*IDN?")):
             self._configured = True
         else:
             logging.warning("Wrong instrument. Not an ILX Lightwave.")
