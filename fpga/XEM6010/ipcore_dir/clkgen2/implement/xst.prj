@@ -1,0 +1,2 @@
+vhdl work ../../clkgen2.vhd
+vhdl work ../example_design/clkgen2_exdes.vhd

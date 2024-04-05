@@ -1,0 +1,4 @@
+vhdl work "src/OK/okLibrary.vhd"
+vhdl work "src/SPAD/CONTADOR.vhd"
+vhdl work "src/ACQUISITION/ANTI_DIP_OPAL_KELLY.vhd"
+vhdl work "src/MAIN.vhd"

@@ -1,0 +1,8 @@
+INTSTYLE=ise
+INFILE=/home/felipe/Desktop/fpga/XEM6010/main.ncd
+OUTFILE=/home/felipe/Desktop/fpga/XEM6010/main.bit
+FAMILY=Spartan6
+PART=xc6slx150-2fgg484
+WORKINGDIR=/home/felipe/Desktop/fpga/XEM6010
+LICENSE=ISE
+USER_INFO=_
