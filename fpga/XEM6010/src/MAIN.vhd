@@ -31,15 +31,6 @@ end main;
 
 architecture Behavioral of main is
 
-    component clkgen
-        port(
-            CLK_IN100   : in  std_logic;
-            CLK_OUT250  : out std_logic;
-            RESET       : in  std_logic;
-            LOCKED      : out std_logic
-        );
-    end component;
-
     component CONTADOR is
         port(
             LOCAL_CLOCK : in  STD_LOGIC;

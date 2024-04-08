@@ -5,7 +5,7 @@ Command Line: /opt/Xilinx/14.7/ISE_DS/ISE/bin/lin64/unwrapped/ngdbuild -intstyle
 ise -dd _ngo -sd src/OK -sd ipcore_dir -nt timestamp -uc xem6010.ucf -p
 xc6slx150-fgg484-2 main.ngc main.ngd
 
-Reading NGO file "/home/felipe/Desktop/fpga/XEM6010/main.ngc" ...
+Reading NGO file "/shared/github/fpga/XEM6010/main.ngc" ...
 Loading design module "src/OK/okTriggerIn.ngc"...
 Loading design module "src/OK/okWireOut.ngc"...
 Loading design module "src/OK/okWireIn.ngc"...
@@ -28,7 +28,7 @@ Done...
 
 INFO:NgdBuild:1222 - Setting CLKIN_PERIOD attribute associated with DCM instance
    OK/okHI/hi_dcm to 20.830000 ns based on the period specification (<TIMESPEC
-   "TS_okHostClk" = PERIOD "okHostClk" 20.83 ns HIGH 50%;> [xem6010.ucf(84)]).
+   "TS_okHostClk" = PERIOD "okHostClk" 20.83 ns HIGH 50%;> [xem6010.ucf(83)]).
 Checking expanded design ...
 WARNING:NgdBuild:443 - SFF primitive
    'OK/okHI/core0/core0/a0/pc0/read_strobe_flop' has unconnected output pin
@@ -48,10 +48,10 @@ NGDBUILD Design Results Summary:
   Number of errors:     0
   Number of warnings:   3
 
-Total memory usage is 402836 kilobytes
+Total memory usage is 403788 kilobytes
 
 Writing NGD file "main.ngd" ...
-Total REAL time to NGDBUILD completion:  2 sec
+Total REAL time to NGDBUILD completion:  3 sec
 Total CPU time to NGDBUILD completion:   2 sec
 
 Writing NGDBUILD log file "main.bld"...

@@ -5,14 +5,14 @@ Parameter TMPDIR set to xst/projnav.tmp
 
 
 Total REAL time to Xst completion: 0.00 secs
-Total CPU time to Xst completion: 0.04 secs
+Total CPU time to Xst completion: 0.08 secs
  
 --> 
 Parameter xsthdpdir set to xst
 
 
 Total REAL time to Xst completion: 0.00 secs
-Total CPU time to Xst completion: 0.04 secs
+Total CPU time to Xst completion: 0.08 secs
  
 --> 
 Reading design: main.prj
@@ -111,19 +111,19 @@ Cores Search Directories           : {"src/OK" "ipcore_dir"  }
 =========================================================================
 *                          HDL Parsing                                  *
 =========================================================================
-Parsing VHDL file "/home/felipe/Desktop/fpga/XEM6010/src/OK/okLibrary.vhd" into library work
+Parsing VHDL file "/shared/github/fpga/XEM6010/src/OK/okLibrary.vhd" into library work
 Parsing entity <okHost>.
 Parsing architecture <archHost> of entity <okhost>.
 Parsing entity <okWireOR>.
 Parsing architecture <archWireOR> of entity <okwireor>.
 Parsing package <FRONTPANEL>.
-Parsing VHDL file "/home/felipe/Desktop/fpga/XEM6010/src/SPAD/CONTADOR.vhd" into library work
+Parsing VHDL file "/shared/github/fpga/XEM6010/src/SPAD/CONTADOR.vhd" into library work
 Parsing entity <CONTADOR>.
 Parsing architecture <Behavioral> of entity <contador>.
-Parsing VHDL file "/home/felipe/Desktop/fpga/XEM6010/src/ACQUISITION/ANTI_DIP_OPAL_KELLY.vhd" into library work
+Parsing VHDL file "/shared/github/fpga/XEM6010/src/ACQUISITION/ANTI_DIP_OPAL_KELLY.vhd" into library work
 Parsing entity <ANTI_DIP_OPAL_KELLY>.
 Parsing architecture <Behavioral> of entity <anti_dip_opal_kelly>.
-Parsing VHDL file "/home/felipe/Desktop/fpga/XEM6010/src/MAIN.vhd" into library work
+Parsing VHDL file "/shared/github/fpga/XEM6010/src/MAIN.vhd" into library work
 Parsing entity <main>.
 Parsing architecture <Behavioral> of entity <main>.
 
@@ -138,7 +138,7 @@ Elaborating entity <CONTADOR> (architecture <Behavioral>) from library <work>.
 Elaborating entity <ANTI_DIP_OPAL_KELLY> (architecture <Behavioral>) with generics from library <work>.
 
 Elaborating entity <okHost> (architecture <archHost>) from library <work>.
-WARNING:HDLCompiler:89 - "/home/felipe/Desktop/fpga/XEM6010/src/OK/okLibrary.vhd" Line 40: <fdre> remains a black-box since it has no binding entity.
+WARNING:HDLCompiler:89 - "/shared/github/fpga/XEM6010/src/OK/okLibrary.vhd" Line 40: <fdre> remains a black-box since it has no binding entity.
 
 Elaborating entity <okWireOR> (architecture <archWireOR>) with generics from library <work>.
 
@@ -147,8 +147,8 @@ Elaborating entity <okWireOR> (architecture <archWireOR>) with generics from lib
 =========================================================================
 
 Synthesizing Unit <main>.
-    Related source file is "/home/felipe/Desktop/fpga/XEM6010/src/MAIN.vhd".
-INFO:Xst:3210 - "/home/felipe/Desktop/fpga/XEM6010/src/MAIN.vhd" line 183: Output port <RESET> of the instance <OK> is unconnected or connected to loadless signal.
+    Related source file is "/shared/github/fpga/XEM6010/src/MAIN.vhd".
+INFO:Xst:3210 - "/shared/github/fpga/XEM6010/src/MAIN.vhd" line 174: Output port <RESET> of the instance <OK> is unconnected or connected to loadless signal.
     Found 32-bit register for signal <PULSE_COUNTER_OK<1>>.
     Found 32-bit register for signal <PULSE_COUNTER_OK<2>>.
     Found 32-bit register for signal <PULSE_COUNTER_OK<3>>.
@@ -158,8 +158,8 @@ INFO:Xst:3210 - "/home/felipe/Desktop/fpga/XEM6010/src/MAIN.vhd" line 183: Outpu
     Found 32-bit register for signal <PULSE_COUNTER_OK<0>>.
     Found 28-bit adder for signal <COUNTER_SEG[27]_GND_4_o_add_8_OUT> created at line 1241.
     Found 8-bit adder for signal <LED_SEG[7]_GND_4_o_add_12_OUT> created at line 1241.
-    Found 1-bit tristate buffer for signal <i2c_sda> created at line 100
-    Found 1-bit tristate buffer for signal <i2c_scl> created at line 101
+    Found 1-bit tristate buffer for signal <i2c_sda> created at line 91
+    Found 1-bit tristate buffer for signal <i2c_scl> created at line 92
     Summary:
 	inferred   2 Adder/Subtractor(s).
 	inferred 165 D-type flip-flop(s).
@@ -167,25 +167,25 @@ INFO:Xst:3210 - "/home/felipe/Desktop/fpga/XEM6010/src/MAIN.vhd" line 183: Outpu
 Unit <main> synthesized.
 
 Synthesizing Unit <CONTADOR>.
-    Related source file is "/home/felipe/Desktop/fpga/XEM6010/src/SPAD/CONTADOR.vhd".
-    Found 32-bit register for signal <PULSE_COUNTER>.
+    Related source file is "/shared/github/fpga/XEM6010/src/SPAD/CONTADOR.vhd".
+    Found 32-bit register for signal <PULSE_COUNTER_REG>.
     Found 1-bit register for signal <PULSE_DELAY>.
-    Found 32-bit adder for signal <PULSE_COUNTER[31]_GND_7_o_add_0_OUT> created at line 1241.
+    Found 32-bit adder for signal <PULSE_COUNTER_COMB> created at line 1241.
     Summary:
 	inferred   1 Adder/Subtractor(s).
 	inferred  33 D-type flip-flop(s).
 Unit <CONTADOR> synthesized.
 
 Synthesizing Unit <ANTI_DIP_OPAL_KELLY>.
-    Related source file is "/home/felipe/Desktop/fpga/XEM6010/src/ACQUISITION/ANTI_DIP_OPAL_KELLY.vhd".
+    Related source file is "/shared/github/fpga/XEM6010/src/ACQUISITION/ANTI_DIP_OPAL_KELLY.vhd".
         N = 8
-INFO:Xst:3210 - "/home/felipe/Desktop/fpga/XEM6010/src/ACQUISITION/ANTI_DIP_OPAL_KELLY.vhd" line 94: Output port <ti_clk> of the instance <okHI> is unconnected or connected to loadless signal.
+INFO:Xst:3210 - "/shared/github/fpga/XEM6010/src/ACQUISITION/ANTI_DIP_OPAL_KELLY.vhd" line 94: Output port <ti_clk> of the instance <okHI> is unconnected or connected to loadless signal.
     Summary:
 	no macro.
 Unit <ANTI_DIP_OPAL_KELLY> synthesized.
 
 Synthesizing Unit <okHost>.
-    Related source file is "/home/felipe/Desktop/fpga/XEM6010/src/OK/okLibrary.vhd".
+    Related source file is "/shared/github/fpga/XEM6010/src/OK/okLibrary.vhd".
     Set property "IOB = TRUE" for instance <delays[0].fdrein0>.
     Set property "IOB = TRUE" for instance <delays[0].fdreout0>.
     Set property "IOB = TRUE" for instance <delays[0].fdreout1>.
@@ -239,7 +239,7 @@ Synthesizing Unit <okHost>.
 Unit <okHost> synthesized.
 
 Synthesizing Unit <okWireOR>.
-    Related source file is "/home/felipe/Desktop/fpga/XEM6010/src/OK/okLibrary.vhd".
+    Related source file is "/shared/github/fpga/XEM6010/src/OK/okLibrary.vhd".
         N = 8
     Summary:
 	no macro.
@@ -286,7 +286,7 @@ Loading core <TFIFO64x8a_64x8b> for timing and area information for instance <co
 Loading core <okCoreHarness> for timing and area information for instance <core0>.
 
 Synthesizing (advanced) Unit <CONTADOR>.
-The following registers are absorbed into counter <PULSE_COUNTER>: 1 register on signal <PULSE_COUNTER>.
+The following registers are absorbed into counter <PULSE_COUNTER_REG>: 1 register on signal <PULSE_COUNTER_REG>.
 Unit <CONTADOR> synthesized (advanced).
 
 Synthesizing (advanced) Unit <main>.
@@ -382,12 +382,12 @@ Primitive and Black Box Usage:
 # FlipFlops/Latches                : 1062
 #      FD                          : 141
 #      FDC                         : 57
-#      FDCE                        : 124
+#      FDCE                        : 252
 #      FDE                         : 219
 #      FDP                         : 32
 #      FDPE                        : 8
 #      FDR                         : 90
-#      FDRE                        : 382
+#      FDRE                        : 254
 #      FDS                         : 7
 #      FDSE                        : 2
 # RAMS                             : 17
@@ -570,16 +570,16 @@ Timing constraint: Default OFFSET IN BEFORE for Clock 'LOCAL_CLOCK'
 -------------------------------------------------------------------------
 Offset:              4.129ns (Levels of Logic = 2)
   Source:            SMA_INPUT<3> (PAD)
-  Destination:       gen_counters[3].pulse_counter_IDX/PULSE_COUNTER_0 (FF)
+  Destination:       gen_counters[3].pulse_counter_IDX/PULSE_COUNTER_REG_0 (FF)
   Destination Clock: LOCAL_CLOCK rising
 
-  Data Path: SMA_INPUT<3> to gen_counters[3].pulse_counter_IDX/PULSE_COUNTER_0
+  Data Path: SMA_INPUT<3> to gen_counters[3].pulse_counter_IDX/PULSE_COUNTER_REG_0
                                 Gate     Net
     Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
     ----------------------------------------  ------------
      IBUF:I->O             2   1.328   0.726  SMA_INPUT_3_IBUF (SMA_INPUT_3_IBUF)
      LUT2:I1->O           32   0.254   1.519  gen_counters[3].pulse_counter_IDX/PULSE_DELAY_PULSE_AND_1_o1 (gen_counters[3].pulse_counter_IDX/PULSE_DELAY_PULSE_AND_1_o)
-     FDRE:CE                   0.302          gen_counters[3].pulse_counter_IDX/PULSE_COUNTER_0
+     FDCE:CE                   0.302          gen_counters[3].pulse_counter_IDX/PULSE_COUNTER_REG_0
     ----------------------------------------
     Total                      4.129ns (1.884ns logic, 2.245ns route)
                                        (45.6% logic, 54.4% route)
@@ -700,13 +700,13 @@ hi_in<0>       |    8.689|         |         |         |
 =========================================================================
 
 
-Total REAL time to Xst completion: 5.00 secs
-Total CPU time to Xst completion: 4.99 secs
+Total REAL time to Xst completion: 7.00 secs
+Total CPU time to Xst completion: 5.51 secs
  
 --> 
 
 
-Total memory usage is 400068 kilobytes
+Total memory usage is 399248 kilobytes
 
 Number of errors   :    0 (   0 filtered)
 Number of warnings :    1 (   0 filtered)

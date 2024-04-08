@@ -1,8 +1,20 @@
 import ok
 
+import os
+import shutil
+
+from pathlib import Path
+
 class SetFPGA:
     def __init__(self):
-        return
+        folder = Path(__file__).parent
+        filename = folder / ".." / "XEM6010" / "main.bit"
+        if filename.is_file():
+            print(f"New main.bit!")
+            currentBit = Path(Path(__file__).parent / "main.bit")
+            if currentBit.is_file():
+                os.remove(currentBit)
+            shutil.move(filename, currentBit)
 
     def InitializeDevice(self):
         self.xem = ok.okCFrontPanel()

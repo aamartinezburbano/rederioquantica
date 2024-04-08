@@ -802,7 +802,7 @@ Slack (slowest paths):  5.138ns (requirement - (clock arrival + clock path + dat
     Y12.I                Tiopi                 1.557   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.868   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.190   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -858,7 +858,7 @@ Delay (fastest paths):  3.354ns (clock arrival + clock path + data path - uncert
     Y12.I                Tiopi                 0.763   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.262   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.122   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -922,7 +922,7 @@ Slack (setup path):     5.204ns (requirement - (data path - clock path - clock a
     AB3.I                Tiopi                 1.557   hi_in<7>
                                                        hi_in<7>
                                                        hi_in_7_IBUF
-                                                       ProtoComp90.IMUX.8
+                                                       ProtoComp88.IMUX.8
     SLICE_X27Y20.B4      net (fanout=14)       4.620   hi_in_7_IBUF
     SLICE_X27Y20.BMUX    Tilo                  0.337   OK/okHI/core0/core0/a0/valid
                                                        OK/okHI/core0/core0/hi_addr[3]_hi_addr[3]_OR_157_o1
@@ -947,7 +947,7 @@ Slack (setup path):     5.204ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -987,7 +987,7 @@ Slack (setup path):     5.273ns (requirement - (data path - clock path - clock a
     AB3.I                Tiopi                 1.557   hi_in<7>
                                                        hi_in<7>
                                                        hi_in_7_IBUF
-                                                       ProtoComp90.IMUX.8
+                                                       ProtoComp88.IMUX.8
     SLICE_X27Y20.B4      net (fanout=14)       4.620   hi_in_7_IBUF
     SLICE_X27Y20.BMUX    Tilo                  0.337   OK/okHI/core0/core0/a0/valid
                                                        OK/okHI/core0/core0/hi_addr[3]_hi_addr[3]_OR_157_o1
@@ -1012,7 +1012,7 @@ Slack (setup path):     5.273ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1052,7 +1052,7 @@ Slack (setup path):     5.314ns (requirement - (data path - clock path - clock a
     AB3.I                Tiopi                 1.557   hi_in<7>
                                                        hi_in<7>
                                                        hi_in_7_IBUF
-                                                       ProtoComp90.IMUX.8
+                                                       ProtoComp88.IMUX.8
     SLICE_X15Y33.D1      net (fanout=14)       5.147   hi_in_7_IBUF
     SLICE_X15Y33.D       Tilo                  0.259   OK/okHI/core0/core0/a0/edna_10
                                                        OK/okHI/core0/core0/reset_inv1
@@ -1070,7 +1070,7 @@ Slack (setup path):     5.314ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1114,7 +1114,7 @@ Slack (hold path):      9.262ns (requirement - (clock path + clock arrival + unc
     AB3.I                Tiopi                 0.763   hi_in<7>
                                                        hi_in<7>
                                                        hi_in_7_IBUF
-                                                       ProtoComp90.IMUX.8
+                                                       ProtoComp88.IMUX.8
     SLICE_X18Y18.D5      net (fanout=14)       1.985   hi_in_7_IBUF
     SLICE_X18Y18.D       Tilo                  0.156   OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_0
                                                        OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_01
@@ -1132,7 +1132,7 @@ Slack (hold path):      9.262ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1172,7 +1172,7 @@ Slack (hold path):      9.321ns (requirement - (clock path + clock arrival + unc
     AB3.I                Tiopi                 0.763   hi_in<7>
                                                        hi_in<7>
                                                        hi_in_7_IBUF
-                                                       ProtoComp90.IMUX.8
+                                                       ProtoComp88.IMUX.8
     SLICE_X18Y18.D5      net (fanout=14)       1.985   hi_in_7_IBUF
     SLICE_X18Y18.DMUX    Tilo                  0.191   OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_0
                                                        OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_30_o21
@@ -1190,7 +1190,7 @@ Slack (hold path):      9.321ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1230,7 +1230,7 @@ Slack (hold path):      9.327ns (requirement - (clock path + clock arrival + unc
     AB3.I                Tiopi                 0.763   hi_in<7>
                                                        hi_in<7>
                                                        hi_in_7_IBUF
-                                                       ProtoComp90.IMUX.8
+                                                       ProtoComp88.IMUX.8
     SLICE_X18Y18.D5      net (fanout=14)       1.985   hi_in_7_IBUF
     SLICE_X18Y18.DMUX    Tilo                  0.191   OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_0
                                                        OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_30_o21
@@ -1248,7 +1248,7 @@ Slack (hold path):      9.327ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1298,7 +1298,7 @@ Slack (setup path):     4.862ns (requirement - (data path - clock path - clock a
     Y3.I                 Tiopi                 1.557   hi_in<6>
                                                        hi_in<6>
                                                        hi_in_6_IBUF
-                                                       ProtoComp90.IMUX.7
+                                                       ProtoComp88.IMUX.7
     SLICE_X27Y20.B5      net (fanout=14)       4.962   hi_in_6_IBUF
     SLICE_X27Y20.BMUX    Tilo                  0.337   OK/okHI/core0/core0/a0/valid
                                                        OK/okHI/core0/core0/hi_addr[3]_hi_addr[3]_OR_157_o1
@@ -1323,7 +1323,7 @@ Slack (setup path):     4.862ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1363,7 +1363,7 @@ Slack (setup path):     4.931ns (requirement - (data path - clock path - clock a
     Y3.I                 Tiopi                 1.557   hi_in<6>
                                                        hi_in<6>
                                                        hi_in_6_IBUF
-                                                       ProtoComp90.IMUX.7
+                                                       ProtoComp88.IMUX.7
     SLICE_X27Y20.B5      net (fanout=14)       4.962   hi_in_6_IBUF
     SLICE_X27Y20.BMUX    Tilo                  0.337   OK/okHI/core0/core0/a0/valid
                                                        OK/okHI/core0/core0/hi_addr[3]_hi_addr[3]_OR_157_o1
@@ -1388,7 +1388,7 @@ Slack (setup path):     4.931ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1428,7 +1428,7 @@ Slack (setup path):     5.029ns (requirement - (data path - clock path - clock a
     Y3.I                 Tiopi                 1.557   hi_in<6>
                                                        hi_in<6>
                                                        hi_in_6_IBUF
-                                                       ProtoComp90.IMUX.7
+                                                       ProtoComp88.IMUX.7
     SLICE_X27Y20.B5      net (fanout=14)       4.962   hi_in_6_IBUF
     SLICE_X27Y20.BMUX    Tilo                  0.337   OK/okHI/core0/core0/a0/valid
                                                        OK/okHI/core0/core0/hi_addr[3]_hi_addr[3]_OR_157_o1
@@ -1453,7 +1453,7 @@ Slack (setup path):     5.029ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1497,7 +1497,7 @@ Slack (hold path):      9.460ns (requirement - (clock path + clock arrival + unc
     Y3.I                 Tiopi                 0.763   hi_in<6>
                                                        hi_in<6>
                                                        hi_in_6_IBUF
-                                                       ProtoComp90.IMUX.7
+                                                       ProtoComp88.IMUX.7
     SLICE_X18Y18.D2      net (fanout=14)       2.183   hi_in_6_IBUF
     SLICE_X18Y18.D       Tilo                  0.156   OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_0
                                                        OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_01
@@ -1515,7 +1515,7 @@ Slack (hold path):      9.460ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1555,7 +1555,7 @@ Slack (hold path):      9.499ns (requirement - (clock path + clock arrival + unc
     Y3.I                 Tiopi                 0.763   hi_in<6>
                                                        hi_in<6>
                                                        hi_in_6_IBUF
-                                                       ProtoComp90.IMUX.7
+                                                       ProtoComp88.IMUX.7
     SLICE_X31Y17.D6      net (fanout=14)       2.788   hi_in_6_IBUF
     SLICE_X31Y17.CLK     Tah         (-Th)    -0.215   OK/okHI/core0/core0/state_FSM_FFd2
                                                        OK/okHI/core0/core0/state_FSM_FFd2_rstpot
@@ -1571,7 +1571,7 @@ Slack (hold path):      9.499ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1611,7 +1611,7 @@ Slack (hold path):      9.519ns (requirement - (clock path + clock arrival + unc
     Y3.I                 Tiopi                 0.763   hi_in<6>
                                                        hi_in<6>
                                                        hi_in_6_IBUF
-                                                       ProtoComp90.IMUX.7
+                                                       ProtoComp88.IMUX.7
     SLICE_X18Y18.D2      net (fanout=14)       2.183   hi_in_6_IBUF
     SLICE_X18Y18.DMUX    Tilo                  0.191   OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_0
                                                        OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_30_o21
@@ -1629,7 +1629,7 @@ Slack (hold path):      9.519ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1679,7 +1679,7 @@ Slack (setup path):     5.263ns (requirement - (data path - clock path - clock a
     AB4.I                Tiopi                 1.557   hi_in<5>
                                                        hi_in<5>
                                                        hi_in_5_IBUF
-                                                       ProtoComp90.IMUX.6
+                                                       ProtoComp88.IMUX.6
     SLICE_X27Y20.B2      net (fanout=14)       4.561   hi_in_5_IBUF
     SLICE_X27Y20.BMUX    Tilo                  0.337   OK/okHI/core0/core0/a0/valid
                                                        OK/okHI/core0/core0/hi_addr[3]_hi_addr[3]_OR_157_o1
@@ -1704,7 +1704,7 @@ Slack (setup path):     5.263ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1744,7 +1744,7 @@ Slack (setup path):     5.332ns (requirement - (data path - clock path - clock a
     AB4.I                Tiopi                 1.557   hi_in<5>
                                                        hi_in<5>
                                                        hi_in_5_IBUF
-                                                       ProtoComp90.IMUX.6
+                                                       ProtoComp88.IMUX.6
     SLICE_X27Y20.B2      net (fanout=14)       4.561   hi_in_5_IBUF
     SLICE_X27Y20.BMUX    Tilo                  0.337   OK/okHI/core0/core0/a0/valid
                                                        OK/okHI/core0/core0/hi_addr[3]_hi_addr[3]_OR_157_o1
@@ -1769,7 +1769,7 @@ Slack (setup path):     5.332ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1809,7 +1809,7 @@ Slack (setup path):     5.430ns (requirement - (data path - clock path - clock a
     AB4.I                Tiopi                 1.557   hi_in<5>
                                                        hi_in<5>
                                                        hi_in_5_IBUF
-                                                       ProtoComp90.IMUX.6
+                                                       ProtoComp88.IMUX.6
     SLICE_X27Y20.B2      net (fanout=14)       4.561   hi_in_5_IBUF
     SLICE_X27Y20.BMUX    Tilo                  0.337   OK/okHI/core0/core0/a0/valid
                                                        OK/okHI/core0/core0/hi_addr[3]_hi_addr[3]_OR_157_o1
@@ -1834,7 +1834,7 @@ Slack (setup path):     5.430ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1878,7 +1878,7 @@ Slack (hold path):      9.135ns (requirement - (clock path + clock arrival + unc
     AB4.I                Tiopi                 0.763   hi_in<5>
                                                        hi_in<5>
                                                        hi_in_5_IBUF
-                                                       ProtoComp90.IMUX.6
+                                                       ProtoComp88.IMUX.6
     SLICE_X31Y17.D5      net (fanout=14)       2.424   hi_in_5_IBUF
     SLICE_X31Y17.CLK     Tah         (-Th)    -0.215   OK/okHI/core0/core0/state_FSM_FFd2
                                                        OK/okHI/core0/core0/state_FSM_FFd2_rstpot
@@ -1894,7 +1894,7 @@ Slack (hold path):      9.135ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1934,7 +1934,7 @@ Slack (hold path):      9.169ns (requirement - (clock path + clock arrival + unc
     AB4.I                Tiopi                 0.763   hi_in<5>
                                                        hi_in<5>
                                                        hi_in_5_IBUF
-                                                       ProtoComp90.IMUX.6
+                                                       ProtoComp88.IMUX.6
     SLICE_X18Y18.D1      net (fanout=14)       1.892   hi_in_5_IBUF
     SLICE_X18Y18.D       Tilo                  0.156   OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_0
                                                        OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_01
@@ -1952,7 +1952,7 @@ Slack (hold path):      9.169ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -1992,7 +1992,7 @@ Slack (hold path):      9.202ns (requirement - (clock path + clock arrival + unc
     AB4.I                Tiopi                 0.763   hi_in<5>
                                                        hi_in<5>
                                                        hi_in_5_IBUF
-                                                       ProtoComp90.IMUX.6
+                                                       ProtoComp88.IMUX.6
     SLICE_X33Y17.A5      net (fanout=14)       2.547   hi_in_5_IBUF
     SLICE_X33Y17.CLK     Tah         (-Th)    -0.155   OK/okHI/core0/core0/state_FSM_FFd12
                                                        OK/okHI/core0/core0/state_FSM_FFd11_rstpot
@@ -2008,7 +2008,7 @@ Slack (hold path):      9.202ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2058,7 +2058,7 @@ Slack (setup path):     5.227ns (requirement - (data path - clock path - clock a
     AA4.I                Tiopi                 1.557   hi_in<4>
                                                        hi_in<4>
                                                        hi_in_4_IBUF
-                                                       ProtoComp90.IMUX.5
+                                                       ProtoComp88.IMUX.5
     SLICE_X27Y20.B3      net (fanout=14)       4.597   hi_in_4_IBUF
     SLICE_X27Y20.BMUX    Tilo                  0.337   OK/okHI/core0/core0/a0/valid
                                                        OK/okHI/core0/core0/hi_addr[3]_hi_addr[3]_OR_157_o1
@@ -2083,7 +2083,7 @@ Slack (setup path):     5.227ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2123,7 +2123,7 @@ Slack (setup path):     5.296ns (requirement - (data path - clock path - clock a
     AA4.I                Tiopi                 1.557   hi_in<4>
                                                        hi_in<4>
                                                        hi_in_4_IBUF
-                                                       ProtoComp90.IMUX.5
+                                                       ProtoComp88.IMUX.5
     SLICE_X27Y20.B3      net (fanout=14)       4.597   hi_in_4_IBUF
     SLICE_X27Y20.BMUX    Tilo                  0.337   OK/okHI/core0/core0/a0/valid
                                                        OK/okHI/core0/core0/hi_addr[3]_hi_addr[3]_OR_157_o1
@@ -2148,7 +2148,7 @@ Slack (setup path):     5.296ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2188,7 +2188,7 @@ Slack (setup path):     5.394ns (requirement - (data path - clock path - clock a
     AA4.I                Tiopi                 1.557   hi_in<4>
                                                        hi_in<4>
                                                        hi_in_4_IBUF
-                                                       ProtoComp90.IMUX.5
+                                                       ProtoComp88.IMUX.5
     SLICE_X27Y20.B3      net (fanout=14)       4.597   hi_in_4_IBUF
     SLICE_X27Y20.BMUX    Tilo                  0.337   OK/okHI/core0/core0/a0/valid
                                                        OK/okHI/core0/core0/hi_addr[3]_hi_addr[3]_OR_157_o1
@@ -2213,7 +2213,7 @@ Slack (setup path):     5.394ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2257,7 +2257,7 @@ Slack (hold path):      9.209ns (requirement - (clock path + clock arrival + unc
     AA4.I                Tiopi                 0.763   hi_in<4>
                                                        hi_in<4>
                                                        hi_in_4_IBUF
-                                                       ProtoComp90.IMUX.5
+                                                       ProtoComp88.IMUX.5
     SLICE_X18Y18.D3      net (fanout=14)       1.932   hi_in_4_IBUF
     SLICE_X18Y18.D       Tilo                  0.156   OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_0
                                                        OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_01
@@ -2275,7 +2275,7 @@ Slack (hold path):      9.209ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2315,7 +2315,7 @@ Slack (hold path):      9.226ns (requirement - (clock path + clock arrival + unc
     AA4.I                Tiopi                 0.763   hi_in<4>
                                                        hi_in<4>
                                                        hi_in_4_IBUF
-                                                       ProtoComp90.IMUX.5
+                                                       ProtoComp88.IMUX.5
     SLICE_X31Y17.D3      net (fanout=14)       2.515   hi_in_4_IBUF
     SLICE_X31Y17.CLK     Tah         (-Th)    -0.215   OK/okHI/core0/core0/state_FSM_FFd2
                                                        OK/okHI/core0/core0/state_FSM_FFd2_rstpot
@@ -2331,7 +2331,7 @@ Slack (hold path):      9.226ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2371,7 +2371,7 @@ Slack (hold path):      9.268ns (requirement - (clock path + clock arrival + unc
     AA4.I                Tiopi                 0.763   hi_in<4>
                                                        hi_in<4>
                                                        hi_in_4_IBUF
-                                                       ProtoComp90.IMUX.5
+                                                       ProtoComp88.IMUX.5
     SLICE_X18Y18.D3      net (fanout=14)       1.932   hi_in_4_IBUF
     SLICE_X18Y18.DMUX    Tilo                  0.191   OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_34_o_0
                                                        OK/okHI/core0/core0/hi_addr[3]_GND_2_o_equal_30_o21
@@ -2389,7 +2389,7 @@ Slack (hold path):      9.268ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2439,7 +2439,7 @@ Slack (setup path):     8.708ns (requirement - (data path - clock path - clock a
     AB8.I                Tiopi                 1.557   hi_in<3>
                                                        hi_in<3>
                                                        hi_in_3_IBUF
-                                                       ProtoComp90.IMUX.4
+                                                       ProtoComp88.IMUX.4
     SLICE_X31Y16.D2      net (fanout=1)        3.896   hi_in_3_IBUF
     SLICE_X31Y16.DMUX    Tilo                  0.337   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/hi_cmd<2>_01
@@ -2457,7 +2457,7 @@ Slack (setup path):     8.708ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2497,7 +2497,7 @@ Slack (setup path):     8.733ns (requirement - (data path - clock path - clock a
     AB8.I                Tiopi                 1.557   hi_in<3>
                                                        hi_in<3>
                                                        hi_in_3_IBUF
-                                                       ProtoComp90.IMUX.4
+                                                       ProtoComp88.IMUX.4
     SLICE_X31Y16.D2      net (fanout=1)        3.896   hi_in_3_IBUF
     SLICE_X31Y16.DMUX    Tilo                  0.337   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/hi_cmd<2>_01
@@ -2515,7 +2515,7 @@ Slack (setup path):     8.733ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2555,7 +2555,7 @@ Slack (setup path):     9.182ns (requirement - (data path - clock path - clock a
     AB8.I                Tiopi                 1.557   hi_in<3>
                                                        hi_in<3>
                                                        hi_in_3_IBUF
-                                                       ProtoComp90.IMUX.4
+                                                       ProtoComp88.IMUX.4
     SLICE_X31Y16.D2      net (fanout=1)        3.896   hi_in_3_IBUF
     SLICE_X31Y16.D       Tilo                  0.259   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/hi_cmd<2>_21
@@ -2573,7 +2573,7 @@ Slack (setup path):     9.182ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2617,7 +2617,7 @@ Slack (hold path):      7.959ns (requirement - (clock path + clock arrival + unc
     AB8.I                Tiopi                 0.763   hi_in<3>
                                                        hi_in<3>
                                                        hi_in_3_IBUF
-                                                       ProtoComp90.IMUX.4
+                                                       ProtoComp88.IMUX.4
     SLICE_X31Y16.D2      net (fanout=1)        1.931   hi_in_3_IBUF
     SLICE_X31Y16.D       Tilo                  0.156   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/hi_cmd<2>_21
@@ -2635,7 +2635,7 @@ Slack (hold path):      7.959ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2675,7 +2675,7 @@ Slack (hold path):      7.968ns (requirement - (clock path + clock arrival + unc
     AB8.I                Tiopi                 0.763   hi_in<3>
                                                        hi_in<3>
                                                        hi_in_3_IBUF
-                                                       ProtoComp90.IMUX.4
+                                                       ProtoComp88.IMUX.4
     SLICE_X31Y16.D2      net (fanout=1)        1.931   hi_in_3_IBUF
     SLICE_X31Y16.D       Tilo                  0.156   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/hi_cmd<2>_21
@@ -2693,7 +2693,7 @@ Slack (hold path):      7.968ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2733,7 +2733,7 @@ Slack (hold path):      8.070ns (requirement - (clock path + clock arrival + unc
     AB8.I                Tiopi                 0.763   hi_in<3>
                                                        hi_in<3>
                                                        hi_in_3_IBUF
-                                                       ProtoComp90.IMUX.4
+                                                       ProtoComp88.IMUX.4
     SLICE_X31Y16.D2      net (fanout=1)        1.931   hi_in_3_IBUF
     SLICE_X31Y16.DMUX    Tilo                  0.203   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/hi_cmd<2>_01
@@ -2751,7 +2751,7 @@ Slack (hold path):      8.070ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2801,7 +2801,7 @@ Slack (setup path):     8.840ns (requirement - (data path - clock path - clock a
     AB7.I                Tiopi                 1.557   hi_in<2>
                                                        hi_in<2>
                                                        hi_in_2_IBUF
-                                                       ProtoComp90.IMUX.3
+                                                       ProtoComp88.IMUX.3
     SLICE_X31Y16.C3      net (fanout=2)        3.894   hi_in_2_IBUF
     SLICE_X31Y16.CMUX    Tilo                  0.337   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd17-In2
@@ -2823,7 +2823,7 @@ Slack (setup path):     8.840ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2863,7 +2863,7 @@ Slack (setup path):     9.435ns (requirement - (data path - clock path - clock a
     AB7.I                Tiopi                 1.557   hi_in<2>
                                                        hi_in<2>
                                                        hi_in_2_IBUF
-                                                       ProtoComp90.IMUX.3
+                                                       ProtoComp88.IMUX.3
     SLICE_X31Y16.C3      net (fanout=2)        3.894   hi_in_2_IBUF
     SLICE_X31Y16.C       Tilo                  0.259   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd16-In11
@@ -2881,7 +2881,7 @@ Slack (setup path):     9.435ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2921,7 +2921,7 @@ Slack (setup path):     9.675ns (requirement - (data path - clock path - clock a
     AB7.I                Tiopi                 1.557   hi_in<2>
                                                        hi_in<2>
                                                        hi_in_2_IBUF
-                                                       ProtoComp90.IMUX.3
+                                                       ProtoComp88.IMUX.3
     SLICE_X31Y16.B4      net (fanout=2)        3.659   hi_in_2_IBUF
     SLICE_X31Y16.B       Tilo                  0.259   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd14-In11
@@ -2939,7 +2939,7 @@ Slack (setup path):     9.675ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -2983,7 +2983,7 @@ Slack (hold path):      7.689ns (requirement - (clock path + clock arrival + unc
     AB7.I                Tiopi                 0.763   hi_in<2>
                                                        hi_in<2>
                                                        hi_in_2_IBUF
-                                                       ProtoComp90.IMUX.3
+                                                       ProtoComp88.IMUX.3
     SLICE_X31Y16.B4      net (fanout=2)        1.778   hi_in_2_IBUF
     SLICE_X31Y16.CLK     Tah         (-Th)    -0.215   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd14-In11
@@ -2999,7 +2999,7 @@ Slack (hold path):      7.689ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3039,7 +3039,7 @@ Slack (hold path):      7.848ns (requirement - (clock path + clock arrival + unc
     AB7.I                Tiopi                 0.763   hi_in<2>
                                                        hi_in<2>
                                                        hi_in_2_IBUF
-                                                       ProtoComp90.IMUX.3
+                                                       ProtoComp88.IMUX.3
     SLICE_X31Y16.C3      net (fanout=2)        1.937   hi_in_2_IBUF
     SLICE_X31Y16.CLK     Tah         (-Th)    -0.215   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd16-In11
@@ -3055,7 +3055,7 @@ Slack (hold path):      7.848ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3095,7 +3095,7 @@ Slack (hold path):      7.910ns (requirement - (clock path + clock arrival + unc
     AB7.I                Tiopi                 0.763   hi_in<2>
                                                        hi_in<2>
                                                        hi_in_2_IBUF
-                                                       ProtoComp90.IMUX.3
+                                                       ProtoComp88.IMUX.3
     SLICE_X31Y16.B4      net (fanout=2)        1.778   hi_in_2_IBUF
     SLICE_X31Y16.B       Tilo                  0.156   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd14-In11
@@ -3113,7 +3113,7 @@ Slack (hold path):      7.910ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3163,7 +3163,7 @@ Slack (setup path):     4.723ns (requirement - (data path - clock path - clock a
     AB20.I               Tiopi                 1.557   hi_in<1>
                                                        hi_in<1>
                                                        hi_in_1_IBUF
-                                                       ProtoComp90.IMUX.2
+                                                       ProtoComp88.IMUX.2
     SLICE_X31Y16.C1      net (fanout=2)        8.011   hi_in_1_IBUF
     SLICE_X31Y16.CMUX    Tilo                  0.337   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd17-In2
@@ -3185,7 +3185,7 @@ Slack (setup path):     4.723ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3225,7 +3225,7 @@ Slack (setup path):     5.318ns (requirement - (data path - clock path - clock a
     AB20.I               Tiopi                 1.557   hi_in<1>
                                                        hi_in<1>
                                                        hi_in_1_IBUF
-                                                       ProtoComp90.IMUX.2
+                                                       ProtoComp88.IMUX.2
     SLICE_X31Y16.C1      net (fanout=2)        8.011   hi_in_1_IBUF
     SLICE_X31Y16.C       Tilo                  0.259   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd16-In11
@@ -3243,7 +3243,7 @@ Slack (setup path):     5.318ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3283,7 +3283,7 @@ Slack (setup path):     5.473ns (requirement - (data path - clock path - clock a
     AB20.I               Tiopi                 1.557   hi_in<1>
                                                        hi_in<1>
                                                        hi_in_1_IBUF
-                                                       ProtoComp90.IMUX.2
+                                                       ProtoComp88.IMUX.2
     SLICE_X31Y16.B3      net (fanout=2)        7.861   hi_in_1_IBUF
     SLICE_X31Y16.B       Tilo                  0.259   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd14-In11
@@ -3301,7 +3301,7 @@ Slack (setup path):     5.473ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3345,7 +3345,7 @@ Slack (hold path):      10.284ns (requirement - (clock path + clock arrival + un
     AB20.I               Tiopi                 0.763   hi_in<1>
                                                        hi_in<1>
                                                        hi_in_1_IBUF
-                                                       ProtoComp90.IMUX.2
+                                                       ProtoComp88.IMUX.2
     SLICE_X31Y16.B3      net (fanout=2)        4.373   hi_in_1_IBUF
     SLICE_X31Y16.CLK     Tah         (-Th)    -0.215   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd14-In11
@@ -3361,7 +3361,7 @@ Slack (hold path):      10.284ns (requirement - (clock path + clock arrival + un
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3401,7 +3401,7 @@ Slack (hold path):      10.372ns (requirement - (clock path + clock arrival + un
     AB20.I               Tiopi                 0.763   hi_in<1>
                                                        hi_in<1>
                                                        hi_in_1_IBUF
-                                                       ProtoComp90.IMUX.2
+                                                       ProtoComp88.IMUX.2
     SLICE_X31Y16.C1      net (fanout=2)        4.461   hi_in_1_IBUF
     SLICE_X31Y16.CLK     Tah         (-Th)    -0.215   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd16-In11
@@ -3417,7 +3417,7 @@ Slack (hold path):      10.372ns (requirement - (clock path + clock arrival + un
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3457,7 +3457,7 @@ Slack (hold path):      10.505ns (requirement - (clock path + clock arrival + un
     AB20.I               Tiopi                 0.763   hi_in<1>
                                                        hi_in<1>
                                                        hi_in_1_IBUF
-                                                       ProtoComp90.IMUX.2
+                                                       ProtoComp88.IMUX.2
     SLICE_X31Y16.B3      net (fanout=2)        4.373   hi_in_1_IBUF
     SLICE_X31Y16.B       Tilo                  0.156   OK/okHI/core0/core0/state_FSM_FFd16
                                                        OK/okHI/core0/core0/state_FSM_FFd14-In11
@@ -3475,7 +3475,7 @@ Slack (hold path):      10.505ns (requirement - (clock path + clock arrival + un
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3525,13 +3525,13 @@ Slack (setup path):     1.995ns (requirement - (data path - clock path - clock a
     AB18.I               Tiopi                 1.557   hi_inout<3>
                                                        hi_inout<3>
                                                        OK/okHI/delays[3].iobf0/IBUF
-                                                       ProtoComp88.IMUX.3
+                                                       ProtoComp86.IMUX.3
     IODELAY_X27Y0.IDATAINnet (fanout=1)        0.153   OK/okHI/iobf0_hi_datain<3>
     IODELAY_X27Y0.DATAOUTTioddo_IDATAIN        7.632   OK/okHI/delays[3].iodelay_inst
                                                        OK/okHI/delays[3].iodelay_inst
     ILOGIC_X27Y0.DDLY    net (fanout=1)        0.007   OK/okHI/iodly0_datain<3>
     ILOGIC_X27Y0.CLK0    Tidockd               0.532   OK/okHI/hi_datain<3>
-                                                       ProtoComp92.D2OFFBYP_SRC.3
+                                                       ProtoComp90.D2OFFBYP_SRC.3
                                                        OK/okHI/delays[3].fdrein0
     -------------------------------------------------  ---------------------------
     Total                                      9.881ns (9.721ns logic, 0.160ns route)
@@ -3544,7 +3544,7 @@ Slack (setup path):     1.995ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3584,13 +3584,13 @@ Slack (setup path):     1.995ns (requirement - (data path - clock path - clock a
     AA18.I               Tiopi                 1.557   hi_inout<4>
                                                        hi_inout<4>
                                                        OK/okHI/delays[4].iobf0/IBUF
-                                                       ProtoComp88.IMUX.4
+                                                       ProtoComp86.IMUX.4
     IODELAY_X27Y1.IDATAINnet (fanout=1)        0.153   OK/okHI/iobf0_hi_datain<4>
     IODELAY_X27Y1.DATAOUTTioddo_IDATAIN        7.632   OK/okHI/delays[4].iodelay_inst
                                                        OK/okHI/delays[4].iodelay_inst
     ILOGIC_X27Y1.DDLY    net (fanout=1)        0.007   OK/okHI/iodly0_datain<4>
     ILOGIC_X27Y1.CLK0    Tidockd               0.532   OK/okHI/hi_datain<4>
-                                                       ProtoComp92.D2OFFBYP_SRC.4
+                                                       ProtoComp90.D2OFFBYP_SRC.4
                                                        OK/okHI/delays[4].fdrein0
     -------------------------------------------------  ---------------------------
     Total                                      9.881ns (9.721ns logic, 0.160ns route)
@@ -3603,7 +3603,7 @@ Slack (setup path):     1.995ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3643,13 +3643,13 @@ Slack (setup path):     2.050ns (requirement - (data path - clock path - clock a
     Y13.I                Tiopi                 1.557   hi_inout<2>
                                                        hi_inout<2>
                                                        OK/okHI/delays[2].iobf0/IBUF
-                                                       ProtoComp88.IMUX.2
+                                                       ProtoComp86.IMUX.2
     IODELAY_X19Y3.IDATAINnet (fanout=1)        0.095   OK/okHI/iobf0_hi_datain<2>
     IODELAY_X19Y3.DATAOUTTioddo_IDATAIN        7.632   OK/okHI/delays[2].iodelay_inst
                                                        OK/okHI/delays[2].iodelay_inst
     ILOGIC_X19Y3.DDLY    net (fanout=1)        0.007   OK/okHI/iodly0_datain<2>
     ILOGIC_X19Y3.CLK0    Tidockd               0.532   OK/okHI/hi_datain<2>
-                                                       ProtoComp92.D2OFFBYP_SRC.2
+                                                       ProtoComp90.D2OFFBYP_SRC.2
                                                        OK/okHI/delays[2].fdrein0
     -------------------------------------------------  ---------------------------
     Total                                      9.823ns (9.721ns logic, 0.102ns route)
@@ -3662,7 +3662,7 @@ Slack (setup path):     2.050ns (requirement - (data path - clock path - clock a
     Y12.I                Tiopi                 1.344   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.476   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.179   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3706,13 +3706,13 @@ Slack (hold path):      1.080ns (requirement - (clock path + clock arrival + unc
     AB6.I                Tiopi                 0.763   hi_inout<11>
                                                        hi_inout<11>
                                                        OK/okHI/delays[11].iobf0/IBUF
-                                                       ProtoComp88.IMUX.12
+                                                       ProtoComp86.IMUX.12
     IODELAY_X9Y2.IDATAIN net (fanout=1)        0.091   OK/okHI/iobf0_hi_datain<11>
     IODELAY_X9Y2.DATAOUT Tioddo_IDATAIN        2.181   OK/okHI/delays[11].iodelay_inst
                                                        OK/okHI/delays[11].iodelay_inst
     ILOGIC_X9Y2.DDLY     net (fanout=1)        0.005   OK/okHI/iodly0_datain<11>
     ILOGIC_X9Y2.CLK0     Tiockdd     (-Th)    -0.136   OK/okHI/hi_datain<11>
-                                                       ProtoComp92.D2OFFBYP_SRC.11
+                                                       ProtoComp90.D2OFFBYP_SRC.11
                                                        OK/okHI/delays[11].fdrein0
     -------------------------------------------------  ---------------------------
     Total                                      3.176ns (3.080ns logic, 0.096ns route)
@@ -3725,7 +3725,7 @@ Slack (hold path):      1.080ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3765,13 +3765,13 @@ Slack (hold path):      1.135ns (requirement - (clock path + clock arrival + unc
     AB2.I                Tiopi                 0.763   hi_inout<6>
                                                        hi_inout<6>
                                                        OK/okHI/delays[6].iobf0/IBUF
-                                                       ProtoComp88.IMUX.6
+                                                       ProtoComp86.IMUX.6
     IODELAY_X1Y0.IDATAIN net (fanout=1)        0.151   OK/okHI/iobf0_hi_datain<6>
     IODELAY_X1Y0.DATAOUT Tioddo_IDATAIN        2.181   OK/okHI/delays[6].iodelay_inst
                                                        OK/okHI/delays[6].iodelay_inst
     ILOGIC_X1Y0.DDLY     net (fanout=1)        0.005   OK/okHI/iodly0_datain<6>
     ILOGIC_X1Y0.CLK0     Tiockdd     (-Th)    -0.136   OK/okHI/hi_datain<6>
-                                                       ProtoComp92.D2OFFBYP_SRC.6
+                                                       ProtoComp90.D2OFFBYP_SRC.6
                                                        OK/okHI/delays[6].fdrein0
     -------------------------------------------------  ---------------------------
     Total                                      3.236ns (3.080ns logic, 0.156ns route)
@@ -3784,7 +3784,7 @@ Slack (hold path):      1.135ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3824,13 +3824,13 @@ Slack (hold path):      1.135ns (requirement - (clock path + clock arrival + unc
     AA2.I                Tiopi                 0.763   hi_inout<7>
                                                        hi_inout<7>
                                                        OK/okHI/delays[7].iobf0/IBUF
-                                                       ProtoComp88.IMUX.7
+                                                       ProtoComp86.IMUX.7
     IODELAY_X1Y1.IDATAIN net (fanout=1)        0.151   OK/okHI/iobf0_hi_datain<7>
     IODELAY_X1Y1.DATAOUT Tioddo_IDATAIN        2.181   OK/okHI/delays[7].iodelay_inst
                                                        OK/okHI/delays[7].iodelay_inst
     ILOGIC_X1Y1.DDLY     net (fanout=1)        0.005   OK/okHI/iodly0_datain<7>
     ILOGIC_X1Y1.CLK0     Tiockdd     (-Th)    -0.136   OK/okHI/hi_datain<7>
-                                                       ProtoComp92.D2OFFBYP_SRC.7
+                                                       ProtoComp90.D2OFFBYP_SRC.7
                                                        OK/okHI/delays[7].fdrein0
     -------------------------------------------------  ---------------------------
     Total                                      3.236ns (3.080ns logic, 0.156ns route)
@@ -3843,7 +3843,7 @@ Slack (hold path):      1.135ns (requirement - (clock path + clock arrival + unc
     Y12.I                Tiopi                 0.887   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.324   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.130   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3893,7 +3893,7 @@ Slack (slowest paths):  5.363ns (requirement - (clock arrival + clock path + dat
     Y12.I                Tiopi                 1.557   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.868   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.190   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3944,7 +3944,7 @@ Slack (slowest paths):  5.744ns (requirement - (clock arrival + clock path + dat
     Y12.I                Tiopi                 1.557   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.868   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.190   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -3998,7 +3998,7 @@ Slack (slowest paths):  5.363ns (requirement - (clock arrival + clock path + dat
     Y12.I                Tiopi                 1.557   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.868   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.190   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -4049,7 +4049,7 @@ Slack (slowest paths):  5.744ns (requirement - (clock arrival + clock path + dat
     Y12.I                Tiopi                 1.557   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.868   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.190   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -4103,7 +4103,7 @@ Slack (slowest paths):  5.409ns (requirement - (clock arrival + clock path + dat
     Y12.I                Tiopi                 1.557   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.868   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.190   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -4154,7 +4154,7 @@ Slack (slowest paths):  5.790ns (requirement - (clock arrival + clock path + dat
     Y12.I                Tiopi                 1.557   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        2.868   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.190   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -4211,7 +4211,7 @@ Delay (fastest paths):  2.834ns (clock arrival + clock path + data path - uncert
     Y12.I                Tiopi                 0.763   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.262   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.122   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -4261,7 +4261,7 @@ Delay (fastest paths):  2.726ns (clock arrival + clock path + data path - uncert
     Y12.I                Tiopi                 0.763   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.262   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.122   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -4314,7 +4314,7 @@ Delay (fastest paths):  2.834ns (clock arrival + clock path + data path - uncert
     Y12.I                Tiopi                 0.763   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.262   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.122   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -4364,7 +4364,7 @@ Delay (fastest paths):  2.726ns (clock arrival + clock path + data path - uncert
     Y12.I                Tiopi                 0.763   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.262   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.122   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -4417,7 +4417,7 @@ Delay (fastest paths):  2.834ns (clock arrival + clock path + data path - uncert
     Y12.I                Tiopi                 0.763   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.262   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.122   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -4467,7 +4467,7 @@ Delay (fastest paths):  2.726ns (clock arrival + clock path + data path - uncert
     Y12.I                Tiopi                 0.763   hi_in<0>
                                                        hi_in<0>
                                                        hi_in_0_IBUFG
-                                                       ProtoComp90.IMUX.1
+                                                       ProtoComp88.IMUX.1
     BUFIO2_X3Y1.I        net (fanout=5)        1.262   hi_in_0_IBUFG
     BUFIO2_X3Y1.DIVCLK   Tbufcko_DIVCLK        0.122   SP6_BUFIO_INSERT_ML_BUFIO2_0
                                                        SP6_BUFIO_INSERT_ML_BUFIO2_0
@@ -4723,7 +4723,7 @@ Design statistics:
 ------------------------------------Footnotes-----------------------------------
 1)  The minimum period statistic assumes all single cycle delays.
 
-Analysis completed Fri Apr  5 18:13:37 2024 
+Analysis completed Mon Apr  8 12:53:09 2024 
 --------------------------------------------------------------------------------
 
 Trace Settings:
