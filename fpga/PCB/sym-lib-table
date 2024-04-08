@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "BUF634A")(type "KiCad")(uri "${KIPRJMOD}/Components/BUF634AIDR.kicad_sym")(options "")(descr ""))
+)
