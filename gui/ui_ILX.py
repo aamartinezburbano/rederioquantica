@@ -81,7 +81,7 @@ class ui_ILX(QtWidgets.QWidget):
     # -------------------------------------------------------------------------
 
     def cmdConnectInstrument(self, checked:bool):
-        # clicked = self.sender()
+        # obj = self.sender()
         self.ledConnected.setState(False)
         self.setControlsState(False)
 
@@ -106,9 +106,10 @@ class ui_ILX(QtWidgets.QWidget):
         # clicked = self.sender()
         #print(f"Button Update Status clicked {checked}")
 
-        # Update GPIB list
+        # Last device selected...
         self.address = self._widgets.cbxDevices.currentText()
-        
+
+        # Update GPIB list        
         listDevices = self._instrument.getGPIBdevices()
         self._widgets.cbxDevices.clear()
         if len(listDevices) == 0:
@@ -169,8 +170,6 @@ class ui_ILX(QtWidgets.QWidget):
             obj["led"].setState(True)
         else:
             obj["led"].setState(False)
-
-
 
     def cmdPowerChanged(self, value:float):
         obj = self.sender()

@@ -24,10 +24,9 @@ class ILX_Lightwave:
         self._configured = False
 
         if address is not None:
-            self._address = address
             self.configure(address)
 
-        logging.info(f"ILX started..")
+        logging.info(f"{self.__class__.__name__}: ILX started..")
 
     def getGPIBdevices(self):
         resources = self._rm.list_resources()
@@ -46,8 +45,9 @@ class ILX_Lightwave:
 
         if ("ILX Lightwave,7900 System" in self._instr.query("*IDN?")):
             self._configured = True
+            logging.info(f"{self.__class__.__name__}: Connected to ILX Lightwave at {address}.")
         else:
-            logging.warning("Wrong instrument. Not an ILX Lightwave.")
+            logging.warning(f"{self.__class__.__name__}: Wrong instrument. Not an ILX Lightwave.")
 
     @isConfigured
     def UserMode(self):

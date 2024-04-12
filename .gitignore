@@ -4,6 +4,48 @@ dev/
 ### Specific files
 debug.log
 
+### Xilinx ISE
+fpga/**/*.bgn
+fpga/**/*.bld
+
+fpga/**/*.cmd_log
+
+fpga/**/*.debug
+fpga/**/*.drc
+
+fpga/**/*.html
+
+fpga/**/*.lso
+
+fpga/**/*.map
+fpga/**/*.mrp
+
+fpga/**/*.ncd
+fpga/**/*.ngc
+fpga/**/*.ngd
+fpga/**/*.ngm
+fpga/**/*.ngr
+
+fpga/**/*.pad
+fpga/**/*.par
+fpga/**/*.pcf
+fpga/**/*.ptwx
+
+fpga/**/*.stx
+fpga/**/*.syr
+
+fpga/**/*.twr
+fpga/**/*.twx
+
+fpga/**/*.unroutes
+fpga/**/*.ut
+
+fpga/**/*.xml
+fpga/**/*.xpi
+fpga/**/*.xrpt
+fpga/**/*.xst
+fpga/**/*.xwbt
+
 ### Python template
 # Byte-compiled / optimized / DLL files
 addons/__pycache__/

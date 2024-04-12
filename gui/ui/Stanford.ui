@@ -434,7 +434,7 @@
          </widget>
         </item>
         <item row="3" column="3">
-         <widget class="QLabel" name="label_59">
+         <widget class="QLabel" name="lblBurstFrequencyMult">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
             <horstretch>0</horstretch>
@@ -981,14 +981,17 @@
              <height>0</height>
             </size>
            </property>
+           <property name="currentIndex">
+            <number>1</number>
+           </property>
            <item>
             <property name="text">
-             <string>Positive</string>
+             <string>Negative</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string>Negative</string>
+             <string>Positive</string>
             </property>
            </item>
           </widget>
@@ -1264,14 +1267,17 @@
              <height>0</height>
             </size>
            </property>
+           <property name="currentIndex">
+            <number>1</number>
+           </property>
            <item>
             <property name="text">
-             <string>Positive</string>
+             <string>Negative</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string>Negative</string>
+             <string>Positive</string>
             </property>
            </item>
           </widget>
@@ -1732,14 +1738,17 @@
              <height>0</height>
             </size>
            </property>
+           <property name="currentIndex">
+            <number>1</number>
+           </property>
            <item>
             <property name="text">
-             <string>Positive</string>
+             <string>Negative</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string>Negative</string>
+             <string>Positive</string>
             </property>
            </item>
           </widget>
@@ -2236,14 +2245,17 @@
              <height>0</height>
             </size>
            </property>
+           <property name="currentIndex">
+            <number>1</number>
+           </property>
            <item>
             <property name="text">
-             <string>Positive</string>
+             <string>Negative</string>
             </property>
            </item>
            <item>
             <property name="text">
-             <string>Negative</string>
+             <string>Positive</string>
             </property>
            </item>
           </widget>

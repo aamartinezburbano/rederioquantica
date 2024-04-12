@@ -86,7 +86,6 @@ class Stanford(object):
         self._configured = False
 
         if address is not None:
-            self._address = address
             self.connect(address)
 
         logging.info("Stanford started..")
@@ -314,6 +313,16 @@ class Stanford(object):
         triggering is disabled. If i is 1 advanced triggering is enabled.
         """
         return bool(int(self._instr.query(f"ADVT?")))
+
+    @isConfigured
+    def setChannelDelayRelative(self, channel:Channels, relaviteTo:Channels, delay_ns):
+        """
+        Set (query) the delay for channel c {to t relative to channel d}.
+        Obs.: d is set to T0
+        """
+        channel = int(Channels(channel))
+        relaviteTo = int(Channels(relaviteTo))
+        self._instr.write(f"DLAY {channel},{relaviteTo},{delay_ns}e-9")
 
     @isConfigured
     def setChannelDelay(self, channel:Channels, delay_ns):
