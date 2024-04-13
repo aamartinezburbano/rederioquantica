@@ -1,5 +1,7 @@
 import logging
+import json
 
+from PyQt5.QtWidgets import QMessageBox
 from PyQt5 import QtCore, QtGui, QtWidgets, uic
 
 from core.containers import Dummy
@@ -18,6 +20,10 @@ class ui_ILX(QtWidgets.QWidget):
         uic.loadUi("gui/ui/ILX_2.ui", self)
 
         self.address = ""
+
+        # Connect Save and Load buttons
+        self.ILX_ButtonSave.clicked.connect(self.save_settings)
+        self.ILX_ButtonLoad.clicked.connect(self.load_settings)
 
         # Variables
         self.mapVariables()
@@ -195,4 +201,66 @@ class ui_ILX(QtWidgets.QWidget):
         obj.setValue(wavelength)
         logging.info(f"ILX: Channel {chan} set wavelength to {wavelength:7.2f} nm")
 
+    def save_settings(self):
+        settings = {
+            'channel1': {
+                'power': self.powerCh1.text(),
+                'wavelength': self.wlCh1.text(),
+            },
+            'channel2': {
+                'power': self.powerCh2.text(),
+                'wavelength': self.wlCh2.text(),
+            },
+            'channel3': {
+                'power': self.powerCh3.text(),
+                'wavelength': self.wlCh3.text(),
+            },
+            'channel4': {
+                'power': self.powerCh4.text(),
+                'wavelength': self.wlCh4.text(),
+            },
+            'channel5': {
+                'power': self.powerCh5.text(),
+                'wavelength': self.wlCh5.text(),
+            },
+            'channel6': {
+                'power': self.powerCh6.text(),
+                'wavelength': self.wlCh6.text(),
+            },
+            'channel7': {
+                'power': self.powerCh7.text(),
+                'wavelength': self.wlCh7.text(),
+            },
+            'channel8': {
+                'power': self.powerCh8.text(),
+                'wavelength': self.wlCh8.text(),
+            },
+        }
+        with open('settings_ILX1.json', 'w') as f:
+            json.dump(settings, f)
+        QMessageBox.information(self, 'Settings', 'Settings saved successfully!')
 
+    def load_settings(self):
+        try:
+            with open('settings_ILX1.json', 'r') as f:
+                settings = json.load(f)
+            self.powerCh1.setValue(float(settings['channel1']['power'].replace(',', '.')))
+            self.wlCh1.setValue(float(settings['channel1']['wavelength'].replace(',', '.')))
+            self.powerCh2.setValue(float(settings['channel2']['power'].replace(',', '.')))
+            self.wlCh2.setValue(float(settings['channel2']['wavelength'].replace(',', '.')))
+            self.powerCh3.setValue(float(settings['channel3']['power'].replace(',', '.')))
+            self.wlCh3.setValue(float(settings['channel3']['wavelength'].replace(',', '.')))
+            self.powerCh4.setValue(float(settings['channel4']['power'].replace(',', '.')))
+            self.wlCh4.setValue(float(settings['channel4']['wavelength'].replace(',', '.')))
+            self.powerCh5.setValue(float(settings['channel5']['power'].replace(',', '.')))
+            self.wlCh5.setValue(float(settings['channel5']['wavelength'].replace(',', '.')))
+            self.powerCh6.setValue(float(settings['channel6']['power'].replace(',', '.')))
+            self.wlCh6.setValue(float(settings['channel6']['wavelength'].replace(',', '.')))
+            self.powerCh7.setValue(float(settings['channel7']['power'].replace(',', '.')))
+            self.wlCh7.setValue(float(settings['channel7']['wavelength'].replace(',', '.')))
+            self.powerCh8.setValue(float(settings['channel8']['power'].replace(',', '.')))
+            self.wlCh8.setValue(float(settings['channel8']['wavelength'].replace(',', '.')))
+
+            QMessageBox.information(self, 'Settings', 'Settings loaded successfully!')
+        except Exception as e:
+            QMessageBox.critical(self, 'Error', f'Failed to load settings: {str(e)}')
