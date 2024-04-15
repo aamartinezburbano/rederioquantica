@@ -24,14 +24,10 @@ class ui_ILX(QtWidgets.QWidget):
         self.address = ""
 
         # QSettings - ~/.config/RRQ/ILX_Test.conf
-        self.settings = QSettings('RRQ', 'ILX_Test')
+        self.settings = QSettings()
         
         # Load settings
-        self.load_settings()
-
-        # Connect Save and Load buttons
-        self.ILX_ButtonSave.clicked.connect(self.save_settings)
-        self.ILX_ButtonLoad.clicked.connect(self.load_settings)
+        self.load_settings(True)
 
         # Variables
         self.mapVariables()
@@ -69,6 +65,8 @@ class ui_ILX(QtWidgets.QWidget):
         self._settings = QtCore.QSettings()
 
     def setupSignalsAndSlots(self):
+        self.ILX_ButtonSave.clicked.connect(self.save_settings)
+        self.ILX_ButtonLoad.clicked.connect(self.load_settings)
         self.btnConnect.clicked.connect(self.cmdConnectInstrument)
         self.btnUpdate.clicked.connect(self.cmdUpdateStatus)
         self.btnUpdate.setShortcut("F5")
@@ -220,7 +218,7 @@ class ui_ILX(QtWidgets.QWidget):
 
         QMessageBox.information(self, "Configurações", "Configurações salvas com sucesso!")
 
-    def load_settings(self):
+    def load_settings(self, hideMsg):
         # Map widgets
         self.mapVariables()
         # Load config for each channel
@@ -231,6 +229,6 @@ class ui_ILX(QtWidgets.QWidget):
             channel['power'].setValue(power_value)
             channel['wl'].setValue(wavelength_value)
         
-        if os.path.exists(self.settings.fileName()):
+        if not hideMsg and os.path.exists(self.settings.fileName()):
             QMessageBox.information(self, "Configurações", "Configurações carregadas com sucesso!")
             return
