@@ -4,6 +4,10 @@ dev/
 ### Specific files
 debug.log
 
+### PCB
+fpga/PCB/
+fpga/PCB_v3/
+
 ### Xilinx ISE
 fpga/**/*.bgn
 fpga/**/*.bld
