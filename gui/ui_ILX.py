@@ -2,11 +2,8 @@ import logging
 import json
 import os
 
-<<<<<<< HEAD
-=======
 from PyQt5.QtCore import QSettings
 from PyQt5.QtWidgets import QFileDialog, QMessageBox
->>>>>>> save_settings
 from PyQt5 import QtCore, QtGui, QtWidgets, uic
 
 from core.containers import Dummy
@@ -25,17 +22,7 @@ class ui_ILX(QtWidgets.QWidget):
         uic.loadUi("gui/ui/ILX.ui", self)
 
         self.address = ""
-<<<<<<< HEAD
-       
-=======
 
-        # QSettings - ~/.config/RRQ/Rede Rio Quântica.conf
-        self.settings = QSettings()
-        
-        # Load settings
-        self.apply_default_settings()
-
->>>>>>> save_settings
         # Variables
         self.mapVariables()
 
@@ -50,8 +37,7 @@ class ui_ILX(QtWidgets.QWidget):
         self.setControlsState(False)
 
         # Load settings
-        self.loadSettings(True)
-
+        self.apply_default_settings()
 
     def mapVariables(self):
         self.Ch1 = { "btnChOn": self.btn_Ch1On, "btnChOff": self.btn_Ch1Off, "led": self.led_Ch1, "power": self.powerCh1, "wl": self.wlCh1 }
@@ -76,13 +62,8 @@ class ui_ILX(QtWidgets.QWidget):
         self._settings = QtCore.QSettings()
 
     def setupSignalsAndSlots(self):
-<<<<<<< HEAD
-        self.ILX_ButtonSave.clicked.connect(self.saveSettings)
-        self.ILX_ButtonLoad.clicked.connect(self.loadSettings)
-=======
         self.btnSave.clicked.connect(self.save_settings)
         self.btnLoad.clicked.connect(self.load_settings)
->>>>>>> save_settings
         self.btnConnect.clicked.connect(self.cmdConnectInstrument)
         self.btnUpdate.clicked.connect(self.cmdUpdateStatus)
         self.btnUpdate.setShortcut("F5")
@@ -223,30 +204,6 @@ class ui_ILX(QtWidgets.QWidget):
         obj.setValue(wavelength)
         logging.info(f"ILX: Channel {chan} set wavelength to {wavelength:7.2f} nm")
 
-<<<<<<< HEAD
-    def saveSettings(self):
-        # Save config for each channel
-        for i in range(1, 9):
-            channel = getattr(self._widgets, f'Ch{i}')
-            self._settings.setValue(f'channel{i}/power', channel['power'].value())
-            self._settings.setValue(f'channel{i}/wavelength', channel['wl'].value())
-
-        QtWidgets.QMessageBox.information(self, "Configurações", "Configurações salvas com sucesso!")
-
-    def loadSettings(self, hideMsg):
-        # Load config for each channel
-        for i in range(1, 9):
-            channel = getattr(self._widgets, f'Ch{i}')
-            power_value = self._settings.value(f'channel{i}/power', defaultValue=0.0, type=float)
-            wavelength_value = self._settings.value(f'channel{i}/wavelength', defaultValue=1550.00, type=float)
-            channel['power'].setValue(power_value)
-            channel['wl'].setValue(wavelength_value)
-        
-        if not hideMsg and os.path.exists(self._settings.fileName()):
-            QtWidgets.QMessageBox.information(self, "Configurações", "Configurações carregadas com sucesso!")
-            return
-=======
-
     def apply_default_settings(self):
         self.mapVariables()  
         # Configure default values for each widget group
@@ -261,8 +218,6 @@ class ui_ILX(QtWidgets.QWidget):
                         widget.setText("")  # Default for LineEdit
                     elif isinstance(widget, QtWidgets.QRadioButton):
                         widget.setChecked(False)  # Deselect all RadioButtons
-
-
 
     def save_settings(self):
         # Allow user to choose location and file name to save settings
@@ -322,4 +277,3 @@ class ui_ILX(QtWidgets.QWidget):
                             widget.setChecked(checked)
         
         QMessageBox.information(self, "Settings", "Settings loaded successfully!")
->>>>>>> save_settings

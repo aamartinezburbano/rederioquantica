@@ -5,13 +5,13 @@
      behavior or data corruption.  It is strongly advised that
      users do not edit the contents of this file. -->
 <messages>
-<msg type="warning" file="HDLCompiler" num="1127" delta="old" >"/home/felipe/Desktop/fpgaNew/src/XEM6310/ok/Imp/okLibrary.vhd" Line 66: Assignment to <arg fmt="%s" index="1">nothc0</arg> ignored, since the identifier is never used
+<msg type="warning" file="HDLCompiler" num="1127" delta="old" >"/shared/github/fpga/src/XEM6310/ok/Imp/okLibrary.vhd" Line 66: Assignment to <arg fmt="%s" index="1">nothc0</arg> ignored, since the identifier is never used
 </msg>
 
-<msg type="warning" file="HDLCompiler" num="89" delta="old" >"/home/felipe/Desktop/fpgaNew/src/XEM6310/ok/Imp/okLibrary.vhd" Line 38: &lt;<arg fmt="%s" index="1">fdre</arg>&gt; remains a black-box since it has no binding entity.
+<msg type="warning" file="HDLCompiler" num="89" delta="old" >"/shared/github/fpga/src/XEM6310/ok/Imp/okLibrary.vhd" Line 38: &lt;<arg fmt="%s" index="1">fdre</arg>&gt; remains a black-box since it has no binding entity.
 </msg>
 
-<msg type="info" file="Xst" num="3210" delta="old" >&quot;<arg fmt="%s" index="1">/home/felipe/Desktop/fpgaNew/src/XEM6310/main.vhd</arg>&quot; line <arg fmt="%s" index="2">197</arg>: Output port &lt;<arg fmt="%s" index="3">RESET</arg>&gt; of the instance &lt;<arg fmt="%s" index="4">u_OPAL_KELLY_INTERFACE</arg>&gt; is unconnected or connected to loadless signal.
+<msg type="info" file="Xst" num="3210" delta="new" >&quot;<arg fmt="%s" index="1">/shared/github/fpga/src/XEM6310/main.vhd</arg>&quot; line <arg fmt="%s" index="2">197</arg>: Output port &lt;<arg fmt="%s" index="3">RESET</arg>&gt; of the instance &lt;<arg fmt="%s" index="4">u_OPAL_KELLY_INTERFACE</arg>&gt; is unconnected or connected to loadless signal.
 </msg>
 
 <msg type="warning" file="Xst" num="647" delta="old" >Input &lt;<arg fmt="%s" index="1">HOST_CLOCK</arg>&gt; is never used. This port will be preserved and left unconnected if it belongs to a top-level block or it belongs to a sub-block and the hierarchy of this sub-block is preserved.
