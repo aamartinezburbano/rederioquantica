@@ -64,6 +64,10 @@ class SetFPGA:
             logging.warning(f"Project folder {self._projectFolder.absolute()} does not exists..")
             raise FileNotFoundError(f"Project folder {self._projectFolder.absolute()} does not exists..")
 
+    def close(self):
+        if self.xem.IsOpen():
+            self.xem.close()
+
     def isOpen(self):
         return self.xem.IsOpen()
 
@@ -103,7 +107,7 @@ class SetFPGA:
             raise IOError("You must 'Configure' this class before running InitializeDevice..")
         else:
             if self.bitFile.is_file():
-                if self.xem.NoError != self.xem.ConfigureFPGA(self.bitFile):
+                if self.xem.NoError != self.xem.ConfigureFPGA(str(self.bitFile)):
                     logging.warning("FPGA configuration failed. Configuration file (.bit) not found. Make sure the file is in the specified directory.")
                     return False
         
@@ -116,14 +120,13 @@ class SetFPGA:
 
     def GetDeviceInfo(self):
         if self.xem.IsOpen():
-            return "" \
-                f"            Product: {self.devInfo.productName}" \
-                f"   Firmware version: {self.devInfo.deviceMajorVersion:d}.{self.devInfo.deviceMinorVersion:d}" \
-                f"      Serial Number: {self.devInfo.serialNumber}" \
-                f"          Device ID: {self.devInfo.deviceID}" \
-                f"          USB Speed: {self.devInfo.usbSpeed}" \
-                f"Front Panel Enabled: {self.devInfo.isFrontPanelEnabled}" \
-                ""
+            return  f"\n" \
+                    f"            Product: {self.devInfo.productName}\n" \
+                    f"   Firmware version: {self.devInfo.deviceMajorVersion:d}.{self.devInfo.deviceMinorVersion:d}\n" \
+                    f"      Serial Number: {self.devInfo.serialNumber}\n" \
+                    f"          Device ID: {self.devInfo.deviceID}\n" \
+                    f"          USB Speed: {self.devInfo.usbSpeed}\n" \
+                    f"Front Panel Enabled: {self.devInfo.isFrontPanelEnabled}\n"
 
     # 0x00 WireIn
     def SetDAC(self, value):

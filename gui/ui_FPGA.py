@@ -61,23 +61,33 @@ class ui_FPGA(QtWidgets.QWidget):
     # -------------------------------------------------------------------------
 
     def cmdConnectInstrument(self, checked:bool):
-        # obj = self.sender()
-        self.ledConnected.setState(False)
-        self.setControlsState(False)
-        self._timer.stop()
+        obj = self.sender()
+        if obj.text() == "&Connect":
+            self.ledConnected.setState(False)
+            self.setControlsState(False)
+            self._timer.stop()
 
-        self.model = self._widgets.cbFpgaModel.currentText()
-        if self._fpga.Configure(self.model):
-            self.fpga.ResetBoard()
+            self.model = self._widgets.cbFpgaModel.currentText()
+            if self._fpga.Configure(self.model):
+                self._fpga.ResetBoard()
 
-        if not self._fpga.isOpen():
-            QtWidgets.QMessageBox.critical(self, "Connect to FPGA",
-                                           f"<b>Could not connect to this FPGA {self.model}..</b><p>Check if the power source and the USB cable are connected.</p>", QtWidgets.QMessageBox.StandardButton.Ok, QtWidgets.QMessageBox.StandardButton.Ok)
+            if not self._fpga.isOpen():
+                QtWidgets.QMessageBox.critical(self, "Connect to FPGA",
+                    f"<b>Could not connect to this FPGA {self.model}..</b>" \
+                    f"<p>Check if the power source and the USB cable are connected.</p>",
+                    QtWidgets.QMessageBox.StandardButton.Ok, QtWidgets.QMessageBox.StandardButton.Ok)
+            else:
+                logging.info(f"FPGA connected {self.model}")
+                self.ledConnected.setState(True)
+                self.setControlsState(True)
+                self._timer.start(1000)
+                obj.setText("&Disconnect")
         else:
-            logging.info(f"FPGA connected {self.model}")
-            self.ledConnected.setState(True)
-            self.setControlsState(True)
-            self._timer.start(1000)
+            self.ledConnected.setState(False)
+            self.setControlsState(False)
+            self._timer.stop()
+            self._fpga.close()
+            obj.setText("&Connect")
 
     def cmdDacChanged(self, value:int):
         if self._fpga.isOpen():
@@ -88,7 +98,8 @@ class ui_FPGA(QtWidgets.QWidget):
     def slotGetCounts(self):
         if self._fpga.isOpen():
             c = self._fpga.GetCounts()
-            self.CountsA.setValue(c[0])
-            self.CountsB.setValue(c[1])
-            self.CountsC.setValue(c[2])
-            self.CountsD.setValue(c[3])
+            c = [str(i) for i in c]
+            self.CountsA.setText(c[0])
+            self.CountsB.setText(c[1])
+            self.CountsC.setText(c[2])
+            self.CountsD.setText(c[3])
