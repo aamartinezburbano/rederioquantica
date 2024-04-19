@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <report-views version="2.0" >
  <header>
-  <DateModified>2024-04-19T01:11:42</DateModified>
+  <DateModified>2024-04-19T13:06:16</DateModified>
   <ModuleName>main</ModuleName>
   <SummaryTimeStamp>Unknown</SummaryTimeStamp>
-  <SavedFilePath>/home/felipe/Desktop/fpgaNew/XEM6310/iseconfig/main.xreport</SavedFilePath>
-  <ImplementationReportsDirectory>/home/felipe/Desktop/fpgaNew/XEM6310/</ImplementationReportsDirectory>
+  <SavedFilePath>/shared/github/fpga/XEM6310/iseconfig/main.xreport</SavedFilePath>
+  <ImplementationReportsDirectory>/shared/github/fpga/XEM6310/</ImplementationReportsDirectory>
   <DateInitialized>2024-04-18T15:36:20</DateInitialized>
   <EnableMessageFiltering>false</EnableMessageFiltering>
  </header>
