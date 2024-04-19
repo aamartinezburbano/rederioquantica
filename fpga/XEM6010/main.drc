@@ -1,15 +1,17 @@
 Release 14.7 Drc P.20131013 (lin64)
 Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
 
-Mon Apr  8 12:53:13 2024
+Thu Apr 18 16:09:31 2024
 
 drc -z main.ncd main.pcf
 
 WARNING:PhysDesignRules:367 - The signal
-   <OK/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram_RAM1_RAMD_O> is
-   incomplete. The signal does not drive any load pins in the design.
+   <u_OPAL_KELLY_INTERFACE/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram
+   _RAM2_RAMD_O> is incomplete. The signal does not drive any load pins in the
+   design.
 WARNING:PhysDesignRules:367 - The signal
-   <OK/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram_RAM2_RAMD_O> is
-   incomplete. The signal does not drive any load pins in the design.
+   <u_OPAL_KELLY_INTERFACE/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram
+   _RAM1_RAMD_O> is incomplete. The signal does not drive any load pins in the
+   design.
 DRC detected 0 errors and 2 warnings.  Please see the previously displayed
 individual error or warning messages for more details.

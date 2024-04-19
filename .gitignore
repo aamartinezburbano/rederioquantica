@@ -9,6 +9,9 @@ fpga/PCB/
 fpga/PCB_v3/
 
 ### Xilinx ISE
+fpga/src/XEM6010/
+fpga/src/XEM6310/
+
 fpga/**/*.bgn
 fpga/**/*.bld
 

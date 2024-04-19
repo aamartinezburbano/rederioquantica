@@ -15,7 +15,7 @@ run
 -rtlview Yes
 -glob_opt AllClockNets
 -read_cores YES
--sd {"src/OK" "ipcore_dir"  }
+-sd {"../src/XEM6010/ok/Imp"  }
 -write_timing_constraints NO
 -cross_clock_analysis NO
 -hierarchy_separator /

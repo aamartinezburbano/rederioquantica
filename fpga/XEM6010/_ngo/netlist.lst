@@ -1,7 +1,7 @@
-/shared/github/fpga/XEM6010/main.ngc 1712591528
-src/OK/okTriggerIn.ngc 1709929479
-src/OK/okWireOut.ngc 1709929479
-src/OK/okWireIn.ngc 1709929479
-src/OK/okCoreHarness.ngc 1709929479
-src/OK/TFIFO64x8a_64x8b.ngc 1709929479
+/home/felipe/Desktop/fpgaNew/XEM6010/main.ngc 1713467304
+../src/XEM6010/ok/Imp/okTriggerIn.ngc 1704843380
+../src/XEM6010/ok/Imp/okWireIn.ngc 1704843380
+../src/XEM6010/ok/Imp/okWireOut.ngc 1704843380
+../src/XEM6010/ok/Imp/okCoreHarness.ngc 1704843380
+../src/XEM6010/ok/Imp/TFIFO64x8a_64x8b.ngc 1704843380
 OK

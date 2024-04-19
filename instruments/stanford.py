@@ -1,7 +1,11 @@
 import logging
 from enum import IntEnum
 
-import gpib_ctypes
+try:
+    import gpib_ctypes
+except:
+    pass
+
 try:
     import pyvisa as visa
 except:

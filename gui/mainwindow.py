@@ -15,6 +15,7 @@ from core.utils import SvgConverter
 from gui.ui_SideBar import ui_SideBar
 from gui.ui_Home import ui_Home
 from gui.ui_ILX import ui_ILX
+from gui.ui_FPGA import ui_FPGA
 from gui.ui_Stanford import ui_Stanford
 
 class MainWindow(QtWidgets.QMainWindow):
@@ -47,20 +48,16 @@ class MainWindow(QtWidgets.QMainWindow):
         self.setWindowIcon(SvgConverter("python.svg").getQIcon())
 
         # Setup
-        self.setupTheme()
         self.setupGUI()
         self.setupSignalsSlots()
         self.setupQSettings()
+        self.setupTheme()
 
         # Message Log
         logging.info("GUI initialized..")
 
         # Show Window
         self.show()
-
-
-    def setupTheme(self):
-        self.setupDarkMode()
 
 
     def setupGUI(self):
@@ -110,16 +107,17 @@ class MainWindow(QtWidgets.QMainWindow):
         sideBarButton = self.myApp.sideBar.addButton("Stanford 2", "Stanford 2", "ic_fluent_clock_toolbox_24_regular.svg", self.myApp.sideBar.iconColor, True, True, False)
         sideBarButton.toggled.connect( lambda : self.showCenterWidget(self.myApp.Stanford2Panel) )
 
+        # FPGA
+        self.myApp.FPGA = ui_FPGA(self, "FPGA")
+        self.stackedWidget.addWidget(self.myApp.FPGA)
+        sideBarButton = self.myApp.sideBar.addButton("FPGA", "FPGA", "ic_fluent_box_toolbox_24_regular.svg", self.myApp.sideBar.iconColor, True, True, False)
+        sideBarButton.toggled.connect( lambda : self.showCenterWidget(self.myApp.FPGA) )
 
-
-
-
-
-
-
-
-
-
+        # add more buttons
+        # add more buttons
+        # add more buttons
+        # add more buttons
+        # add more buttons
 
         # Spacer
         self.myApp.sideBar.addSpacer(-1) # Expanding
@@ -127,6 +125,7 @@ class MainWindow(QtWidgets.QMainWindow):
         # StyleSheet
         styleSheetButton = self.myApp.sideBar.addButton("DarkMode", "Switch between light and dark mode", "ic_fluent_dark_theme_24_regular.svg", self.myApp.sideBar.iconColor, False, True, False)
         styleSheetButton.clicked.connect( self.setupDarkMode )
+        self.darkModeButton = styleSheetButton
         
         # Spacer
         self.myApp.sideBar.addSpacer(20)
@@ -164,14 +163,6 @@ class MainWindow(QtWidgets.QMainWindow):
         # END of SIDEBAR
         # ------------------------------------------------------------
 
-        
-        
-
-
-
-
-
-
 
     def setupSignalsSlots(self):
         pass
@@ -180,11 +171,27 @@ class MainWindow(QtWidgets.QMainWindow):
     def setupQSettings(self):
         self._settings = QtCore.QSettings()
         self._settings.setValue("version", str(self.version))
+        if self._settings.value("theme", "light") == "light":
+            self._settings.setValue("theme", "light")
+            self.darkModeButton.setChecked(False)
+        else:
+            self._settings.setValue("theme", "dark")
+            self.darkModeButton.setChecked(True)
 
 
-    def setupDarkMode(self, state = False):
+    def setupTheme(self):
+        self.setupDarkMode()
+
+
+    def setupDarkMode(self, state = None):
         app = QtCore.QCoreApplication.instance()
         appPalette = QtGui.QPalette()
+
+        if state is None:
+            if self._settings.value("theme", "light") == "light":
+                state = False
+            else:
+                state = True
 
         if state:
             # base
@@ -212,6 +219,8 @@ class MainWindow(QtWidgets.QMainWindow):
             appPalette.setColor(QtGui.QPalette.Disabled, QtGui.QPalette.ButtonText, QtGui.QColor(127, 127, 127))
             appPalette.setColor(QtGui.QPalette.Disabled, QtGui.QPalette.Highlight, QtGui.QColor(80, 80, 80))
             appPalette.setColor(QtGui.QPalette.Disabled, QtGui.QPalette.HighlightedText, QtGui.QColor(127, 127, 127))
+            # set theme
+            self._settings.setValue("theme", "dark")
         else:
             # base
             appPalette.setColor(QtGui.QPalette.WindowText, QtGui.QColor(0, 0, 0))
@@ -238,6 +247,8 @@ class MainWindow(QtWidgets.QMainWindow):
             appPalette.setColor(QtGui.QPalette.Disabled, QtGui.QPalette.ButtonText, QtGui.QColor(115, 115, 115))
             appPalette.setColor(QtGui.QPalette.Disabled, QtGui.QPalette.Highlight, QtGui.QColor(190, 190, 190))
             appPalette.setColor(QtGui.QPalette.Disabled, QtGui.QPalette.HighlightedText, QtGui.QColor(115, 115, 115))
+            # set theme
+            self._settings.setValue("theme", "light")
 
         app.setPalette(appPalette)
         with open("gui/theme/style.qss", "r") as f:

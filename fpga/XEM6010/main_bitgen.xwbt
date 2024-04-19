@@ -1,8 +1,8 @@
 INTSTYLE=ise
-INFILE=/shared/github/fpga/XEM6010/main.ncd
-OUTFILE=/shared/github/fpga/XEM6010/main.bit
+INFILE=/home/felipe/Desktop/fpgaNew/XEM6010/main.ncd
+OUTFILE=/home/felipe/Desktop/fpgaNew/XEM6010/main.bit
 FAMILY=Spartan6
 PART=xc6slx150-2fgg484
-WORKINGDIR=/shared/github/fpga/XEM6010
+WORKINGDIR=/home/felipe/Desktop/fpgaNew/XEM6010
 LICENSE=ISE
 USER_INFO=_

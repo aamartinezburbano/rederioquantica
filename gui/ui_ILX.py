@@ -2,8 +2,6 @@ import logging
 import json
 import os
 
-from PyQt5.QtCore import QSettings
-from PyQt5.QtWidgets import QMessageBox
 from PyQt5 import QtCore, QtGui, QtWidgets, uic
 
 from core.containers import Dummy
@@ -22,13 +20,7 @@ class ui_ILX(QtWidgets.QWidget):
         uic.loadUi("gui/ui/ILX_2.ui", self)
 
         self.address = ""
-
-        # QSettings - ~/.config/RRQ/ILX_Test.conf
-        self.settings = QSettings()
-        
-        # Load settings
-        self.load_settings(True)
-
+       
         # Variables
         self.mapVariables()
 
@@ -41,6 +33,10 @@ class ui_ILX(QtWidgets.QWidget):
 
         # disable all controls
         self.setControlsState(False)
+
+        # Load settings
+        self.loadSettings(True)
+
 
     def mapVariables(self):
         self.Ch1 = { "btnChOn": self.btn_Ch1On, "btnChOff": self.btn_Ch1Off, "led": self.led_Ch1, "power": self.powerCh1, "wl": self.wlCh1 }
@@ -65,8 +61,8 @@ class ui_ILX(QtWidgets.QWidget):
         self._settings = QtCore.QSettings()
 
     def setupSignalsAndSlots(self):
-        self.ILX_ButtonSave.clicked.connect(self.save_settings)
-        self.ILX_ButtonLoad.clicked.connect(self.load_settings)
+        self.ILX_ButtonSave.clicked.connect(self.saveSettings)
+        self.ILX_ButtonLoad.clicked.connect(self.loadSettings)
         self.btnConnect.clicked.connect(self.cmdConnectInstrument)
         self.btnUpdate.clicked.connect(self.cmdUpdateStatus)
         self.btnUpdate.setShortcut("F5")
@@ -207,28 +203,24 @@ class ui_ILX(QtWidgets.QWidget):
         obj.setValue(wavelength)
         logging.info(f"ILX: Channel {chan} set wavelength to {wavelength:7.2f} nm")
 
-    def save_settings(self):
-        # Map widgets
-        self.mapVariables()
+    def saveSettings(self):
         # Save config for each channel
         for i in range(1, 9):
             channel = getattr(self._widgets, f'Ch{i}')
-            self.settings.setValue(f'channel{i}/power', channel['power'].value())
-            self.settings.setValue(f'channel{i}/wavelength', channel['wl'].value())
+            self._settings.setValue(f'channel{i}/power', channel['power'].value())
+            self._settings.setValue(f'channel{i}/wavelength', channel['wl'].value())
 
-        QMessageBox.information(self, "Configurações", "Configurações salvas com sucesso!")
+        QtWidgets.QMessageBox.information(self, "Configurações", "Configurações salvas com sucesso!")
 
-    def load_settings(self, hideMsg):
-        # Map widgets
-        self.mapVariables()
+    def loadSettings(self, hideMsg):
         # Load config for each channel
         for i in range(1, 9):
             channel = getattr(self._widgets, f'Ch{i}')
-            power_value = self.settings.value(f'channel{i}/power', defaultValue=0.0, type=float)
-            wavelength_value = self.settings.value(f'channel{i}/wavelength', defaultValue=1550.00, type=float)
+            power_value = self._settings.value(f'channel{i}/power', defaultValue=0.0, type=float)
+            wavelength_value = self._settings.value(f'channel{i}/wavelength', defaultValue=1550.00, type=float)
             channel['power'].setValue(power_value)
             channel['wl'].setValue(wavelength_value)
         
-        if not hideMsg and os.path.exists(self.settings.fileName()):
-            QMessageBox.information(self, "Configurações", "Configurações carregadas com sucesso!")
+        if not hideMsg and os.path.exists(self._settings.fileName()):
+            QtWidgets.QMessageBox.information(self, "Configurações", "Configurações carregadas com sucesso!")
             return

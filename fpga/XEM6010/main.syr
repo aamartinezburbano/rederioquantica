@@ -5,14 +5,14 @@ Parameter TMPDIR set to xst/projnav.tmp
 
 
 Total REAL time to Xst completion: 0.00 secs
-Total CPU time to Xst completion: 0.08 secs
+Total CPU time to Xst completion: 0.03 secs
  
 --> 
 Parameter xsthdpdir set to xst
 
 
 Total REAL time to Xst completion: 0.00 secs
-Total CPU time to Xst completion: 0.08 secs
+Total CPU time to Xst completion: 0.03 secs
  
 --> 
 Reading design: main.prj
@@ -103,7 +103,7 @@ Auto BRAM Packing                  : NO
 Slice Utilization Ratio Delta      : 5
 
 ---- Other Options
-Cores Search Directories           : {"src/OK" "ipcore_dir"  }
+Cores Search Directories           : {"../src/XEM6010/ok/Imp"  }
 
 =========================================================================
 
@@ -111,19 +111,19 @@ Cores Search Directories           : {"src/OK" "ipcore_dir"  }
 =========================================================================
 *                          HDL Parsing                                  *
 =========================================================================
-Parsing VHDL file "/shared/github/fpga/XEM6010/src/OK/okLibrary.vhd" into library work
+Parsing VHDL file "/home/felipe/Desktop/fpgaNew/src/XEM6010/ok/Imp/okLibrary.vhd" into library work
 Parsing entity <okHost>.
 Parsing architecture <archHost> of entity <okhost>.
 Parsing entity <okWireOR>.
 Parsing architecture <archWireOR> of entity <okwireor>.
 Parsing package <FRONTPANEL>.
-Parsing VHDL file "/shared/github/fpga/XEM6010/src/SPAD/CONTADOR.vhd" into library work
+Parsing VHDL file "/home/felipe/Desktop/fpgaNew/src/XEM6010/ok/OK_INTERFACE.vhd" into library work
+Parsing entity <OK_INTERFACE>.
+Parsing architecture <Behavioral> of entity <ok_interface>.
+Parsing VHDL file "/home/felipe/Desktop/fpgaNew/src/common/CONTADOR.vhd" into library work
 Parsing entity <CONTADOR>.
 Parsing architecture <Behavioral> of entity <contador>.
-Parsing VHDL file "/shared/github/fpga/XEM6010/src/ACQUISITION/ANTI_DIP_OPAL_KELLY.vhd" into library work
-Parsing entity <ANTI_DIP_OPAL_KELLY>.
-Parsing architecture <Behavioral> of entity <anti_dip_opal_kelly>.
-Parsing VHDL file "/shared/github/fpga/XEM6010/src/MAIN.vhd" into library work
+Parsing VHDL file "/home/felipe/Desktop/fpgaNew/src/XEM6010/main.vhd" into library work
 Parsing entity <main>.
 Parsing architecture <Behavioral> of entity <main>.
 
@@ -135,10 +135,10 @@ Elaborating entity <main> (architecture <Behavioral>) from library <work>.
 
 Elaborating entity <CONTADOR> (architecture <Behavioral>) from library <work>.
 
-Elaborating entity <ANTI_DIP_OPAL_KELLY> (architecture <Behavioral>) with generics from library <work>.
+Elaborating entity <OK_INTERFACE> (architecture <Behavioral>) with generics from library <work>.
 
 Elaborating entity <okHost> (architecture <archHost>) from library <work>.
-WARNING:HDLCompiler:89 - "/shared/github/fpga/XEM6010/src/OK/okLibrary.vhd" Line 40: <fdre> remains a black-box since it has no binding entity.
+WARNING:HDLCompiler:89 - "/home/felipe/Desktop/fpgaNew/src/XEM6010/ok/Imp/okLibrary.vhd" Line 40: <fdre> remains a black-box since it has no binding entity.
 
 Elaborating entity <okWireOR> (architecture <archWireOR>) with generics from library <work>.
 
@@ -147,27 +147,24 @@ Elaborating entity <okWireOR> (architecture <archWireOR>) with generics from lib
 =========================================================================
 
 Synthesizing Unit <main>.
-    Related source file is "/shared/github/fpga/XEM6010/src/MAIN.vhd".
-INFO:Xst:3210 - "/shared/github/fpga/XEM6010/src/MAIN.vhd" line 174: Output port <RESET> of the instance <OK> is unconnected or connected to loadless signal.
-    Found 32-bit register for signal <PULSE_COUNTER_OK<1>>.
-    Found 32-bit register for signal <PULSE_COUNTER_OK<2>>.
-    Found 32-bit register for signal <PULSE_COUNTER_OK<3>>.
-    Found 1-bit register for signal <RESET_ONE_SEG>.
+    Related source file is "/home/felipe/Desktop/fpgaNew/src/XEM6010/main.vhd".
+INFO:Xst:3210 - "/home/felipe/Desktop/fpgaNew/src/XEM6010/main.vhd" line 174: Output port <RESET> of the instance <u_OPAL_KELLY_INTERFACE> is unconnected or connected to loadless signal.
+    Found 32-bit register for signal <PULSE_COUNTER[3]_value_ok>.
+    Found 32-bit register for signal <PULSE_COUNTER[2]_value_ok>.
+    Found 32-bit register for signal <PULSE_COUNTER[1]_value_ok>.
+    Found 32-bit register for signal <PULSE_COUNTER[0]_value_ok>.
     Found 28-bit register for signal <COUNTER_SEG>.
-    Found 8-bit register for signal <LED_SEG>.
-    Found 32-bit register for signal <PULSE_COUNTER_OK<0>>.
-    Found 28-bit adder for signal <COUNTER_SEG[27]_GND_4_o_add_8_OUT> created at line 1241.
-    Found 8-bit adder for signal <LED_SEG[7]_GND_4_o_add_12_OUT> created at line 1241.
-    Found 1-bit tristate buffer for signal <i2c_sda> created at line 91
-    Found 1-bit tristate buffer for signal <i2c_scl> created at line 92
+    Found 28-bit adder for signal <COUNTER_SEG_COMB> created at line 1241.
+    Found 1-bit tristate buffer for signal <i2c_sda> created at line 67
+    Found 1-bit tristate buffer for signal <i2c_scl> created at line 68
     Summary:
-	inferred   2 Adder/Subtractor(s).
-	inferred 165 D-type flip-flop(s).
+	inferred   1 Adder/Subtractor(s).
+	inferred 156 D-type flip-flop(s).
 	inferred   2 Tristate(s).
 Unit <main> synthesized.
 
 Synthesizing Unit <CONTADOR>.
-    Related source file is "/shared/github/fpga/XEM6010/src/SPAD/CONTADOR.vhd".
+    Related source file is "/home/felipe/Desktop/fpgaNew/src/common/CONTADOR.vhd".
     Found 32-bit register for signal <PULSE_COUNTER_REG>.
     Found 1-bit register for signal <PULSE_DELAY>.
     Found 32-bit adder for signal <PULSE_COUNTER_COMB> created at line 1241.
@@ -176,16 +173,16 @@ Synthesizing Unit <CONTADOR>.
 	inferred  33 D-type flip-flop(s).
 Unit <CONTADOR> synthesized.
 
-Synthesizing Unit <ANTI_DIP_OPAL_KELLY>.
-    Related source file is "/shared/github/fpga/XEM6010/src/ACQUISITION/ANTI_DIP_OPAL_KELLY.vhd".
+Synthesizing Unit <OK_INTERFACE>.
+    Related source file is "/home/felipe/Desktop/fpgaNew/src/XEM6010/ok/OK_INTERFACE.vhd".
         N = 8
-INFO:Xst:3210 - "/shared/github/fpga/XEM6010/src/ACQUISITION/ANTI_DIP_OPAL_KELLY.vhd" line 94: Output port <ti_clk> of the instance <okHI> is unconnected or connected to loadless signal.
+INFO:Xst:3210 - "/home/felipe/Desktop/fpgaNew/src/XEM6010/ok/OK_INTERFACE.vhd" line 107: Output port <ti_clk> of the instance <okHI> is unconnected or connected to loadless signal.
     Summary:
 	no macro.
-Unit <ANTI_DIP_OPAL_KELLY> synthesized.
+Unit <OK_INTERFACE> synthesized.
 
 Synthesizing Unit <okHost>.
-    Related source file is "/shared/github/fpga/XEM6010/src/OK/okLibrary.vhd".
+    Related source file is "/home/felipe/Desktop/fpgaNew/src/XEM6010/ok/Imp/okLibrary.vhd".
     Set property "IOB = TRUE" for instance <delays[0].fdrein0>.
     Set property "IOB = TRUE" for instance <delays[0].fdreout0>.
     Set property "IOB = TRUE" for instance <delays[0].fdreout1>.
@@ -239,7 +236,7 @@ Synthesizing Unit <okHost>.
 Unit <okHost> synthesized.
 
 Synthesizing Unit <okWireOR>.
-    Related source file is "/shared/github/fpga/XEM6010/src/OK/okLibrary.vhd".
+    Related source file is "/home/felipe/Desktop/fpgaNew/src/XEM6010/ok/Imp/okLibrary.vhd".
         N = 8
     Summary:
 	no macro.
@@ -249,15 +246,13 @@ Unit <okWireOR> synthesized.
 HDL Synthesis Report
 
 Macro Statistics
-# Adders/Subtractors                                   : 6
+# Adders/Subtractors                                   : 5
  28-bit adder                                          : 1
  32-bit adder                                          : 4
- 8-bit adder                                           : 1
-# Registers                                            : 15
- 1-bit register                                        : 5
+# Registers                                            : 13
+ 1-bit register                                        : 4
  28-bit register                                       : 1
  32-bit register                                       : 8
- 8-bit register                                        : 1
 # Tristates                                            : 2
  1-bit tristate buffer                                 : 2
 
@@ -267,12 +262,13 @@ Macro Statistics
 *                       Advanced HDL Synthesis                          *
 =========================================================================
 
-Reading core <src/OK/okTriggerIn.ngc>.
-Reading core <src/OK/okWireOut.ngc>.
-Reading core <src/OK/okWireIn.ngc>.
-Reading core <src/OK/okCoreHarness.ngc>.
-Reading core <src/OK/TFIFO64x8a_64x8b.ngc>.
+Reading core <../src/XEM6010/ok/Imp/okTriggerIn.ngc>.
+Reading core <../src/XEM6010/ok/Imp/okWireIn.ngc>.
+Reading core <../src/XEM6010/ok/Imp/okWireOut.ngc>.
+Reading core <../src/XEM6010/ok/Imp/okCoreHarness.ngc>.
+Reading core <../src/XEM6010/ok/Imp/TFIFO64x8a_64x8b.ngc>.
 Loading core <okTriggerIn> for timing and area information for instance <trigIn40>.
+Loading core <okWireIn> for timing and area information for instance <wireIn00>.
 Loading core <okWireOut> for timing and area information for instance <wireOutCheck20>.
 Loading core <okWireOut> for timing and area information for instance <wireOutCheck21>.
 Loading core <okWireOut> for timing and area information for instance <wireOutCheck22>.
@@ -281,7 +277,6 @@ Loading core <okWireOut> for timing and area information for instance <wireOutCh
 Loading core <okWireOut> for timing and area information for instance <wireOutCheck25>.
 Loading core <okWireOut> for timing and area information for instance <wireOutCheck26>.
 Loading core <okWireOut> for timing and area information for instance <wireOutCheck27>.
-Loading core <okWireIn> for timing and area information for instance <wireIn00>.
 Loading core <TFIFO64x8a_64x8b> for timing and area information for instance <core0/a0/cb0>.
 Loading core <okCoreHarness> for timing and area information for instance <core0>.
 
@@ -291,19 +286,17 @@ Unit <CONTADOR> synthesized (advanced).
 
 Synthesizing (advanced) Unit <main>.
 The following registers are absorbed into counter <COUNTER_SEG>: 1 register on signal <COUNTER_SEG>.
-The following registers are absorbed into counter <LED_SEG>: 1 register on signal <LED_SEG>.
 Unit <main> synthesized (advanced).
 
 =========================================================================
 Advanced HDL Synthesis Report
 
 Macro Statistics
-# Counters                                             : 6
+# Counters                                             : 5
  28-bit up counter                                     : 1
  32-bit up counter                                     : 4
- 8-bit up counter                                      : 1
-# Registers                                            : 185
- Flip-Flops                                            : 185
+# Registers                                            : 184
+ Flip-Flops                                            : 184
 
 =========================================================================
 
@@ -313,18 +306,18 @@ Macro Statistics
 
 Optimizing unit <main> ...
 
-Optimizing unit <ANTI_DIP_OPAL_KELLY> ...
+Optimizing unit <OK_INTERFACE> ...
 
 Optimizing unit <okHost> ...
 
 Mapping all equations...
 Building and optimizing final netlist ...
 Found area constraint ratio of 100 (+ 5) on block main, actual ratio is 1.
-INFO:Xst:2260 - The FF/Latch <core0/a0/pc0/sync_interrupt_flop> in Unit <OK/okHI/core0> is equivalent to the following FF/Latch : <core0/a0/pc0/sync_sleep_flop> 
+INFO:Xst:2260 - The FF/Latch <core0/a0/pc0/sync_interrupt_flop> in Unit <u_OPAL_KELLY_INTERFACE/okHI/core0> is equivalent to the following FF/Latch : <core0/a0/pc0/sync_sleep_flop> 
 INFO:Xst:2260 - The FF/Latch <U0/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg_2> in Unit <BU2> is equivalent to the following FF/Latch : <U0/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg_0> 
 INFO:Xst:2260 - The FF/Latch <U0/grf.rf/gl0.wr/gwss.wsts/ram_full_i> in Unit <BU2> is equivalent to the following FF/Latch : <U0/grf.rf/gl0.wr/gwss.wsts/ram_full_fb_i> 
 INFO:Xst:2260 - The FF/Latch <U0/grf.rf/gl0.rd/grss.rsts/ram_empty_i> in Unit <BU2> is equivalent to the following FF/Latch : <U0/grf.rf/gl0.rd/grss.rsts/ram_empty_fb_i> 
-INFO:Xst:2260 - The FF/Latch <core0/a0/pc0/sync_interrupt_flop> in Unit <OK/okHI/core0> is equivalent to the following FF/Latch : <core0/a0/pc0/sync_sleep_flop> 
+INFO:Xst:2260 - The FF/Latch <core0/a0/pc0/sync_interrupt_flop> in Unit <u_OPAL_KELLY_INTERFACE/okHI/core0> is equivalent to the following FF/Latch : <core0/a0/pc0/sync_sleep_flop> 
 INFO:Xst:2260 - The FF/Latch <U0/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg_2> in Unit <BU2> is equivalent to the following FF/Latch : <U0/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg_0> 
 INFO:Xst:2260 - The FF/Latch <U0/grf.rf/gl0.wr/gwss.wsts/ram_full_i> in Unit <BU2> is equivalent to the following FF/Latch : <U0/grf.rf/gl0.wr/gwss.wsts/ram_full_fb_i> 
 INFO:Xst:2260 - The FF/Latch <U0/grf.rf/gl0.rd/grss.rsts/ram_empty_i> in Unit <BU2> is equivalent to the following FF/Latch : <U0/grf.rf/gl0.rd/grss.rsts/ram_empty_fb_i> 
@@ -341,8 +334,8 @@ Final Macro Processing ...
 Final Register Report
 
 Macro Statistics
-# Registers                                            : 349
- Flip-Flops                                            : 349
+# Registers                                            : 340
+ Flip-Flops                                            : 340
 
 =========================================================================
 
@@ -365,29 +358,29 @@ Top Level Output File Name         : main.ngc
 
 Primitive and Black Box Usage:
 ------------------------------
-# BELS                             : 1531
+# BELS                             : 1509
 #      GND                         : 11
-#      INV                         : 46
-#      LUT1                        : 188
+#      INV                         : 45
+#      LUT1                        : 181
 #      LUT2                        : 186
 #      LUT3                        : 46
 #      LUT4                        : 112
 #      LUT5                        : 82
-#      LUT6                        : 318
+#      LUT6                        : 319
 #      LUT6_2                      : 50
-#      MUXCY                       : 244
+#      MUXCY                       : 237
 #      MUXF7                       : 2
 #      VCC                         : 2
-#      XORCY                       : 244
-# FlipFlops/Latches                : 1062
+#      XORCY                       : 236
+# FlipFlops/Latches                : 1053
 #      FD                          : 141
 #      FDC                         : 57
-#      FDCE                        : 252
-#      FDE                         : 219
+#      FDCE                        : 124
+#      FDE                         : 211
 #      FDP                         : 32
 #      FDPE                        : 8
-#      FDR                         : 90
-#      FDRE                        : 254
+#      FDR                         : 89
+#      FDRE                        : 382
 #      FDS                         : 7
 #      FDSE                        : 2
 # RAMS                             : 17
@@ -401,11 +394,11 @@ Primitive and Black Box Usage:
 # Clock Buffers                    : 2
 #      BUFG                        : 1
 #      BUFGP                       : 1
-# IO Buffers                       : 54
+# IO Buffers                       : 63
 #      IBUF                        : 11
 #      IBUFG                       : 1
 #      IOBUF                       : 17
-#      OBUF                        : 23
+#      OBUF                        : 32
 #      OBUFT                       : 2
 # DCMs                             : 1
 #      DCM_SP                      : 1
@@ -420,23 +413,23 @@ Selected Device : 6slx150fgg484-2
 
 
 Slice Logic Utilization: 
- Number of Slice Registers:            1014  out of  184304     0%  
- Number of Slice LUTs:                 1073  out of  92152     1%  
-    Number used as Logic:              1028  out of  92152     1%  
+ Number of Slice Registers:            1005  out of  184304     0%  
+ Number of Slice LUTs:                 1066  out of  92152     1%  
+    Number used as Logic:              1021  out of  92152     1%  
     Number used as Memory:               45  out of  21680     0%  
        Number used as RAM:               44
        Number used as SRL:                1
 
 Slice Logic Distribution: 
- Number of LUT Flip Flop pairs used:   1578
-   Number with an unused Flip Flop:     564  out of   1578    35%  
-   Number with an unused LUT:           505  out of   1578    32%  
-   Number of fully used LUT-FF pairs:   509  out of   1578    32%  
+ Number of LUT Flip Flop pairs used:   1571
+   Number with an unused Flip Flop:     566  out of   1571    36%  
+   Number with an unused LUT:           505  out of   1571    32%  
+   Number of fully used LUT-FF pairs:   500  out of   1571    31%  
    Number of unique control sets:        62
 
 IO Utilization: 
- Number of IOs:                          55
- Number of bonded IOBs:                  55  out of    338    16%  
+ Number of IOs:                          64
+ Number of bonded IOBs:                  64  out of    338    18%  
     IOB Flip Flops/Latches:              48
 
 Specific Feature Utilization:
@@ -462,13 +455,13 @@ NOTE: THESE TIMING NUMBERS ARE ONLY A SYNTHESIS ESTIMATE.
 
 Clock Information:
 ------------------
------------------------------------+---------------------------------------------------------------+-------+
-Clock Signal                       | Clock buffer(FF name)                                         | Load  |
------------------------------------+---------------------------------------------------------------+-------+
-LOCAL_CLOCK                        | BUFGP                                                         | 345   |
-hi_in<0>                           | DCM_SP:CLK0                                                   | 735   |
-OK/okHI/core0/okCH<1>              | NONE(OK/okHI/core0/core0/a0/pm0/ram_1k_generate.s6.kcpsm6_rom)| 1     |
------------------------------------+---------------------------------------------------------------+-------+
+-----------------------------------------+-----------------------------------------------------------------------------------+-------+
+Clock Signal                             | Clock buffer(FF name)                                                             | Load  |
+-----------------------------------------+-----------------------------------------------------------------------------------+-------+
+LOCAL_CLOCK                              | BUFGP                                                                             | 336   |
+hi_in<0>                                 | DCM_SP:CLK0                                                                       | 735   |
+u_OPAL_KELLY_INTERFACE/okHI/core0/okCH<1>| NONE(u_OPAL_KELLY_INTERFACE/okHI/core0/core0/a0/pm0/ram_1k_generate.s6.kcpsm6_rom)| 1     |
+-----------------------------------------+-----------------------------------------------------------------------------------+-------+
 INFO:Xst:2169 - HDL ADVISOR - Some clock signals were not automatically buffered by XST with BUFG/BUFR resources. Please use the buffer_type constraint in order to insert these buffers to the clock signals to help prevent skew problems.
 
 Asynchronous Control Signals Information:
@@ -490,26 +483,26 @@ All values displayed in nanoseconds (ns)
 
 =========================================================================
 Timing constraint: Default period analysis for Clock 'LOCAL_CLOCK'
-  Clock period: 6.163ns (frequency: 162.261MHz)
-  Total number of paths / destination ports: 7606 / 745
+  Clock period: 6.263ns (frequency: 159.669MHz)
+  Total number of paths / destination ports: 10774 / 727
 -------------------------------------------------------------------------
-Delay:               6.163ns (Levels of Logic = 2)
+Delay:               6.263ns (Levels of Logic = 2)
   Source:            COUNTER_SEG_21 (FF)
-  Destination:       COUNTER_SEG_0 (FF)
+  Destination:       u_PULSE_COUNTER_3/PULSE_COUNTER_REG_0 (FF)
   Source Clock:      LOCAL_CLOCK rising
   Destination Clock: LOCAL_CLOCK rising
 
-  Data Path: COUNTER_SEG_21 to COUNTER_SEG_0
+  Data Path: COUNTER_SEG_21 to u_PULSE_COUNTER_3/PULSE_COUNTER_REG_0
                                 Gate     Net
     Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
     ----------------------------------------  ------------
      FDR:C->Q              2   0.525   1.181  COUNTER_SEG_21 (COUNTER_SEG_21)
-     LUT6:I0->O            1   0.254   1.112  COMP_ONE_SEG<27>1 (COMP_ONE_SEG<27>)
-     LUT5:I0->O          165   0.254   2.378  COMP_ONE_SEG<27>6 (COMP_ONE_SEG)
-     FDR:R                     0.459          COUNTER_SEG_0
+     LUT6:I0->O            2   0.254   1.156  COMP_ONE_SEG<27>1 (COMP_ONE_SEG<27>)
+     LUT5:I0->O          283   0.254   2.434  COMP_ONE_SEG<27>6 (COMP_ONE_SEG)
+     FDRE:R                    0.459          u_PULSE_COUNTER_3/PULSE_COUNTER_REG_0
     ----------------------------------------
-    Total                      6.163ns (1.492ns logic, 4.671ns route)
-                                       (24.2% logic, 75.8% route)
+    Total                      6.263ns (1.492ns logic, 4.771ns route)
+                                       (23.8% logic, 76.2% route)
 
 =========================================================================
 Timing constraint: Default period analysis for Clock 'hi_in<0>'
@@ -517,44 +510,44 @@ Timing constraint: Default period analysis for Clock 'hi_in<0>'
   Total number of paths / destination ports: 19016 / 1469
 -------------------------------------------------------------------------
 Delay:               8.689ns (Levels of Logic = 9)
-  Source:            OK/okHI/core0/core0/ti_addr_1 (FF)
-  Destination:       OK/okHI/delays[11].fdreout0 (FF)
+  Source:            u_OPAL_KELLY_INTERFACE/okHI/core0/core0/ti_addr_1 (FF)
+  Destination:       u_OPAL_KELLY_INTERFACE/okHI/delays[11].fdreout0 (FF)
   Source Clock:      hi_in<0> rising
   Destination Clock: hi_in<0> rising
 
-  Data Path: OK/okHI/core0/core0/ti_addr_1 to OK/okHI/delays[11].fdreout0
+  Data Path: u_OPAL_KELLY_INTERFACE/okHI/core0/core0/ti_addr_1 to u_OPAL_KELLY_INTERFACE/okHI/delays[11].fdreout0
                                 Gate     Net
     Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
     ----------------------------------------  ------------
      FDE:C->Q             16   0.525   1.612  core0/ti_addr_1 (ok1<17>)
-     end scope: 'OK/okHI/core0:ok1<17>'
-     begin scope: 'OK/wireOutCheck26:ok1<17>'
+     end scope: 'u_OPAL_KELLY_INTERFACE/okHI/core0:ok1<17>'
+     begin scope: 'u_OPAL_KELLY_INTERFACE/wireOutCheck26:ok1<17>'
      LUT6:I1->O            1   0.254   1.137  ti_addr[7]_ep_addr[7]_equal_2_o81 (ti_addr[7]_ep_addr[7]_equal_2_o8)
      LUT6:I0->O           16   0.254   1.290  ti_addr[7]_ep_addr[7]_equal_2_o83 (ti_addr[7]_ep_addr[7]_equal_2_o)
      LUT2:I0->O            1   0.250   0.910  Mmux_ok2<15:0>161 (ok2<9>)
-     end scope: 'OK/wireOutCheck26:ok2<9>'
-     LUT3:I0->O            1   0.235   0.682  OK/okWO/ok2_int<94>_SW0 (N22)
-     LUT6:I5->O            1   0.254   0.958  OK/okWO/ok2_int<94> (OK/ok2<9>)
-     begin scope: 'OK/okHI/core0:ok2<9>'
+     end scope: 'u_OPAL_KELLY_INTERFACE/wireOutCheck26:ok2<9>'
+     LUT3:I0->O            1   0.235   0.682  u_OPAL_KELLY_INTERFACE/okWO/ok2_int<94>_SW0 (N21)
+     LUT6:I5->O            1   0.254   0.958  u_OPAL_KELLY_INTERFACE/okWO/ok2_int<94> (u_OPAL_KELLY_INTERFACE/ok2<9>)
+     begin scope: 'u_OPAL_KELLY_INTERFACE/okHI/core0:ok2<9>'
      LUT4:I0->O            1   0.254   0.000  core0/Mmux_hi_dataout711 (okCH<12>)
-     end scope: 'OK/okHI/core0:okCH<12>'
-     FDRE:D                    0.074          OK/okHI/delays[9].fdreout0
+     end scope: 'u_OPAL_KELLY_INTERFACE/okHI/core0:okCH<12>'
+     FDRE:D                    0.074          u_OPAL_KELLY_INTERFACE/okHI/delays[9].fdreout0
     ----------------------------------------
     Total                      8.689ns (2.100ns logic, 6.589ns route)
                                        (24.2% logic, 75.8% route)
 
 =========================================================================
-Timing constraint: Default period analysis for Clock 'OK/okHI/core0/okCH<1>'
+Timing constraint: Default period analysis for Clock 'u_OPAL_KELLY_INTERFACE/okHI/core0/okCH<1>'
   Clock period: 3.081ns (frequency: 324.570MHz)
   Total number of paths / destination ports: 18 / 18
 -------------------------------------------------------------------------
 Delay:               3.081ns (Levels of Logic = 0)
-  Source:            OK/okHI/core0/core0/a0/pm0/ram_1k_generate.s6.kcpsm6_rom (RAM)
-  Destination:       OK/okHI/core0/core0/a0/pm0/ram_1k_generate.s6.kcpsm6_rom (RAM)
-  Source Clock:      OK/okHI/core0/okCH<1> rising
-  Destination Clock: OK/okHI/core0/okCH<1> rising
+  Source:            u_OPAL_KELLY_INTERFACE/okHI/core0/core0/a0/pm0/ram_1k_generate.s6.kcpsm6_rom (RAM)
+  Destination:       u_OPAL_KELLY_INTERFACE/okHI/core0/core0/a0/pm0/ram_1k_generate.s6.kcpsm6_rom (RAM)
+  Source Clock:      u_OPAL_KELLY_INTERFACE/okHI/core0/okCH<1> rising
+  Destination Clock: u_OPAL_KELLY_INTERFACE/okHI/core0/okCH<1> rising
 
-  Data Path: OK/okHI/core0/core0/a0/pm0/ram_1k_generate.s6.kcpsm6_rom to OK/okHI/core0/core0/a0/pm0/ram_1k_generate.s6.kcpsm6_rom
+  Data Path: u_OPAL_KELLY_INTERFACE/okHI/core0/core0/a0/pm0/ram_1k_generate.s6.kcpsm6_rom to u_OPAL_KELLY_INTERFACE/okHI/core0/core0/a0/pm0/ram_1k_generate.s6.kcpsm6_rom
                                 Gate     Net
     Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
     ----------------------------------------  ------------
@@ -570,16 +563,16 @@ Timing constraint: Default OFFSET IN BEFORE for Clock 'LOCAL_CLOCK'
 -------------------------------------------------------------------------
 Offset:              4.129ns (Levels of Logic = 2)
   Source:            SMA_INPUT<3> (PAD)
-  Destination:       gen_counters[3].pulse_counter_IDX/PULSE_COUNTER_REG_0 (FF)
+  Destination:       u_PULSE_COUNTER_3/PULSE_COUNTER_REG_0 (FF)
   Destination Clock: LOCAL_CLOCK rising
 
-  Data Path: SMA_INPUT<3> to gen_counters[3].pulse_counter_IDX/PULSE_COUNTER_REG_0
+  Data Path: SMA_INPUT<3> to u_PULSE_COUNTER_3/PULSE_COUNTER_REG_0
                                 Gate     Net
     Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
     ----------------------------------------  ------------
      IBUF:I->O             2   1.328   0.726  SMA_INPUT_3_IBUF (SMA_INPUT_3_IBUF)
-     LUT2:I1->O           32   0.254   1.519  gen_counters[3].pulse_counter_IDX/PULSE_DELAY_PULSE_AND_1_o1 (gen_counters[3].pulse_counter_IDX/PULSE_DELAY_PULSE_AND_1_o)
-     FDCE:CE                   0.302          gen_counters[3].pulse_counter_IDX/PULSE_COUNTER_REG_0
+     LUT2:I1->O           32   0.254   1.519  u_PULSE_COUNTER_3/PULSE_DELAY_PULSE_AND_1_o1 (u_PULSE_COUNTER_3/PULSE_DELAY_PULSE_AND_1_o)
+     FDRE:CE                   0.302          u_PULSE_COUNTER_3/PULSE_COUNTER_REG_0
     ----------------------------------------
     Total                      4.129ns (1.884ns logic, 2.245ns route)
                                        (45.6% logic, 54.4% route)
@@ -590,15 +583,15 @@ Timing constraint: Default OFFSET IN BEFORE for Clock 'hi_in<0>'
 -------------------------------------------------------------------------
 Offset:              7.073ns (Levels of Logic = 6)
   Source:            hi_in<7> (PAD)
-  Destination:       OK/okHI/core0/core0/ti_dataout_15 (FF)
+  Destination:       u_OPAL_KELLY_INTERFACE/okHI/core0/core0/ti_dataout_15 (FF)
   Destination Clock: hi_in<0> rising
 
-  Data Path: hi_in<7> to OK/okHI/core0/core0/ti_dataout_15
+  Data Path: hi_in<7> to u_OPAL_KELLY_INTERFACE/okHI/core0/core0/ti_dataout_15
                                 Gate     Net
     Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
     ----------------------------------------  ------------
      IBUF:I->O            22   1.328   1.610  hi_in_7_IBUF (hi_in_7_IBUF)
-     begin scope: 'OK/okHI/core0:okHC<7>'
+     begin scope: 'u_OPAL_KELLY_INTERFACE/okHI/core0:okHC<7>'
      LUT4:I0->O            2   0.254   0.726  core0/hi_addr[3]_hi_addr[3]_OR_157_o1 (core0/hi_addr[3]_hi_addr[3]_OR_157_o)
      LUT4:I3->O            1   0.254   0.682  core0/state[31]_ti_dataout[15]_select_93_OUT<0>13 (core0/state[31]_ti_dataout[15]_select_93_OUT<0>13)
      LUT5:I4->O           16   0.254   1.637  core0/state[31]_ti_dataout[15]_select_93_OUT<0>14 (core0/state[31]_ti_dataout[15]_select_93_OUT<0>1)
@@ -610,38 +603,19 @@ Offset:              7.073ns (Levels of Logic = 6)
 
 =========================================================================
 Timing constraint: Default OFFSET OUT AFTER for Clock 'hi_in<0>'
-  Total number of paths / destination ports: 50 / 33
+  Total number of paths / destination ports: 58 / 41
 -------------------------------------------------------------------------
-Offset:              4.162ns (Levels of Logic = 2)
-  Source:            OK/okHI/core0/core0/a0/c0/atmel_dout (FF)
-  Destination:       hi_aa (PAD)
+Offset:              5.098ns (Levels of Logic = 3)
+  Source:            u_OPAL_KELLY_INTERFACE/wireIn00/ep_dataout_7 (FF)
+  Destination:       LED<7> (PAD)
   Source Clock:      hi_in<0> rising
 
-  Data Path: OK/okHI/core0/core0/a0/c0/atmel_dout to hi_aa
+  Data Path: u_OPAL_KELLY_INTERFACE/wireIn00/ep_dataout_7 to LED<7>
                                 Gate     Net
     Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
     ----------------------------------------  ------------
-     FDSE:C->Q             2   0.525   0.725  core0/a0/c0/atmel_dout (okCH<19>)
-     end scope: 'OK/okHI/core0:okCH<19>'
-     IOBUF:I->IO               2.912          OK/okHI/tbuf (hi_aa)
-    ----------------------------------------
-    Total                      4.162ns (3.437ns logic, 0.725ns route)
-                                       (82.6% logic, 17.4% route)
-
-=========================================================================
-Timing constraint: Default OFFSET OUT AFTER for Clock 'LOCAL_CLOCK'
-  Total number of paths / destination ports: 8 / 8
--------------------------------------------------------------------------
-Offset:              5.098ns (Levels of Logic = 2)
-  Source:            LED_SEG_7 (FF)
-  Destination:       LED<7> (PAD)
-  Source Clock:      LOCAL_CLOCK rising
-
-  Data Path: LED_SEG_7 to LED<7>
-                                Gate     Net
-    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
-    ----------------------------------------  ------------
-     FDE:C->Q              2   0.525   0.725  LED_SEG_7 (LED_SEG_7)
+     FDRE:C->Q             2   0.525   0.725  ep_dataout_7 (ep_dataout<7>)
+     end scope: 'u_OPAL_KELLY_INTERFACE/wireIn00:ep_dataout<7>'
      INV:I->O              1   0.255   0.681  LED<7>1_INV_0 (LED_7_OBUF)
      OBUF:I->O                 2.912          LED_7_OBUF (LED<7>)
     ----------------------------------------
@@ -654,14 +628,14 @@ Timing constraint: Default path analysis
 -------------------------------------------------------------------------
 Delay:               1.328ns (Levels of Logic = 1)
   Source:            hi_inout<15> (PAD)
-  Destination:       OK/okHI/delays[15].iodelay_inst:IDATAIN (PAD)
+  Destination:       u_OPAL_KELLY_INTERFACE/okHI/delays[15].iodelay_inst:IDATAIN (PAD)
 
-  Data Path: hi_inout<15> to OK/okHI/delays[15].iodelay_inst:IDATAIN
+  Data Path: hi_inout<15> to u_OPAL_KELLY_INTERFACE/okHI/delays[15].iodelay_inst:IDATAIN
                                 Gate     Net
     Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
     ----------------------------------------  ------------
-     IOBUF:IO->O           0   1.328   0.000  OK/okHI/delays[15].iobf0 (OK/okHI/iobf0_hi_datain<15>)
-    IODELAY2:IDATAIN           0.000          OK/okHI/delays[15].iodelay_inst
+     IOBUF:IO->O           0   1.328   0.000  u_OPAL_KELLY_INTERFACE/okHI/delays[15].iobf0 (u_OPAL_KELLY_INTERFACE/okHI/iobf0_hi_datain<15>)
+    IODELAY2:IDATAIN           0.000          u_OPAL_KELLY_INTERFACE/okHI/delays[15].iodelay_inst
     ----------------------------------------
     Total                      1.328ns (1.328ns logic, 0.000ns route)
                                        (100.0% logic, 0.0% route)
@@ -676,17 +650,9 @@ Clock to Setup on destination clock LOCAL_CLOCK
                | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
 Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
 ---------------+---------+---------+---------+---------+
-LOCAL_CLOCK    |    6.163|         |         |         |
+LOCAL_CLOCK    |    6.263|         |         |         |
 hi_in<0>       |    3.406|         |         |         |
 ---------------+---------+---------+---------+---------+
-
-Clock to Setup on destination clock OK/okHI/core0/okCH<1>
----------------------+---------+---------+---------+---------+
-                     | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
-Source Clock         |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
----------------------+---------+---------+---------+---------+
-OK/okHI/core0/okCH<1>|    3.081|         |         |         |
----------------------+---------+---------+---------+---------+
 
 Clock to Setup on destination clock hi_in<0>
 ---------------+---------+---------+---------+---------+
@@ -697,16 +663,24 @@ LOCAL_CLOCK    |    1.280|         |         |         |
 hi_in<0>       |    8.689|         |         |         |
 ---------------+---------+---------+---------+---------+
 
+Clock to Setup on destination clock u_OPAL_KELLY_INTERFACE/okHI/core0/okCH<1>
+-----------------------------------------+---------+---------+---------+---------+
+                                         | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
+Source Clock                             |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
+-----------------------------------------+---------+---------+---------+---------+
+u_OPAL_KELLY_INTERFACE/okHI/core0/okCH<1>|    3.081|         |         |         |
+-----------------------------------------+---------+---------+---------+---------+
+
 =========================================================================
 
 
-Total REAL time to Xst completion: 7.00 secs
-Total CPU time to Xst completion: 5.51 secs
+Total REAL time to Xst completion: 5.00 secs
+Total CPU time to Xst completion: 5.12 secs
  
 --> 
 
 
-Total memory usage is 399248 kilobytes
+Total memory usage is 400008 kilobytes
 
 Number of errors   :    0 (   0 filtered)
 Number of warnings :    1 (   0 filtered)

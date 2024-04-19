@@ -1,11 +1,16 @@
 import logging
 from enum import IntEnum
 
-import gpib_ctypes
+try:
+    import gpib_ctypes
+except:
+    pass
+
 try:
     import pyvisa as visa
 except:
     import visa
+
 
 def isConfigured(func):
     def func_wrapper(self, *args, **kwargs):

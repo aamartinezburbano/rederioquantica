@@ -5,15 +5,15 @@
      behavior or data corruption.  It is strongly advised that
      users do not edit the contents of this file. -->
 <messages>
-<msg type="info" file="LIT" num="243" delta="old" >Logical network <arg fmt="%s" index="1">OK/ok1&lt;26&gt;</arg> has no load.
+<msg type="info" file="LIT" num="243" delta="old" >Logical network <arg fmt="%s" index="1">u_OPAL_KELLY_INTERFACE/ok1&lt;26&gt;</arg> has no load.
 </msg>
 
 <msg type="info" file="LIT" num="395" delta="old" >The above <arg fmt="%s" index="1">info</arg> message is repeated <arg fmt="%d" index="2">24</arg> more times for the following (max. 5 shown):
-<arg fmt="%s" index="3">OK/ok1&lt;29&gt;,
-OK/ok1&lt;30&gt;,
-OK/trigIn40/ep_trigger&lt;15&gt;,
-OK/trigIn40/ep_trigger&lt;14&gt;,
-OK/trigIn40/ep_trigger&lt;13&gt;</arg>
+<arg fmt="%s" index="3">u_OPAL_KELLY_INTERFACE/ok1&lt;29&gt;,
+u_OPAL_KELLY_INTERFACE/ok1&lt;30&gt;,
+u_OPAL_KELLY_INTERFACE/trigIn40/ep_trigger&lt;15&gt;,
+u_OPAL_KELLY_INTERFACE/trigIn40/ep_trigger&lt;14&gt;,
+u_OPAL_KELLY_INTERFACE/trigIn40/ep_trigger&lt;13&gt;</arg>
 To see the details of these <arg fmt="%s" index="4">info</arg> messages, please use the -detail switch.
 </msg>
 
@@ -35,10 +35,10 @@ To see the details of these <arg fmt="%s" index="4">info</arg> messages, please 
 <msg type="info" file="Pack" num="1650" delta="old" >Map created a placed design.
 </msg>
 
-<msg type="warning" file="PhysDesignRules" num="367" delta="old" >The signal &lt;<arg fmt="%s" index="1">OK/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram_RAM1_RAMD_O</arg>&gt; is incomplete. The signal does not drive any load pins in the design.
+<msg type="warning" file="PhysDesignRules" num="367" delta="old" >The signal &lt;<arg fmt="%s" index="1">u_OPAL_KELLY_INTERFACE/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram_RAM2_RAMD_O</arg>&gt; is incomplete. The signal does not drive any load pins in the design.
 </msg>
 
-<msg type="warning" file="PhysDesignRules" num="367" delta="old" >The signal &lt;<arg fmt="%s" index="1">OK/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram_RAM2_RAMD_O</arg>&gt; is incomplete. The signal does not drive any load pins in the design.
+<msg type="warning" file="PhysDesignRules" num="367" delta="old" >The signal &lt;<arg fmt="%s" index="1">u_OPAL_KELLY_INTERFACE/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram_RAM1_RAMD_O</arg>&gt; is incomplete. The signal does not drive any load pins in the design.
 </msg>
 
 </messages>

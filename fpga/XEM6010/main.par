@@ -1,7 +1,7 @@
 Release 14.7 par P.20131013 (lin64)
 Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
 
-labopto::  Mon Apr 08 12:52:44 2024
+labopto::  Thu Apr 18 16:08:58 2024
 
 par -w -intstyle ise -ol high -mt off main_map.ncd main.ncd main.pcf 
 
@@ -21,16 +21,16 @@ Device speed data version:  "PRODUCTION 1.23 2013-10-13".
 Device Utilization Summary:
 
 Slice Logic Utilization:
-  Number of Slice Registers:                   929 out of 184,304    1%
-    Number used as Flip Flops:                 929
+  Number of Slice Registers:                   920 out of 184,304    1%
+    Number used as Flip Flops:                 920
     Number used as Latches:                      0
     Number used as Latch-thrus:                  0
     Number used as AND/OR logics:                0
-  Number of Slice LUTs:                        911 out of  92,152    1%
-    Number used as logic:                      808 out of  92,152    1%
-      Number using O6 output only:             442
-      Number using O5 output only:             181
-      Number using O5 and O6:                  185
+  Number of Slice LUTs:                        887 out of  92,152    1%
+    Number used as logic:                      802 out of  92,152    1%
+      Number using O6 output only:             443
+      Number using O5 output only:             175
+      Number using O5 and O6:                  184
       Number used as ROM:                        0
     Number used as Memory:                      45 out of  21,680    1%
       Number used as Dual Port RAM:             20
@@ -45,18 +45,18 @@ Slice Logic Utilization:
         Number using O6 output only:             1
         Number using O5 output only:             0
         Number using O5 and O6:                  0
-    Number used exclusively as route-thrus:     58
-      Number with same-slice register load:     51
-      Number with same-slice carry load:         7
+    Number used exclusively as route-thrus:     40
+      Number with same-slice register load:     34
+      Number with same-slice carry load:         6
       Number with other load:                    0
 
 Slice Logic Distribution:
-  Number of occupied Slices:                   360 out of  23,038    1%
-  Number of MUXCYs used:                       272 out of  46,076    1%
-  Number of LUT Flip Flop pairs used:        1,121
-    Number with an unused Flip Flop:           281 out of   1,121   25%
-    Number with an unused LUT:                 210 out of   1,121   18%
-    Number of fully used LUT-FF pairs:         630 out of   1,121   56%
+  Number of occupied Slices:                   367 out of  23,038    1%
+  Number of MUXCYs used:                       264 out of  46,076    1%
+  Number of LUT Flip Flop pairs used:        1,136
+    Number with an unused Flip Flop:           291 out of   1,136   25%
+    Number with an unused LUT:                 249 out of   1,136   21%
+    Number of fully used LUT-FF pairs:         596 out of   1,136   52%
     Number of slice register sites lost
       to control set restrictions:               0 out of 184,304    0%
 
@@ -67,8 +67,8 @@ Slice Logic Distribution:
   over-mapped for a non-slice resource or if Placement fails.
 
 IO Utilization:
-  Number of bonded IOBs:                        55 out of     338   16%
-    Number of LOCed IOBs:                       55 out of      55  100%
+  Number of bonded IOBs:                        64 out of     338   18%
+    Number of LOCed IOBs:                       64 out of      64  100%
     IOB Flip Flops:                             44
 
 Specific Feature Utilization:
@@ -116,36 +116,36 @@ Router effort level (-rl):    High
 Starting initial Timing Analysis.  REAL time: 6 secs 
 Finished initial Timing Analysis.  REAL time: 6 secs 
 
-WARNING:Par:288 - The signal OK/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram_RAM1_RAMD_O has no load.  PAR will not attempt to
-   route this signal.
-WARNING:Par:288 - The signal OK/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram_RAM2_RAMD_O has no load.  PAR will not attempt to
-   route this signal.
+WARNING:Par:288 - The signal u_OPAL_KELLY_INTERFACE/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram_RAM2_RAMD_O has no load.  PAR will
+   not attempt to route this signal.
+WARNING:Par:288 - The signal u_OPAL_KELLY_INTERFACE/okHI/core0/core0/a0/cb0/BU2/U0/grf.rf/mem/gdm.dm/Mram_RAM1_RAMD_O has no load.  PAR will
+   not attempt to route this signal.
 Starting Router
 
 
-Phase  1  : 5340 unrouted;      REAL time: 7 secs 
+Phase  1  : 5347 unrouted;      REAL time: 8 secs 
 
-Phase  2  : 4535 unrouted;      REAL time: 9 secs 
+Phase  2  : 4544 unrouted;      REAL time: 10 secs 
 
-Phase  3  : 1705 unrouted;      REAL time: 13 secs 
+Phase  3  : 1710 unrouted;      REAL time: 15 secs 
 
-Phase  4  : 1705 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 15 secs 
+Phase  4  : 1710 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 17 secs 
 
 Updating file: main.ncd with current fully routed design.
 
-Phase  5  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 17 secs 
+Phase  5  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 19 secs 
 
-Phase  6  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 17 secs 
+Phase  6  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 19 secs 
 
-Phase  7  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 17 secs 
+Phase  7  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 19 secs 
 
-Phase  8  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 17 secs 
+Phase  8  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 19 secs 
 
-Phase  9  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 17 secs 
+Phase  9  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 19 secs 
 
-Phase 10  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 17 secs 
-Total REAL time to Router completion: 17 secs 
-Total CPU time to Router completion: 17 secs 
+Phase 10  : 0 unrouted; (Setup:0, Hold:0, Component Switching Limit:0)     REAL time: 20 secs 
+Total REAL time to Router completion: 20 secs 
+Total CPU time to Router completion: 20 secs 
 
 Partition Implementation Status
 -------------------------------
@@ -163,14 +163,16 @@ Generating Clock Report
 +---------------------+--------------+------+------+------------+-------------+
 |        Clock Net    |   Resource   |Locked|Fanout|Net Skew(ns)|Max Delay(ns)|
 +---------------------+--------------+------+------+------------+-------------+
-|          OK/ok1<24> |  BUFGMUX_X2Y3| No   |  240 |  0.987     |  2.638      |
+|u_OPAL_KELLY_INTERFA |              |      |      |            |             |
+|          CE/ok1<24> |  BUFGMUX_X2Y3| No   |  242 |  0.985     |  2.638      |
 +---------------------+--------------+------+------+------------+-------------+
-|   LOCAL_CLOCK_BUFGP | BUFGMUX_X3Y13| No   |   71 |  0.272     |  1.928      |
+|   LOCAL_CLOCK_BUFGP | BUFGMUX_X3Y13| No   |   72 |  0.283     |  1.927      |
 +---------------------+--------------+------+------+------------+-------------+
-|OK/okHI/core0/core0/ |              |      |      |            |             |
-|        a0/d0/div<4> |         Local|      |    3 |  0.000     | 10.150      |
+|u_OPAL_KELLY_INTERFA |              |      |      |            |             |
+|CE/okHI/core0/core0/ |              |      |      |            |             |
+|        a0/d0/div<4> |         Local|      |    3 |  0.000     | 10.141      |
 +---------------------+--------------+------+------+------------+-------------+
-|       hi_in_0_IBUFG |         Local|      |    5 |  0.258     |  3.783      |
+|       hi_in_0_IBUFG |         Local|      |    5 |  0.885     |  4.688      |
 +---------------------+--------------+------+------+------------+-------------+
 
 * Net Skew is the difference between the minimum and maximum routing
@@ -190,50 +192,55 @@ Asterisk (*) preceding a constraint indicates it was not met.
   Constraint                                |    Check    | Worst Case |  Best Case | Timing |   Timing   
                                             |             |    Slack   | Achievable | Errors |    Score   
 ----------------------------------------------------------------------------------------------------------
+  TS_okSysClk = PERIOD TIMEGRP "okSysClk" 1 | SETUP       |     0.362ns|     9.638ns|       0|           0
+  0 ns HIGH 50%                             | HOLD        |     0.398ns|            |       0|           0
+----------------------------------------------------------------------------------------------------------
   TIMEGRP "okHostINOUT_grp" OFFSET = IN 9.8 | SETUP       |     1.995ns|     7.835ns|       0|           0
   3 ns VALID 9.83 ns BEFORE COMP         "h | HOLD        |     1.080ns|            |       0|           0
   i_in<0>" "RISING"                         |             |            |            |        |            
 ----------------------------------------------------------------------------------------------------------
-  COMP "hi_in<1>" OFFSET = IN 14.13 ns VALI | SETUP       |     4.723ns|     9.407ns|       0|           0
-  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |    10.284ns|            |       0|           0
+  COMP "hi_in<6>" OFFSET = IN 13.33 ns VALI | SETUP       |     4.257ns|     9.073ns|       0|           0
+  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     9.011ns|            |       0|           0
    "RISING"                                 |             |            |            |        |            
 ----------------------------------------------------------------------------------------------------------
-  TS_okHostClk = PERIOD TIMEGRP "okHostClk" | SETUP       |    19.467ns|     1.363ns|       0|           0
-   20.83 ns HIGH 50%                        | HOLD        |     0.394ns|            |       0|           0
+  COMP "hi_in<7>" OFFSET = IN 13.33 ns VALI | SETUP       |     4.656ns|     8.674ns|       0|           0
+  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     8.918ns|            |       0|           0
+   "RISING"                                 |             |            |            |        |            
+----------------------------------------------------------------------------------------------------------
+  COMP "hi_in<5>" OFFSET = IN 13.33 ns VALI | SETUP       |     4.668ns|     8.662ns|       0|           0
+  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     8.868ns|            |       0|           0
+   "RISING"                                 |             |            |            |        |            
+----------------------------------------------------------------------------------------------------------
+  COMP "hi_in<1>" OFFSET = IN 14.13 ns VALI | SETUP       |     4.672ns|     9.458ns|       0|           0
+  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |    10.302ns|            |       0|           0
+   "RISING"                                 |             |            |            |        |            
+----------------------------------------------------------------------------------------------------------
+  COMP "hi_in<4>" OFFSET = IN 13.33 ns VALI | SETUP       |     4.772ns|     8.558ns|       0|           0
+  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     8.872ns|            |       0|           0
+   "RISING"                                 |             |            |            |        |            
+----------------------------------------------------------------------------------------------------------
+  TS_okHostClk = PERIOD TIMEGRP "okHostClk" | SETUP       |    19.429ns|     1.401ns|       0|           0
+   20.83 ns HIGH 50%                        | HOLD        |     0.177ns|            |       0|           0
                                             | MINLOWPULSE |     4.830ns|    16.000ns|       0|           0
-----------------------------------------------------------------------------------------------------------
-  COMP "hi_in<6>" OFFSET = IN 13.33 ns VALI | SETUP       |     4.862ns|     8.468ns|       0|           0
-  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     9.460ns|            |       0|           0
-   "RISING"                                 |             |            |            |        |            
 ----------------------------------------------------------------------------------------------------------
   COMP "hi_out<0>" OFFSET = OUT 11.93 ns AF | MAXDELAY    |     5.138ns|     6.792ns|       0|           0
   TER COMP "hi_in<0>" "RISING"              |             |            |            |        |            
 ----------------------------------------------------------------------------------------------------------
-  COMP "hi_in<7>" OFFSET = IN 13.33 ns VALI | SETUP       |     5.204ns|     8.126ns|       0|           0
-  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     9.262ns|            |       0|           0
-   "RISING"                                 |             |            |            |        |            
-----------------------------------------------------------------------------------------------------------
-  COMP "hi_in<4>" OFFSET = IN 13.33 ns VALI | SETUP       |     5.227ns|     8.103ns|       0|           0
-  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     9.209ns|            |       0|           0
-   "RISING"                                 |             |            |            |        |            
-----------------------------------------------------------------------------------------------------------
-  COMP "hi_in<5>" OFFSET = IN 13.33 ns VALI | SETUP       |     5.263ns|     8.067ns|       0|           0
-  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     9.135ns|            |       0|           0
-   "RISING"                                 |             |            |            |        |            
-----------------------------------------------------------------------------------------------------------
-  TIMEGRP "okHostINOUT_grp" OFFSET = OUT 11 | MAXDELAY    |     5.363ns|     6.267ns|       0|           0
+  TIMEGRP "okHostINOUT_grp" OFFSET = OUT 11 | MAXDELAY    |     5.362ns|     6.268ns|       0|           0
   .63 ns AFTER COMP "hi_in<0>"         "RIS |             |            |            |        |            
   ING"                                      |             |            |            |        |            
 ----------------------------------------------------------------------------------------------------------
-  TS_OK_okHI_dcm_clk0 = PERIOD TIMEGRP "OK_ | SETUP       |     7.035ns|    13.795ns|       0|           0
-  okHI_dcm_clk0" TS_okHostClk HIGH 50%      | HOLD        |     0.305ns|            |       0|           0
+  TS_u_OPAL_KELLY_INTERFACE_okHI_dcm_clk0 = | SETUP       |     6.494ns|    14.336ns|       0|           0
+   PERIOD TIMEGRP         "u_OPAL_KELLY_INT | HOLD        |     0.239ns|            |       0|           0
+  ERFACE_okHI_dcm_clk0" TS_okHostClk HIGH 5 |             |            |            |        |            
+  0%                                        |             |            |            |        |            
 ----------------------------------------------------------------------------------------------------------
-  COMP "hi_in<3>" OFFSET = IN 14.13 ns VALI | SETUP       |     8.708ns|     5.422ns|       0|           0
-  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     7.959ns|            |       0|           0
+  COMP "hi_in<3>" OFFSET = IN 14.13 ns VALI | SETUP       |     8.428ns|     5.702ns|       0|           0
+  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     8.298ns|            |       0|           0
    "RISING"                                 |             |            |            |        |            
 ----------------------------------------------------------------------------------------------------------
-  COMP "hi_in<2>" OFFSET = IN 14.13 ns VALI | SETUP       |     8.840ns|     5.290ns|       0|           0
-  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     7.689ns|            |       0|           0
+  COMP "hi_in<2>" OFFSET = IN 14.13 ns VALI | SETUP       |     8.845ns|     5.285ns|       0|           0
+  D 20.83 ns BEFORE COMP "hi_in<0>"         | HOLD        |     7.769ns|            |       0|           0
    "RISING"                                 |             |            |            |        |            
 ----------------------------------------------------------------------------------------------------------
 
@@ -248,8 +255,9 @@ Derived Constraints for TS_okHostClk
 |           Constraint          | Requirement |-------------+-------------|-------------+-------------|-------------+-------------|
 |                               |             |   Direct    | Derivative  |   Direct    | Derivative  |   Direct    | Derivative  |
 +-------------------------------+-------------+-------------+-------------+-------------+-------------+-------------+-------------+
-|TS_okHostClk                   |     20.830ns|     16.000ns|     13.795ns|            0|            0|            3|        20564|
-| TS_OK_okHI_dcm_clk0           |     20.830ns|     13.795ns|          N/A|            0|            0|        20564|            0|
+|TS_okHostClk                   |     20.830ns|     16.000ns|     14.336ns|            0|            0|            3|        20564|
+| TS_u_OPAL_KELLY_INTERFACE_okHI|     20.830ns|     14.336ns|          N/A|            0|            0|        20564|            0|
+| _dcm_clk0                     |             |             |             |             |             |             |             |
 +-------------------------------+-------------+-------------+-------------+-------------+-------------+-------------+-------------+
 
 All constraints were met.
@@ -261,10 +269,10 @@ All signals are completely routed.
 
 WARNING:Par:283 - There are 2 loadless signals in this design. This design will cause Bitgen to issue DRC warnings.
 
-Total REAL time to PAR completion: 18 secs 
-Total CPU time to PAR completion: 17 secs 
+Total REAL time to PAR completion: 20 secs 
+Total CPU time to PAR completion: 20 secs 
 
-Peak Memory Usage:  866 MB
+Peak Memory Usage:  871 MB
 
 Placer: Placement generated during map.
 Routing: Completed - No errors found.

@@ -1,0 +1,6 @@
+vhdl work "../src/XEM6310/ok/Imp/okLibrary.vhd"
+vhdl work "../src/common/Libraries/std_definitions.vhd"
+vhdl work "../src/XEM6310/ok/OK_INTERFACE.vhd"
+vhdl work "../src/XEM6310/CLOCK_GEN.vhd"
+vhdl work "../src/common/CONTADOR.vhd"
+vhdl work "../src/XEM6310/main.vhd"
