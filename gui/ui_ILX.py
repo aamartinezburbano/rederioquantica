@@ -2,6 +2,11 @@ import logging
 import json
 import os
 
+<<<<<<< HEAD
+=======
+from PyQt5.QtCore import QSettings
+from PyQt5.QtWidgets import QFileDialog, QMessageBox
+>>>>>>> save_settings
 from PyQt5 import QtCore, QtGui, QtWidgets, uic
 
 from core.containers import Dummy
@@ -17,10 +22,20 @@ class ui_ILX(QtWidgets.QWidget):
         self.parent = parent
         self.name = name
 
-        uic.loadUi("gui/ui/ILX_2.ui", self)
+        uic.loadUi("gui/ui/ILX.ui", self)
 
         self.address = ""
+<<<<<<< HEAD
        
+=======
+
+        # QSettings - ~/.config/RRQ/Rede Rio Quântica.conf
+        self.settings = QSettings()
+        
+        # Load settings
+        self.apply_default_settings()
+
+>>>>>>> save_settings
         # Variables
         self.mapVariables()
 
@@ -61,8 +76,13 @@ class ui_ILX(QtWidgets.QWidget):
         self._settings = QtCore.QSettings()
 
     def setupSignalsAndSlots(self):
+<<<<<<< HEAD
         self.ILX_ButtonSave.clicked.connect(self.saveSettings)
         self.ILX_ButtonLoad.clicked.connect(self.loadSettings)
+=======
+        self.btnSave.clicked.connect(self.save_settings)
+        self.btnLoad.clicked.connect(self.load_settings)
+>>>>>>> save_settings
         self.btnConnect.clicked.connect(self.cmdConnectInstrument)
         self.btnUpdate.clicked.connect(self.cmdUpdateStatus)
         self.btnUpdate.setShortcut("F5")
@@ -203,6 +223,7 @@ class ui_ILX(QtWidgets.QWidget):
         obj.setValue(wavelength)
         logging.info(f"ILX: Channel {chan} set wavelength to {wavelength:7.2f} nm")
 
+<<<<<<< HEAD
     def saveSettings(self):
         # Save config for each channel
         for i in range(1, 9):
@@ -224,3 +245,81 @@ class ui_ILX(QtWidgets.QWidget):
         if not hideMsg and os.path.exists(self._settings.fileName()):
             QtWidgets.QMessageBox.information(self, "Configurações", "Configurações carregadas com sucesso!")
             return
+=======
+
+    def apply_default_settings(self):
+        self.mapVariables()  
+        # Configure default values for each widget group
+        for group_name, group_widgets in self._widgets.__dict__.items():
+            if isinstance(group_widgets, dict):
+                for widget_name, widget in group_widgets.items():
+                    if isinstance(widget, QtWidgets.QComboBox):
+                        widget.setCurrentIndex(0)  # Assume the first item is the default
+                    elif isinstance(widget, (QtWidgets.QSpinBox, QtWidgets.QDoubleSpinBox)):
+                        widget.setValue(0)  # General default for SpinBoxes
+                    elif isinstance(widget, QtWidgets.QLineEdit):
+                        widget.setText("")  # Default for LineEdit
+                    elif isinstance(widget, QtWidgets.QRadioButton):
+                        widget.setChecked(False)  # Deselect all RadioButtons
+
+
+
+    def save_settings(self):
+        # Allow user to choose location and file name to save settings
+        fileName, _ = QFileDialog.getSaveFileName(self, "Save Settings", "", "Config Files (*.conf)")
+        if not fileName:
+            return 
+        
+        # Add .conf extension if not present
+        if not fileName.endswith(".conf"):
+            fileName += ".conf"
+
+        # Configure QSettings to save to the chosen file
+        settings = QSettings(fileName, QSettings.IniFormat)
+        # Map widgets
+        self.mapVariables()
+        # Save config for each channel
+        for i in range(1, 9):
+            channel = getattr(self._widgets, f'Ch{i}')
+            settings.setValue(f'channel{i}/power', channel['power'].value())
+            settings.setValue(f'channel{i}/wavelength', channel['wl'].value())
+
+        QMessageBox.information(self, "Settings", "Settings saved successfully!")
+
+    def load_settings(self):
+        # Allow the user to choose the settings file to load
+        fileName, _ = QFileDialog.getOpenFileName(self, "Load Settings", "", "Config Files (*.conf)")
+        if not fileName:
+            return 
+
+        # Check if the file actually exists
+        if not os.path.exists(fileName):
+            QMessageBox.warning(self, "Settings", "Configuration file not found.")
+            return
+
+        # Configure QSettings to load from the chosen file
+        settings = QSettings(fileName, QSettings.IniFormat)
+
+        # Map widgets
+        self.mapVariables()
+
+        # Load config for each channel
+        for group_name, group_widgets in self._widgets.__dict__.items():
+                if isinstance(group_widgets, dict): # Check if the item is a dictionary
+                    for widget_name, widget in group_widgets.items():
+                        # Load values for each widget type
+                        if isinstance(widget, QtWidgets.QComboBox):
+                            index = settings.value(f'{group_name}/{widget_name}', 0, type=int)
+                            widget.setCurrentIndex(index)
+                        elif isinstance(widget, (QtWidgets.QSpinBox, QtWidgets.QDoubleSpinBox)):
+                            value = settings.value(f'{group_name}/{widget_name}', 0, type=float)
+                            widget.setValue(value)
+                        elif isinstance(widget, QtWidgets.QLineEdit):
+                            text = settings.value(f'{group_name}/{widget_name}', "")
+                            widget.setText(text)
+                        elif isinstance(widget, QtWidgets.QRadioButton):
+                            checked = settings.value(f'{group_name}/{widget_name}', False, type=bool)
+                            widget.setChecked(checked)
+        
+        QMessageBox.information(self, "Settings", "Settings loaded successfully!")
+>>>>>>> save_settings
