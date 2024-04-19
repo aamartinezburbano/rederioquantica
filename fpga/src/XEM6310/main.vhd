@@ -83,14 +83,19 @@ architecture Behavioral of main is
     signal COUNTER_SEG      : unsigned(27 downto 0) := (others => '0');
     signal COUNTER_SEG_COMB : unsigned(27 downto 0) := (others => '0');
 
-    signal LED_SEG          : unsigned(7  downto 0) := (others => '0');    
-    signal DAC_VALUE        : std_logic_vector(11  downto 0) := (others => '0');    
+    signal LED_SEG          : unsigned(7  downto 0) := (others => '0');
+
+    signal DAC_CTRL         : std_logic_vector( 7  downto 0) := (others => '0');
+    signal DAC_VALUE_HIGH   : std_logic_vector(11  downto 0) := (others => '0');
+    signal DAC_VALUE_LOW    : std_logic_vector(11  downto 0) := (others => '0');
+
+    signal DAC_SELECT       : std_logic := '0';
+    signal DAC_VALUE        : std_logic_vector(11  downto 0) := (others => '0');
     
     -- ============================================================================================
     
 begin
 
-    GROUND <= (others => '0'); -- all pins around SMA_INPUTS are set to ZERO!
 
     -- ============================================================================================
     -- BEGIN of CONTADOR DE UM SEGUNDO
@@ -119,9 +124,6 @@ begin
         end if;
     end process;
     
-    --LED <= not std_logic_vector(LED_SEG);
-    LED <= not DAC_VALUE(7 downto 0);
-
     -- ============================================================================================
     -- BEGIN of CONTADORES DE PULSOS
     -- ============================================================================================
@@ -168,8 +170,20 @@ begin
             end if;
         end if;
     end process;
+    
+    -- DAC_CTRL vem da interface Python e pode assumir os seguintes valores:
+    --   0 - INDEPENDENT  => saída sempre é o valor que está na interface gráfica (DAC_VALUE_LOW)
+    --   1 - COUNTS A     => dependendo do valor de SMA_INPUT(0) a saída será DAC_VALUE_LOW ou DAC_VALUE_HIGH
+    --   2 - COUNTS B     => dependendo do valor de SMA_INPUT(1) a saída será DAC_VALUE_LOW ou DAC_VALUE_HIGH
+    --   3 - COUNTS C     => dependendo do valor de SMA_INPUT(2) a saída será DAC_VALUE_LOW ou DAC_VALUE_HIGH
+    --   4 - COUNTS D     => dependendo do valor de SMA_INPUT(3) a saída será DAC_VALUE_LOW ou DAC_VALUE_HIGH
+    DAC_SELECT <= '0'          when DAC_CTRL(2 downto 0) = "000" else
+                  SMA_INPUT(0) when DAC_CTRL(2 downto 0) = "001" else
+                  SMA_INPUT(1) when DAC_CTRL(2 downto 0) = "010" else
+                  SMA_INPUT(2) when DAC_CTRL(2 downto 0) = "011" else
+                  SMA_INPUT(3);
 
-    DAC_PM <= DAC_VALUE;
+    DAC_VALUE <= DAC_VALUE_LOW when DAC_SELECT = '0' else DAC_VALUE_HIGH;
 
     -- ============================================================================================
 
@@ -210,15 +224,24 @@ begin
             -- BEGIN of RRQ
             -- ================================================================================================
 
-            RESET       => RESET,                       -- from PC
-            DAC_VALUE   => DAC_VALUE,                   -- from PC
-            COUNTS_A    => PULSE_COUNTER(0).value_ok,   -- to   PC
-            COUNTS_B    => PULSE_COUNTER(1).value_ok,   -- to   PC
-            COUNTS_C    => PULSE_COUNTER(2).value_ok,   -- to   PC
-            COUNTS_D    => PULSE_COUNTER(3).value_ok    -- to   PC
+            RESET                      => RESET,                       -- from PC
+            DAC_CTRL                   => DAC_CTRL,                    -- from PC
+            DAC_VALUE_HIGH             => DAC_VALUE_HIGH,              -- from PC
+            DAC_VALUE_LOW              => DAC_VALUE_LOW,               -- from PC
+
+            COUNTS_A                   => PULSE_COUNTER(0).value_ok,   -- to   PC
+            COUNTS_B                   => PULSE_COUNTER(1).value_ok,   -- to   PC
+            COUNTS_C                   => PULSE_COUNTER(2).value_ok,   -- to   PC
+            COUNTS_D                   => PULSE_COUNTER(3).value_ok    -- to   PC
         );
 
     -- ============================================================================================
+
+    --LED <= not std_logic_vector(LED_SEG);
+    LED <= not DAC_VALUE(7 downto 0);
+
+    GROUND <= (others => '0'); -- all pins around SMA_INPUTS are set to ZERO!
+    DAC_PM <= DAC_VALUE;
 
 end Behavioral;
 

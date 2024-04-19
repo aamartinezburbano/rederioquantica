@@ -34,7 +34,8 @@ class ui_FPGA(QtWidgets.QWidget):
 
     def mapVariables(self):
         self.Counts = { "CountsA": self.CountsA, "CountsB": self.CountsB, "CountsC": self.CountsC, "CountsD": self.CountsD }
-        vars = ["btnConnect", "ledConnected", "cbFpgaModel", "Counts", "DacValue"]
+        vars = ["btnConnect", "ledConnected", "cbFpgaModel", "Counts", 
+                "cbDacCTRL", "DacValueLow", "DacValueHigh"]
         self._widgets = Dummy("FPGA")
         for i in vars:
             widget = getattr(self, i)
@@ -46,7 +47,10 @@ class ui_FPGA(QtWidgets.QWidget):
 
     def setupSignalsAndSlots(self):
         self.btnConnect.clicked.connect(self.cmdConnectInstrument)
-        self.DacValue.valueChanged.connect(self.cmdDacChanged)
+
+        self.cbDacCTRL.currentTextChanged.connect(self.cmdDacCtrl)
+        self.DacValueLow.valueChanged.connect(self.cmdDacChanged)
+        self.DacValueHigh.valueChanged.connect(self.cmdDacChanged)
         
         self._timer = QtCore.QTimer()
         self._timer.timeout.connect(self.slotGetCounts)
@@ -54,7 +58,9 @@ class ui_FPGA(QtWidgets.QWidget):
 
     def setControlsState(self, status:bool):
         status = bool(int(status))
-        self.groupBox.setEnabled(status)
+        for i in range(1, 3):
+            groupBox = getattr(self, f"groupBox_{i}")
+            groupBox.setEnabled(status)
 
     # -------------------------------------------------------------------------
     # Class Logic
@@ -83,16 +89,35 @@ class ui_FPGA(QtWidgets.QWidget):
                 self._timer.start(1000)
                 obj.setText("&Disconnect")
         else:
+            obj.setText("&Connect")
             self.ledConnected.setState(False)
             self.setControlsState(False)
             self._timer.stop()
-            self._fpga.close()
-            obj.setText("&Connect")
+            #self._fpga.close()
+
+    def cmdDacCtrl(self, text:str):
+        mode = self.cbDacCTRL.currentText()
+        if mode == "Independent":
+            self.DacTextLow.setText("Value")
+            self.DacValueLow.setVisible(True)
+            self.DacTextHigh.setVisible(False)
+            self.DacValueHigh.setVisible(False)
+        else:
+            self.DacTextLow.setText("Low")
+            self.DacValueLow.setVisible(True)
+            self.DacTextHigh.setVisible(True)
+            self.DacValueHigh.setVisible(True)
 
     def cmdDacChanged(self, value:int):
         if self._fpga.isOpen():
-            logging.info(f"FPGA setting DAC value to {value * 3.3/4096:.2f}V")
-            self._fpga.SetDAC(value)
+            mode = self.cbDacCTRL.currentIndex()  # int
+            valueLow = self.DacValueLow.value()   # int
+            valueHigh = self.DacValueHigh.value() # int
+
+            logging.info(f"FPGA setting DAC value to: Low = {valueLow * 3.3/4096:.2f}V and High = {valueHigh * 3.3/4096:.2f}V" )
+            dacValue = valueLow + (valueHigh << 12) + (mode << 24)
+            print(f"{dacValue:10d} - {bin(dacValue)[2:]}")
+            self._fpga.SetDAC(dacValue)
 
     @QtCore.pyqtSlot()
     def slotGetCounts(self):

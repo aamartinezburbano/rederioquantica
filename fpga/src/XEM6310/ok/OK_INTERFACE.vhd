@@ -39,7 +39,9 @@ entity OK_INTERFACE is
         -- ====================================================================================
 
         RESET                          : OUT   STD_LOGIC;
-        DAC_VALUE                      : OUT   STD_LOGIC_VECTOR(11  DOWNTO 0); -- from wire in
+        DAC_CTRL                       : OUT   STD_LOGIC_VECTOR( 7  DOWNTO 0); -- from wire in
+        DAC_VALUE_HIGH                 : OUT   STD_LOGIC_VECTOR(11  DOWNTO 0); -- from wire in
+        DAC_VALUE_LOW                  : OUT   STD_LOGIC_VECTOR(11  DOWNTO 0); -- from wire in
         
         COUNTS_A                       : IN    STD_LOGIC_VECTOR(31  DOWNTO 0); -- to   wire out
         COUNTS_B                       : IN    STD_LOGIC_VECTOR(31  DOWNTO 0); -- to   wire out
@@ -258,7 +260,9 @@ begin
             ep_addr    => x"00",
             ep_dataout => ep00wire
         );
-    DAC_VALUE <= ep00wire(11 downto 0);
+    DAC_CTRL       <= ep00wire(31 downto 24); --  8
+    DAC_VALUE_HIGH <= ep00wire(23 downto 12); -- 12
+    DAC_VALUE_LOW  <= ep00wire(11 downto  0); -- 12
     
     --==========
     -- WireOut

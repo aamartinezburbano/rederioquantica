@@ -75,35 +75,35 @@
   </files>
 
   <transforms xmlns="http://www.xilinx.com/XMLSchema">
-    <transform xil_pn:end_ts="1713543917" xil_pn:name="TRAN_copyInitialToXSTAbstractSynthesis" xil_pn:start_ts="1713543917">
+    <transform xil_pn:end_ts="1713556879" xil_pn:name="TRAN_copyInitialToXSTAbstractSynthesis" xil_pn:start_ts="1713556879">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="ReadyToRun"/>
     </transform>
-    <transform xil_pn:end_ts="1713543917" xil_pn:name="TRAN_schematicsToHdl" xil_pn:prop_ck="-860956704900283482" xil_pn:start_ts="1713543917">
+    <transform xil_pn:end_ts="1713556879" xil_pn:name="TRAN_schematicsToHdl" xil_pn:prop_ck="-860956704900283482" xil_pn:start_ts="1713556879">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="ReadyToRun"/>
     </transform>
-    <transform xil_pn:end_ts="1713543917" xil_pn:name="TRAN_regenerateCores" xil_pn:prop_ck="4599003907111720833" xil_pn:start_ts="1713543917">
+    <transform xil_pn:end_ts="1713556879" xil_pn:name="TRAN_regenerateCores" xil_pn:prop_ck="4599003907111720833" xil_pn:start_ts="1713556879">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="ReadyToRun"/>
     </transform>
-    <transform xil_pn:end_ts="1713543917" xil_pn:name="TRAN_SubProjectAbstractToPreProxy" xil_pn:start_ts="1713543917">
+    <transform xil_pn:end_ts="1713556879" xil_pn:name="TRAN_SubProjectAbstractToPreProxy" xil_pn:start_ts="1713556879">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="ReadyToRun"/>
     </transform>
-    <transform xil_pn:end_ts="1713543917" xil_pn:name="TRAN_xawsTohdl" xil_pn:prop_ck="-1341005959244132312" xil_pn:start_ts="1713543917">
+    <transform xil_pn:end_ts="1713556879" xil_pn:name="TRAN_xawsTohdl" xil_pn:prop_ck="-1341005959244132312" xil_pn:start_ts="1713556879">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="ReadyToRun"/>
     </transform>
-    <transform xil_pn:end_ts="1713543917" xil_pn:name="TRAN_SubProjectPreToStructuralProxy" xil_pn:prop_ck="-2098939838453108159" xil_pn:start_ts="1713543917">
+    <transform xil_pn:end_ts="1713556879" xil_pn:name="TRAN_SubProjectPreToStructuralProxy" xil_pn:prop_ck="-2098939838453108159" xil_pn:start_ts="1713556879">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="ReadyToRun"/>
     </transform>
-    <transform xil_pn:end_ts="1713543917" xil_pn:name="TRAN_platgen" xil_pn:prop_ck="3443271068513385035" xil_pn:start_ts="1713543917">
+    <transform xil_pn:end_ts="1713556879" xil_pn:name="TRAN_platgen" xil_pn:prop_ck="3443271068513385035" xil_pn:start_ts="1713556879">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="ReadyToRun"/>
     </transform>
-    <transform xil_pn:end_ts="1713543928" xil_pn:in_ck="6226113546605041374" xil_pn:name="TRANEXT_xstsynthesize_spartan6" xil_pn:prop_ck="8626738627047727642" xil_pn:start_ts="1713543917">
+    <transform xil_pn:end_ts="1713556886" xil_pn:in_ck="6226113546605041374" xil_pn:name="TRANEXT_xstsynthesize_spartan6" xil_pn:prop_ck="8626738627047727642" xil_pn:start_ts="1713556879">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="WarningsGenerated"/>
       <status xil_pn:value="ReadyToRun"/>
@@ -121,11 +121,11 @@
       <outfile xil_pn:name="webtalk_pn.xml"/>
       <outfile xil_pn:name="xst"/>
     </transform>
-    <transform xil_pn:end_ts="1713543928" xil_pn:in_ck="-2400525512150728298" xil_pn:name="TRAN_compileBCD2" xil_pn:prop_ck="5369975691955938141" xil_pn:start_ts="1713543928">
+    <transform xil_pn:end_ts="1713556886" xil_pn:in_ck="-2400525512150728298" xil_pn:name="TRAN_compileBCD2" xil_pn:prop_ck="5369975691955938141" xil_pn:start_ts="1713556886">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="ReadyToRun"/>
     </transform>
-    <transform xil_pn:end_ts="1713543934" xil_pn:in_ck="7011059730655742258" xil_pn:name="TRANEXT_ngdbuild_FPGA" xil_pn:prop_ck="-5713957604994881876" xil_pn:start_ts="1713543928">
+    <transform xil_pn:end_ts="1713556890" xil_pn:in_ck="7011059730655742258" xil_pn:name="TRANEXT_ngdbuild_FPGA" xil_pn:prop_ck="-5713957604994881876" xil_pn:start_ts="1713556886">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="WarningsGenerated"/>
       <status xil_pn:value="ReadyToRun"/>
@@ -135,9 +135,11 @@
       <outfile xil_pn:name="main.ngd"/>
       <outfile xil_pn:name="main_ngdbuild.xrpt"/>
     </transform>
-    <transform xil_pn:end_ts="1713543966" xil_pn:in_ck="-2980117301128237822" xil_pn:name="TRANEXT_map_spartan6" xil_pn:prop_ck="-5657126474599326901" xil_pn:start_ts="1713543934">
+    <transform xil_pn:end_ts="1713556919" xil_pn:in_ck="-2980117301128237822" xil_pn:name="TRANEXT_map_spartan6" xil_pn:prop_ck="-5657126474599326901" xil_pn:start_ts="1713556890">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="ReadyToRun"/>
+      <status xil_pn:value="OutOfDateForOutputs"/>
+      <status xil_pn:value="OutputChanged"/>
       <outfile xil_pn:name="_xmsgs/map.xmsgs"/>
       <outfile xil_pn:name="main.pcf"/>
       <outfile xil_pn:name="main_map.map"/>
@@ -148,7 +150,7 @@
       <outfile xil_pn:name="main_summary.xml"/>
       <outfile xil_pn:name="main_usage.xml"/>
     </transform>
-    <transform xil_pn:end_ts="1713544001" xil_pn:in_ck="-8886275348557664997" xil_pn:name="TRANEXT_par_spartan6" xil_pn:prop_ck="-2362651792651823936" xil_pn:start_ts="1713543966">
+    <transform xil_pn:end_ts="1713556948" xil_pn:in_ck="-8886275348557664997" xil_pn:name="TRANEXT_par_spartan6" xil_pn:prop_ck="-2362651792651823936" xil_pn:start_ts="1713556919">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="WarningsGenerated"/>
       <status xil_pn:value="ReadyToRun"/>
@@ -163,19 +165,20 @@
       <outfile xil_pn:name="main_pad.txt"/>
       <outfile xil_pn:name="main_par.xrpt"/>
     </transform>
-    <transform xil_pn:end_ts="1713544014" xil_pn:in_ck="4774924121320" xil_pn:name="TRANEXT_bitFile_spartan6" xil_pn:prop_ck="5017394210571468131" xil_pn:start_ts="1713544001">
+    <transform xil_pn:end_ts="1713556961" xil_pn:in_ck="4774924121320" xil_pn:name="TRANEXT_bitFile_spartan6" xil_pn:prop_ck="5017394210571468131" xil_pn:start_ts="1713556948">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="WarningsGenerated"/>
       <status xil_pn:value="ReadyToRun"/>
+      <status xil_pn:value="OutOfDateForOutputs"/>
+      <status xil_pn:value="OutputRemoved"/>
       <outfile xil_pn:name="_xmsgs/bitgen.xmsgs"/>
       <outfile xil_pn:name="main.bgn"/>
-      <outfile xil_pn:name="main.bit"/>
       <outfile xil_pn:name="main.drc"/>
       <outfile xil_pn:name="main.ut"/>
       <outfile xil_pn:name="webtalk.log"/>
       <outfile xil_pn:name="webtalk_pn.xml"/>
     </transform>
-    <transform xil_pn:end_ts="1713544001" xil_pn:in_ck="-2980117301128237954" xil_pn:name="TRAN_postRouteTrce" xil_pn:prop_ck="445577401284416184" xil_pn:start_ts="1713543994">
+    <transform xil_pn:end_ts="1713556948" xil_pn:in_ck="-2980117301128237954" xil_pn:name="TRAN_postRouteTrce" xil_pn:prop_ck="445577401284416184" xil_pn:start_ts="1713556941">
       <status xil_pn:value="SuccessfullyRun"/>
       <status xil_pn:value="ReadyToRun"/>
       <outfile xil_pn:name="_xmsgs/trce.xmsgs"/>
