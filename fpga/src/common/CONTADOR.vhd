@@ -19,6 +19,11 @@ architecture Behavioral of CONTADOR is
 
 begin
 
+    -- Fixing clock domain crossing issue
+    --
+    -- since PULSE comes from outside and PULSE is not in sync with
+    -- LOCAL_CLOCK, see need to implement a D-FF and use its output
+    -- inside our code!
     delay_process : process(LOCAL_CLOCK)
     begin
         if (LOCAL_CLOCK'event and LOCAL_CLOCK = '1') then

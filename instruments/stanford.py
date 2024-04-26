@@ -109,7 +109,7 @@ class Stanford(object):
         except:
             raise AttributeError("Could not open resource: {}".format(address))
 
-        if ("Stanford Research Systems,DG645" in self._inst.query("*IDN?")):
+        if ("Stanford Research Systems,DG645" in self._instr.query("*IDN?")):
             logging.info("Connected to Stanford DG645.")
             self._configured = True
         else:

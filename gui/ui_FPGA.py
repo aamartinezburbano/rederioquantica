@@ -1,6 +1,8 @@
-import logging
-import json
 import os
+import json
+import time
+import logging
+import datetime
 
 from PyQt5 import QtCore, QtGui, QtWidgets, uic
 
@@ -35,7 +37,8 @@ class ui_FPGA(QtWidgets.QWidget):
     def mapVariables(self):
         self.Counts = { "CountsA": self.CountsA, "CountsB": self.CountsB, "CountsC": self.CountsC, "CountsD": self.CountsD }
         vars = ["btnConnect", "ledConnected", "cbFpgaModel", "Counts", 
-                "cbDacCTRL", "DacValueLow", "DacValueHigh"]
+                "cbDacCTRL", "DacValueLow", "DacValueHigh",
+                "btnStart", "spinBoxPasso", "spinBoxDelay"]
         self._widgets = Dummy("FPGA")
         for i in vars:
             widget = getattr(self, i)
@@ -51,6 +54,8 @@ class ui_FPGA(QtWidgets.QWidget):
         self.cbDacCTRL.currentTextChanged.connect(self.cmdDacCtrl)
         self.DacValueLow.valueChanged.connect(self.cmdDacChanged)
         self.DacValueHigh.valueChanged.connect(self.cmdDacChanged)
+
+        self.btnStart.clicked.connect(self.cmdStartMeasurement)
         
         self._timer = QtCore.QTimer()
         self._timer.timeout.connect(self.slotGetCounts)
@@ -58,7 +63,7 @@ class ui_FPGA(QtWidgets.QWidget):
 
     def setControlsState(self, status:bool):
         status = bool(int(status))
-        for i in range(1, 3):
+        for i in range(1, 4):
             groupBox = getattr(self, f"groupBox_{i}")
             groupBox.setEnabled(status)
 
@@ -128,3 +133,119 @@ class ui_FPGA(QtWidgets.QWidget):
             self.CountsB.setText(c[1])
             self.CountsC.setText(c[2])
             self.CountsD.setText(c[3])
+
+    def cmdStartMeasurement(self):
+        obj = self.sender()
+        if obj.text() == "&Start":
+            obj.setText("&Stop")
+            self.setControlsState(False)
+            self.spinBoxPasso.setEnabled(False)
+            self.spinBoxDelay.setEnabled(False)
+            self.groupBox_3.setEnabled(True)
+            # FPGA é trigada por qual CONTADOR?
+            mode = self.cbDacCTRL.currentIndex()  # int
+            valueLow = self.DacValueLow.value()   # int
+            valueHigh = self.DacValueHigh.value() # int
+            dacStep = self.spinBoxPasso.value() # dac --> Volts
+            timeStep = self.spinBoxDelay.value() # segundos
+            # Worker
+            self.worker = Worker(self._fpga, dacStep, timeStep, mode, valueLow, valueHigh)
+            # QThread
+            self.thread = QtCore.QThread()
+            # Move worker to the thread
+            self.worker.moveToThread(self.thread)
+            # Connect signals and slots
+            self.thread.started.connect(self.worker.run)
+            self.worker.finished.connect(self.thread.quit)
+            self.worker.finished.connect(self.worker.deleteLater)
+            self.thread.finished.connect(self.thread.deleteLater)
+            # Start the thread
+            self.thread.start()
+            # Worker connect signals and slots
+            self.worker.status.connect(self.cmdMedidaAtualizaValorMod)
+            self.thread.finished.connect(self.eventFinish)
+        else:
+            obj.setText("&Start")
+            self.setControlsState(True)
+            self.spinBoxPasso.setEnabled(True)
+            self.spinBoxDelay.setEnabled(True)
+            self.groupBox_3.setEnabled(True)
+            # se existe uma thread worker.. queremos matar ela..
+            try:
+                self.worker.exit.emit()
+            except:
+                pass
+
+
+    def eventFinish(self):
+        self.btnStart.setText("&Start")
+        self.setControlsState(True)
+        self.spinBoxPasso.setEnabled(True)
+        self.spinBoxDelay.setEnabled(True)
+        self.groupBox_3.setEnabled(True)
+
+
+    def cmdMedidaAtualizaValorMod(self, v:int):
+        self.DacValueHigh.setValue(v)
+
+
+
+class Worker(QtCore.QObject):
+    finished = QtCore.pyqtSignal() # signal <---
+    exit = QtCore.pyqtSignal() # slot --->
+    status = QtCore.pyqtSignal(int) # signal <---
+
+    def __init__(self, fpga, dacStep, timeStep, mode, valueLow, valueHigh):
+        super().__init__()
+
+        self.fpga = fpga
+        self.dacStep = dacStep
+        self.timeStep = timeStep
+        self.mode = mode
+        self.valueLow = valueLow
+        self.valueHigh = valueHigh
+        self.filename = datetime.datetime.now().strftime("%Y.%m.%d-%Hh%Mm%Ss") + ".txt"
+
+        self.i = 0
+        self._exit = False
+        self.exit.connect(self.exitFlag)
+
+    def exitFlag(self):
+        self._exit = True
+
+    def run(self):
+        if self.fpga.isOpen():
+            self.fpga.ResetBoard()
+        else:
+            self.finished.emit()
+
+        self.actualValue = 0
+
+        with open(self.filename, "w") as self.file:
+            self.file.write("#Tensão de Repouso;Tensão de Modulação;Contagens A;Contagens B;Contagens C;Contagens D\n")
+            while True:
+                if self._exit:
+                    break
+                if self.actualValue > 4095:
+                    break
+                self.fazMedida()
+
+        self.finished.emit()
+
+    def fazMedida(self):
+        self.status.emit( int(self.actualValue) )
+        dacValue = self.valueLow + (self.actualValue << 12) + (self.mode << 24)
+        self.fpga.SetDAC(dacValue)
+        time.sleep(0.1)
+        total = [0, 0, 0, 0]
+
+        for i in range(self.timeStep):
+            if self._exit:
+                break
+            time.sleep(1.0)
+            c = self.fpga.GetCounts()
+            for j in range(4):
+                total[j] += int( c[j] )
+
+        self.file.write(f"{self.valueLow:4d};{self.actualValue:4d};{total[0]/self.timeStep:.2f};{total[1]/self.timeStep:.2f};{total[2]/self.timeStep:.2f};{total[3]/self.timeStep:.2f}\n")
+        self.actualValue += self.dacStep
