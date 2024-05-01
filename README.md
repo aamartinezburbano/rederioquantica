@@ -24,6 +24,14 @@
  - ser capaz de manter conexões (com os dispositivos)
 
 
+## Ubuntu 24.05 - LTS 
+
+```sh
+sudo apt-get install liblua5.3-0
+export PYTHONPATH=/caminho_para_o_projeto/redeRioQuantica/fpga/python:$PYTHONPATH
+
+python main.py
+```
 
 
 ## 👀 Resultados 🛸
