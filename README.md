@@ -24,7 +24,7 @@
  - ser capaz de manter conexões (com os dispositivos)
 
 
-## Ubuntu 24.05 - LTS 
+## Ubuntu 24.04 - LTS ⚠️
 
 ```sh
 sudo apt-get install liblua5.3-0
