@@ -8,6 +8,9 @@ debug.log
 fpga/PCB/
 fpga/PCB_v3/
 
+### txt files
+*.txt
+
 ### Xilinx ISE
 #fpga/XEM6010/
 #fpga/XEM6310/
