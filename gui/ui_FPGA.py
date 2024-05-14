@@ -248,4 +248,5 @@ class Worker(QtCore.QObject):
                 total[j] += int( c[j] )
 
         self.file.write(f"{self.valueLow:4d};{self.actualValue:4d};{total[0]/self.timeStep:.2f};{total[1]/self.timeStep:.2f};{total[2]/self.timeStep:.2f};{total[3]/self.timeStep:.2f}\n")
+        self.file.flush()
         self.actualValue += self.dacStep
