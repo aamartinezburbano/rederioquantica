@@ -1,5 +1,6 @@
 ### Specific folders
 dev/
+conf/
 
 ### Specific files
 debug.log
@@ -8,53 +9,63 @@ debug.log
 fpga/PCB/
 fpga/PCB_v3/
 
+### Medidas
+medidas/
+
 ### txt files
 *.txt
 
 ### Xilinx ISE
-#fpga/XEM6010/
-#fpga/XEM6310/
+fpga/XEM*/*
 
-fpga/**/*.bgn
-fpga/**/*.bld
+!fpga/XEM*/*.vhd
+!fpga/XEM*/*.ucf
+!fpga/XEM*/*.gise
+!fpga/XEM*/*.xise
 
-fpga/**/*.cmd_log
+# fpga/XEM6010/
+# fpga/XEM6310/
 
-fpga/**/*.debug
-fpga/**/*.drc
+# fpga/**/*.bgn
+# fpga/**/*.bld
 
-fpga/**/*.html
+# fpga/**/*.cmd_log
 
-fpga/**/*.lso
+# fpga/**/*.debug
+# fpga/**/*.drc
 
-fpga/**/*.map
-fpga/**/*.mrp
+# fpga/**/*.html
 
-fpga/**/*.ncd
-fpga/**/*.ngc
-fpga/**/*.ngd
-fpga/**/*.ngm
-fpga/**/*.ngr
+# fpga/**/*.lso
 
-fpga/**/*.pad
-fpga/**/*.par
-fpga/**/*.pcf
-fpga/**/*.ptwx
+# fpga/**/*.map
+# fpga/**/*.mrp
 
-fpga/**/*.stx
-fpga/**/*.syr
+# fpga/**/*.ncd
+# fpga/**/*.ngc
+# fpga/**/*.ngd
+# fpga/**/*.ngm
+# fpga/**/*.ngr
 
-fpga/**/*.twr
-fpga/**/*.twx
+# fpga/**/*.pad
+# fpga/**/*.par
+# fpga/**/*.pcf
+# fpga/**/*.ptwx
 
-fpga/**/*.unroutes
-fpga/**/*.ut
+# fpga/**/*.stx
+# fpga/**/*.syr
 
-fpga/**/*.xml
-fpga/**/*.xpi
-fpga/**/*.xrpt
-fpga/**/*.xst
-fpga/**/*.xwbt
+# fpga/**/*.twr
+# fpga/**/*.twx
+
+# fpga/**/*.unroutes
+# fpga/**/*.ut
+
+# fpga/**/*.xml
+# fpga/**/*.xpi
+# fpga/**/*.xrpt
+# fpga/**/*.xst
+# fpga/**/*.xwbt
 
 ### Python template
 # Byte-compiled / optimized / DLL files

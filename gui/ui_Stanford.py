@@ -106,7 +106,7 @@ class ui_Stanford(QtWidgets.QWidget):
         widgetName = ["btnConnect", "btnUpdate", "cbxDevices", "ledConnected",
                       "Trigger", "Burst", "Status", "ChAB", "ChCD", "ChEF", "ChGH"]
 
-        self._widgets = Dummy("Stanford")        
+        self._widgets = Dummy("Stanford")
         for i in widgetName:
             widget = getattr(self, i)
             setattr(self._widgets, i, widget)
@@ -202,7 +202,7 @@ class ui_Stanford(QtWidgets.QWidget):
             QtWidgets.QMessageBox.critical(self, "Connect to Stanford",
                                            "<b>Could not connect to this device..</b><p>Maybe it is not an Stanford DG645.</p><p>Press F5 to update the list of GPIB devices..</p>", QtWidgets.QMessageBox.StandardButton.Ok, QtWidgets.QMessageBox.StandardButton.Ok)
         else:
-            logging.info(f"Stanford DG645 connected to {self.address}")
+            logging.info(f"Stanford DG645 connected at {self.address}")
             self.ledConnected.setState(True)
             self.setControlsState(True)
 

@@ -17,6 +17,7 @@ from gui.ui_Home import ui_Home
 from gui.ui_ILX import ui_ILX
 from gui.ui_FPGA import ui_FPGA
 from gui.ui_Stanford import ui_Stanford
+from gui.ui_OSA import ui_OSA
 
 class MainWindow(QtWidgets.QMainWindow):
     companyName = appinfo.__companyName__
@@ -112,6 +113,12 @@ class MainWindow(QtWidgets.QMainWindow):
         self.stackedWidget.addWidget(self.myApp.FPGA)
         sideBarButton = self.myApp.sideBar.addButton("FPGA", "FPGA", "ic_fluent_box_toolbox_24_regular.svg", self.myApp.sideBar.iconColor, True, True, False)
         sideBarButton.toggled.connect( lambda : self.showCenterWidget(self.myApp.FPGA) )
+
+        # OSA
+        self.myApp.OSA = ui_OSA(self, "OSA")
+        self.stackedWidget.addWidget(self.myApp.OSA)
+        sideBarButton = self.myApp.sideBar.addButton("OSA", "OSA", "ic_fluent_bezier_curve_square_20_regular.svg", self.myApp.sideBar.iconColor, True, True, False)
+        sideBarButton.toggled.connect( lambda : self.showCenterWidget(self.myApp.OSA) )
 
         # add more buttons
         # add more buttons

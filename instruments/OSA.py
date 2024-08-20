@@ -52,6 +52,11 @@ class OSA(object):
         return self._connected
 
 
+    @property
+    def isConnected(self):
+        return self._connected
+
+
     def connect(self, GPIB_Addr):
         if self._visa:
             try:

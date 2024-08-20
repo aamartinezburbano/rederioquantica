@@ -106,7 +106,7 @@ class ui_ILX(QtWidgets.QWidget):
             QtWidgets.QMessageBox.critical(self, "Connect to ILX Laser device",
                                            "<b>Could not connect to this device..</b><p>Maybe it is not an ILX Lightwave 7900.</p><p>Press F5 to update the list of GPIB devices..</p>", QtWidgets.QMessageBox.StandardButton.Ok, QtWidgets.QMessageBox.StandardButton.Ok)
         else:
-            logging.info(f"ILX connected to {self.address}")
+            logging.info(f"ILX connected at {self.address}")
             self.ledConnected.setState(True)
             self.setControlsState(True)
             self.cmdReadAllChannels()

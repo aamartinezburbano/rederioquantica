@@ -82,6 +82,7 @@ class ui_FPGA(QtWidgets.QWidget):
         self.plot_graph = pg.PlotWidget()
         self.plot_graph.addLegend()
         #self.plot_graph.setBackground("w")
+        self.plot_graph.setBackground(QtGui.QColor(0, 0, 0, 128))
         self.plot1 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y1, pen='r', name='A')
         self.plot2 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y2, pen='g', name='B')
         self.plot3 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y3, pen='b', name='C')
