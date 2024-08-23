@@ -18,7 +18,7 @@ def isConfigured(func):
         if self._configured:
             return func(self, *args, **kwargs)
         else:
-            logging.warning(f"{self.__class__.__name__}: Not configured..")
+            logging.warning(f"{self.__class__.__name__}: Not configured yet (trying to run {func!r})..")
             return -1
     return func_wrapper
 

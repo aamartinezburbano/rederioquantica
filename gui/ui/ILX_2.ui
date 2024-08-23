@@ -1344,25 +1344,43 @@
   </customwidget>
  </customwidgets>
  <tabstops>
-  <tabstop>cbxDevices</tabstop>
-  <tabstop>btnConnect</tabstop>
-  <tabstop>btnUpdate</tabstop>
   <tabstop>btn_Ch1On</tabstop>
   <tabstop>btn_Ch1Off</tabstop>
+  <tabstop>powerCh1</tabstop>
+  <tabstop>wlCh1</tabstop>
   <tabstop>btn_Ch2On</tabstop>
   <tabstop>btn_Ch2Off</tabstop>
+  <tabstop>powerCh2</tabstop>
+  <tabstop>wlCh2</tabstop>
   <tabstop>btn_Ch3On</tabstop>
   <tabstop>btn_Ch3Off</tabstop>
+  <tabstop>powerCh3</tabstop>
+  <tabstop>wlCh3</tabstop>
   <tabstop>btn_Ch4On</tabstop>
   <tabstop>btn_Ch4Off</tabstop>
+  <tabstop>powerCh4</tabstop>
+  <tabstop>wlCh4</tabstop>
   <tabstop>btn_Ch5On</tabstop>
   <tabstop>btn_Ch5Off</tabstop>
+  <tabstop>powerCh5</tabstop>
+  <tabstop>wlCh5</tabstop>
   <tabstop>btn_Ch6On</tabstop>
   <tabstop>btn_Ch6Off</tabstop>
+  <tabstop>powerCh6</tabstop>
+  <tabstop>wlCh6</tabstop>
   <tabstop>btn_Ch7On</tabstop>
   <tabstop>btn_Ch7Off</tabstop>
+  <tabstop>powerCh7</tabstop>
+  <tabstop>wlCh7</tabstop>
   <tabstop>btn_Ch8On</tabstop>
   <tabstop>btn_Ch8Off</tabstop>
+  <tabstop>powerCh8</tabstop>
+  <tabstop>wlCh8</tabstop>
+  <tabstop>cbxDevices</tabstop>
+  <tabstop>btnConnect</tabstop>
+  <tabstop>ILX_ButtonSave</tabstop>
+  <tabstop>ILX_ButtonLoad</tabstop>
+  <tabstop>btnUpdate</tabstop>
  </tabstops>
  <resources/>
  <connections/>

@@ -403,19 +403,19 @@ class ui_Stanford(QtWidgets.QWidget):
         # Ensures all widgets are mapped correctly
         self.mapVariables()
 
-        # Set default values for each widget group
-        for group_name, group_widgets in self._widgets.__dict__.items():
-            if isinstance(group_widgets, dict):
-                for widget_name, widget in group_widgets.items():
-                    # Set default values according to widget type
-                    if isinstance(widget, QtWidgets.QComboBox):
-                        widget.setCurrentIndex(0)  # Assume the first item is the default value
-                    elif isinstance(widget, (QtWidgets.QSpinBox, QtWidgets.QDoubleSpinBox)):
-                        widget.setValue(0)  # General default for SpinBoxes
-                    elif isinstance(widget, QtWidgets.QLineEdit):
-                        widget.setText("")  # Default for LineEdit
-                    elif isinstance(widget, QtWidgets.QRadioButton):
-                        widget.setChecked(False)  # Deselect all RadioButtons
+        # # Set default values for each widget group
+        # for group_name, group_widgets in self._widgets.__dict__.items():
+        #     if isinstance(group_widgets, dict):
+        #         for widget_name, widget in group_widgets.items():
+        #             # Set default values according to widget type
+        #             if isinstance(widget, QtWidgets.QComboBox):
+        #                 widget.setCurrentIndex(0)  # Assume the first item is the default value
+        #             elif isinstance(widget, (QtWidgets.QSpinBox, QtWidgets.QDoubleSpinBox)):
+        #                 widget.setValue(0)  # General default for SpinBoxes
+        #             elif isinstance(widget, QtWidgets.QLineEdit):
+        #                 widget.setText("")  # Default for LineEdit
+        #             elif isinstance(widget, QtWidgets.QRadioButton):
+        #                 widget.setChecked(False)  # Deselect all RadioButtons
 
 
     def save_settings(self):

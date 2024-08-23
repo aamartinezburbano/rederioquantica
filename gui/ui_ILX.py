@@ -2,8 +2,6 @@ import logging
 import json
 import os
 
-from PyQt5.QtCore import QSettings
-from PyQt5.QtWidgets import QFileDialog, QMessageBox
 from PyQt5 import QtCore, QtGui, QtWidgets, uic
 
 from core.containers import Dummy
@@ -205,19 +203,27 @@ class ui_ILX(QtWidgets.QWidget):
         logging.info(f"ILX: Channel {chan} set wavelength to {wavelength:7.2f} nm")
 
     def apply_default_settings(self):
-        self.mapVariables()  
+        self.mapVariables()
+        self._settings = QtCore.QSettings()
         # Configure default values for each widget group
         for group_name, group_widgets in self._widgets.__dict__.items():
             if isinstance(group_widgets, dict):
                 for widget_name, widget in group_widgets.items():
-                    if isinstance(widget, QtWidgets.QComboBox):
-                        widget.setCurrentIndex(0)  # Assume the first item is the default
-                    elif isinstance(widget, (QtWidgets.QSpinBox, QtWidgets.QDoubleSpinBox)):
-                        widget.setValue(0)  # General default for SpinBoxes
-                    elif isinstance(widget, QtWidgets.QLineEdit):
-                        widget.setText("")  # Default for LineEdit
-                    elif isinstance(widget, QtWidgets.QRadioButton):
-                        widget.setChecked(False)  # Deselect all RadioButtons
+                    print(f"{self.name=}")
+                    # print(f"{group_name=}")
+                    # print(f"{widget_name=}")
+                    # print(f"{widget=}")
+                    
+                    # print(f"{group_widgets=}")
+
+                    # if isinstance(widget, QtWidgets.QComboBox):
+                    #     widget.setCurrentIndex(0)  # Assume the first item is the default
+                    # elif isinstance(widget, (QtWidgets.QSpinBox, QtWidgets.QDoubleSpinBox)):
+                    #     widget.setValue(0)  # General default for SpinBoxes
+                    # elif isinstance(widget, QtWidgets.QLineEdit):
+                    #     widget.setText("")  # Default for LineEdit
+                    # elif isinstance(widget, QtWidgets.QRadioButton):
+                    #     widget.setChecked(False)  # Deselect all RadioButtons
 
     def save_settings(self):
         # Allow user to choose location and file name to save settings
@@ -230,7 +236,7 @@ class ui_ILX(QtWidgets.QWidget):
             fileName += ".conf"
 
         # Configure QSettings to save to the chosen file
-        settings = QSettings(fileName, QSettings.IniFormat)
+        settings = QtCore.QSettings(fileName, QtCore.QSettings.IniFormat)
         # Map widgets
         self.mapVariables()
         # Save config for each channel
@@ -239,21 +245,21 @@ class ui_ILX(QtWidgets.QWidget):
             settings.setValue(f'channel{i}/power', channel['power'].value())
             settings.setValue(f'channel{i}/wavelength', channel['wl'].value())
 
-        QMessageBox.information(self, "Settings", "Settings saved successfully!")
+        QtWidgets.QMessageBox.information(self, "Settings", "Settings saved successfully!")
 
     def load_settings(self):
         # Allow the user to choose the settings file to load
-        fileName, _ = QFileDialog.getOpenFileName(self, "Load Settings", "", "Config Files (*.conf)")
+        fileName, _ = QtWidgets.QFileDialog.getOpenFileName(self, "Load Settings", "", "Config Files (*.conf)")
         if not fileName:
             return 
 
         # Check if the file actually exists
         if not os.path.exists(fileName):
-            QMessageBox.warning(self, "Settings", "Configuration file not found.")
+            QtWidgets.QMessageBox.warning(self, "Settings", "Configuration file not found.")
             return
 
         # Configure QSettings to load from the chosen file
-        settings = QSettings(fileName, QSettings.IniFormat)
+        settings = QtCore.QSettings(fileName, QtCore.QSettings.IniFormat)
 
         # Map widgets
         self.mapVariables()
@@ -276,4 +282,4 @@ class ui_ILX(QtWidgets.QWidget):
                             checked = settings.value(f'{group_name}/{widget_name}', False, type=bool)
                             widget.setChecked(checked)
         
-        QMessageBox.information(self, "Settings", "Settings loaded successfully!")
+        QtWidgets.QMessageBox.information(self, "Settings", "Settings loaded successfully!")

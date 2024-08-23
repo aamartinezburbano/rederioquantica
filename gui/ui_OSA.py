@@ -265,7 +265,7 @@ class ui_OSA(QtWidgets.QWidget):
                                            QtWidgets.QMessageBox.StandardButton.Ok, QtWidgets.QMessageBox.StandardButton.Ok)
             return
         
-        if not self._instrument.isConnected():
+        if not self._instrument.isConnected:
             QtWidgets.QMessageBox.critical(self, "Connect to MS9710B",
                                            "<b>Could not connect to this device..</b><p>Maybe it is not an Anritsu MS9710B.</p><p>Press F5 to update the list of GPIB devices..</p>",
                                            QtWidgets.QMessageBox.StandardButton.Ok, QtWidgets.QMessageBox.StandardButton.Ok)
@@ -284,7 +284,7 @@ class ui_OSA(QtWidgets.QWidget):
         self.address = self._widgets.cbxDevices.currentText()
 
         # Update GPIB list        
-        listDevices = self._instrument.getGPIBdevices()
+        listDevices = self._instrument.list_devices
         self._widgets.cbxDevices.clear()
         if len(listDevices) == 0:
             self._widgets.cbxDevices.addItems(["Not found"])
@@ -296,7 +296,7 @@ class ui_OSA(QtWidgets.QWidget):
             self._widgets.cbxDevices.setCurrentIndex(idx)
 
         # if connected.. update values?
-        if self._instrument.isConnected():
+        if self._instrument.isConnected:
             self.ledConnected.setState(True)
             self.setControlsState(True)
             self.cmdUpdateEverything()
@@ -484,16 +484,22 @@ class Worker(QtCore.QObject):
 
     def run(self):
         self.data = {'x':[], 'y1':[], 'y2':[]}
+        
+        print(f"{self.inst.isConnected=}")
         if self.inst.isConnected == False:
             self.finished.emit()
             return
 
+        print(f"{self.repeat=}")
         if self.repeat == True:
             while True:
                 if self._exit:
                     break
                 self.fazMedida()
         else:
+            self.inst.Sweep_Single
+            time.sleep(1)
+            print(f"{self.inst.Measuring=}")
             self.fazMedida()
 
         self.finished.emit()
@@ -514,14 +520,16 @@ class Worker(QtCore.QObject):
             measurementA = self.inst.Memory_Data_DBA
             measurementB = self.inst.Memory_Data_DBB
             self.data['x'] = measurementA[0]
-            if self.trace == "AB":
-                self.data['y1'] = measurementA[1]
-                self.data['y2'] = measurementB[1]
-            elif self.trace == "A_B":
-                self.data['y1'] = measurementA[1] - measurementB[1]
-                self.data['y2'] = []
-            else:
-                self.data['y1'] = measurementB[1] - measurementA[1]
-                self.data['y2'] = []
+            self.data['y1'] = measurementA[1]
+            self.data['y2'] = measurementB[1]
+            #if self.trace == "AB":
+            #    self.data['y1'] = measurementA[1]
+            #    self.data['y2'] = measurementB[1]
+            #elif self.trace == "A_B":
+            #    self.data['y1'] = measurementA[1] - measurementB[1]
+            #    self.data['y2'] = []
+            #else:
+            #    self.data['y1'] = measurementB[1] - measurementA[1]
+            #    self.data['y2'] = []
 
         self.plotdata.emit(self.data)
