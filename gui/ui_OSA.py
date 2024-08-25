@@ -157,6 +157,12 @@ class ui_OSA(QtWidgets.QWidget):
         self.plot_x = []
         self.plot_y1 = []
         self.plot_y2 = []
+        color = self.palette().color(QtGui.QPalette.Window)
+        self.plot_graph.setBackground(color)
+        self.plot_graph.showAxes(True)
+        self.plot_graph.setDefaultPadding(0)
+        self.plot_graph.setContentsMargins(10, 10, 10, 10)
+        self.plot_graph.showGrid(True, True, 0.1)
         self.plot_graph.addLegend()
         self.plot_graph.setBackground(QtGui.QColor(0, 0, 0, 128))
         self.plot1 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y1, pen='y', name='A')
@@ -392,6 +398,7 @@ class ui_OSA(QtWidgets.QWidget):
     def cmdPlotData(self, data):
         self.plot1.setData(x=data['x'], y=data['y1'])
         self.plot2.setData(x=data['x'], y=data['y2'])
+        self.plot_graph.autoRange()
 
 
     def eventFinish(self):

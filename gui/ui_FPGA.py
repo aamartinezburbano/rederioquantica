@@ -80,6 +80,12 @@ class ui_FPGA(QtWidgets.QWidget):
         self.plot_y4 = []
         # pyqtgraph
         self.plot_graph = pg.PlotWidget()
+        color = self.palette().color(QtGui.QPalette.Window)
+        self.plot_graph.setBackground(color)
+        self.plot_graph.showAxes(True)
+        self.plot_graph.setDefaultPadding(0)
+        self.plot_graph.setContentsMargins(0, 0, 0, 0)
+        self.plot_graph.showGrid(True, True, 0.1)
         self.plot_graph.addLegend()
         #self.plot_graph.setBackground("w")
         self.plot_graph.setBackground(QtGui.QColor(0, 0, 0, 128))
