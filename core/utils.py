@@ -259,12 +259,12 @@ def createResourcePixmapPyFile(outputFile, iconFile):
 
 def addFont(filename):
     id = QtGui.QFontDatabase.addApplicationFont(filename)
-    _fontstr = QtGui.QFontDatabase.applicationFontFamilies(id)[0]
-    return _fontstr
+    fontstr = QtGui.QFontDatabase.applicationFontFamilies(id)[0]
+    return fontstr
 
 def setAppFont(fontstr, fontsize=10):
-    _font = QtGui.QFont(_fontstr, fontsize)
+    font = QtGui.QFont(fontstr, fontsize)
     app = QtWidgets.QApplication.instance()
-    app.setFont(_font)
+    app.setFont(font)
 
 # setAppFont(addFont("fonts/UbuntuMonoNerdFont-Regular.ttf"), 10)
