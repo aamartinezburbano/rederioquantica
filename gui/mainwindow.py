@@ -8,7 +8,7 @@ from addons.messageLogger import QLogger
 
 import core.appinfo as appinfo
 from core.containers import Dummy
-from core.utils import SvgConverter
+from core.utils import SvgConverter, addFont, setAppFont
 
 # from gui.stylesheet import build
 
@@ -27,6 +27,8 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def __init__(self):
         super().__init__()
+
+        setAppFont(addFont("fonts/UbuntuMonoNerdFont-Regular.ttf"), 10)
 
         # QCoreApplication pointer to this window
         QtCore.QCoreApplication.instance().app = self
