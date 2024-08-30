@@ -148,6 +148,7 @@ class ui_OSA(QtWidgets.QWidget):
         self._settings = QtCore.QSettings()
         # Verifica alteracoes
         self._changes = {}
+        self._configured = False
         # Cria o temporizador para atraso no envio dos comandos
         self.timer = QtCore.QTimer(self)
         self.timer.setSingleShot(True)
@@ -214,8 +215,8 @@ class ui_OSA(QtWidgets.QWidget):
         self.pushButton_PeakSearch.clicked.connect(self.cmdProcessChanges)
         self.pushButton_DipSearch.clicked.connect(self.cmdProcessChanges)
 
-        self.pushButton_Single.clicked.connect(self.cmdProcessChanges)
-        self.pushButton_Repeat.clicked.connect(self.cmdProcessChanges)
+        self.pushButton_Single.clicked.connect(self.cmdSingle)
+        self.pushButton_Repeat.clicked.connect(self.cmdSweep)
         self.pushButton_SaveA.clicked.connect(self.cmdProcessChanges)
         self.pushButton_SaveB.clicked.connect(self.cmdProcessChanges)
         self.pushButton_SaveAB.clicked.connect(self.cmdProcessChanges)
@@ -258,11 +259,13 @@ class ui_OSA(QtWidgets.QWidget):
 
 
     def cmdConnectInstrument(self, checked:bool):
+        self._configured = False
         # widget = self.sender()
         self.ledConnected.setState(False)
         self.setControlsState(False)
 
         self.address = self._widgets.cbxDevices.currentText()
+        self.address = self.address[self.address.find("[")+1:-1]
         if not (self.address in ["", "Not found"]):
             self._instrument.connect(self.address)
         else:
@@ -290,7 +293,12 @@ class ui_OSA(QtWidgets.QWidget):
         self.address = self._widgets.cbxDevices.currentText()
 
         # Update GPIB list        
-        listDevices = self._instrument.list_devices
+        listDevices = []
+
+        listDevicesEx = self._instrument.list_devices_ex
+        for key, value in listDevicesEx.items():
+            listDevices.append(f"{value} [{key}]")
+
         self._widgets.cbxDevices.clear()
         if len(listDevices) == 0:
             self._widgets.cbxDevices.addItems(["Not found"])
@@ -311,6 +319,77 @@ class ui_OSA(QtWidgets.QWidget):
             self.setControlsState(False)
 
 
+    def cmdSingle(self):
+        if not self._configured:
+            if self.radioButton_MemoryA.isChecked():
+                self._instrument.Memory_Select = "A"
+            else:
+                self._instrument.Memory_Select = "B"
+            if self.radioButton_AtnOn.isChecked():
+                self._instrument.Level_Opt_Att = "ON"
+            else:
+                self._instrument.Level_Opt_Att = "OFF"
+            self._instrument.Wavelength_Start = self.doubleSpinBox_StartWL.value()
+            self._instrument.Wavelength_Stop = self.doubleSpinBox_StopWL.value()
+            self._instrument.Level_Log_Scale = self.doubleSpinBox_LogLevel.value()
+            self._instrument.Level_Ref_Level = self.doubleSpinBox_RefLevel.value()
+            self._instrument.Resolution_Res = self.comboBox_Resolution.currentText()
+            self._instrument.VBW = self.comboBox_VBW.currentText()
+            self._instrument.Sampling_Points = self.comboBox_SamplingPoints.currentText()
+            self._instrument.Trace_Select = self.comboBox_TraceSelect.currentText()
+            self._instrument.Average_Point_Average = self.comboBox_AVT.currentText()
+            self._instrument.Average_Sweep_Average = self.comboBox_AVS.currentText()
+            self._instrument.Average_Smooth = self.comboBox_SMT.currentText()
+            self._configured = True
+
+        self._widgets.pushButton_Single.setEnabled(False)
+        self._widgets.pushButton_Repeat.setEnabled(False)
+        memory = "A" if self.radioButton_MemoryA.isChecked() else "B"
+        trace = self.comboBox_TraceSelect.currentText()
+        self._instrument.Sweep_Single
+        self.createThread(True, memory, trace, False)
+
+
+    def cmdSweep(self):
+        if not self._configured:
+            if self.radioButton_MemoryA.isChecked():
+                self._instrument.Memory_Select = "A"
+            else:
+                self._instrument.Memory_Select = "B"
+            if self.radioButton_AtnOn.isChecked():
+                self._instrument.Level_Opt_Att = "ON"
+            else:
+                self._instrument.Level_Opt_Att = "OFF"
+            self._instrument.Wavelength_Start = self.doubleSpinBox_StartWL.value()
+            self._instrument.Wavelength_Stop = self.doubleSpinBox_StopWL.value()
+            self._instrument.Level_Log_Scale = self.doubleSpinBox_LogLevel.value()
+            self._instrument.Level_Ref_Level = self.doubleSpinBox_RefLevel.value()
+            self._instrument.Resolution_Res = self.comboBox_Resolution.currentText()
+            self._instrument.VBW = self.comboBox_VBW.currentText()
+            self._instrument.Sampling_Points = self.comboBox_SamplingPoints.currentText()
+            self._instrument.Trace_Select = self.comboBox_TraceSelect.currentText()
+            self._instrument.Average_Point_Average = self.comboBox_AVT.currentText()
+            self._instrument.Average_Sweep_Average = self.comboBox_AVS.currentText()
+            self._instrument.Average_Smooth = self.comboBox_SMT.currentText()
+            self._configured = True
+
+        obj = self._widgets.pushButton_Repeat
+        memory = "A" if self.radioButton_MemoryA.isChecked() else "B"
+        trace = self.comboBox_TraceSelect.currentText()
+        if obj.text() == "Repeat":
+            self._widgets.pushButton_Single.setEnabled(False)
+            obj.setText("Stop")
+            self._instrument.Sweep_Repeat
+            # create thread    v
+            self.createThread(True, memory, trace, True)
+        else:
+            self._widgets.pushButton_Single.setEnabled(True)
+            obj.setText("Repeat")
+            self._instrument.Sweep_Stop
+            # kill thread      v
+            self.createThread(False, memory, trace, True)
+
+
     def cmdUpdateEverything(self):
         print("Processando mudancas!!!")
         if self._instrument.isConnected == False:
@@ -319,8 +398,6 @@ class ui_OSA(QtWidgets.QWidget):
 
         # Envia comandos para o instrumento com base nas mudanças registradas
         for element, value in self._changes.items():
-            print(f"{element=}, {value=}")
-
             if   element == "radioButton_MemoryA":
                 self._instrument.Memory_Select = "A"
             elif element == "radioButton_MemoryA":
@@ -370,34 +447,17 @@ class ui_OSA(QtWidgets.QWidget):
                 fileName = self.getSaveFileName()
                 if not (fileName is None):
                     self._instrument.save_Data_Channel(fileName, "AB")
-            elif element == "pushButton_Single":
-                self._widgets.pushButton_Repeat.setEnabled(False)
-                trace = self.comboBox_TraceSelect.currentText()
-                self._instrument.Sweep_Single
-                self.createThread(True, trace, False)
-            elif element == "pushButton_Repeat":
-                obj = self._widgets.pushButton_Repeat
-                trace = self.comboBox_TraceSelect.currentText()
-                if obj.text() == "Repeat":
-                    self._widgets.pushButton_Single.setEnabled(False)
-                    obj.setText("Stop")
-                    self._instrument.Sweep_Repeat
-                    # create thread    v
-                    self.createThread(True, trace, True)
-                else:
-                    self._widgets.pushButton_Single.setEnabled(True)
-                    obj.setText("Repeat")
-                    self._instrument.Sweep_Stop
-                    # kill thread      v
-                    self.createThread(False, trace, True)
 
         # Limpa o dicionário de mudanças após enviar os comandos
         self._changes.clear()
 
 
     def cmdPlotData(self, data):
-        self.plot1.setData(x=data['x'], y=data['y1'])
-        self.plot2.setData(x=data['x'], y=data['y2'])
+        #if self.comboBox_TraceSelect.currentText() == "A":
+        if self.radioButton_MemoryA.isChecked():
+            self.plot1.setData(x=data['x1'], y=data['y1'])
+        else:
+            self.plot2.setData(x=data['x2'], y=data['y2'])
         self.plot_graph.autoRange()
 
 
@@ -409,10 +469,16 @@ class ui_OSA(QtWidgets.QWidget):
         obj.setText("Repeat")
 
 
-    def createThread(self, status, trace, repeat):
+    def createThread(self, status, memory, trace, repeat):
         if bool(status) == True:
+            # se existe uma thread worker.. queremos matar ela..
+            try:
+                self.worker.exit.emit()
+            except:
+                pass
+
             # Worker
-            self.worker = Worker(self._instrument, trace, repeat)
+            self.worker = Worker(self._instrument, memory, trace, repeat)
             # QThread
             self.thread = QtCore.QThread()
             # Move worker to the thread
@@ -453,10 +519,12 @@ class ui_OSA(QtWidgets.QWidget):
             self._changes[widget_name] = sender.text()
         # Reinicia o temporizador toda vez que há uma interação do usuário
         if "pushButton" in widget_name:
-            self.timer.start(1) # 1 msec
+            #self.timer.start(1) # 1 msec
+            print("No Timer!!!")
+            self.cmdUpdateEverything()
         else:
-            self.timer.start(1000) # 1000 msec
-        print("Ativando Timer!!!")
+            print("Ativando Timer!!!")
+            self.timer.start(500) # 1000 msec
 
 
 
@@ -478,9 +546,10 @@ class Worker(QtCore.QObject):
     status = QtCore.pyqtSignal(int) # signal <---
     plotdata = QtCore.pyqtSignal(object) # signal <---
 
-    def __init__(self, inst, trace, repeat=False):
+    def __init__(self, inst, memory, trace, repeat=False):
         super().__init__()
         self.inst = inst
+        self.memory = memory
         self.trace = trace
         self.repeat = repeat
         self._exit = False
@@ -490,53 +559,53 @@ class Worker(QtCore.QObject):
         self._exit = True
 
     def run(self):
-        self.data = {'x':[], 'y1':[], 'y2':[]}
-        
+        self.data = {'x1':[], 'x2':[], 'y1':[], 'y2':[]}
+
+        logging.info("<Thread> Start")
         print(f"{self.inst.isConnected=}")
         if self.inst.isConnected == False:
             self.finished.emit()
             return
 
+        if self.memory == "A":
+            self.inst.Memory_Select = "A"
+        else:
+            self.inst.Memory_Select = "B"
+
         print(f"{self.repeat=}")
         if self.repeat == True:
-            while True:
-                if self._exit:
-                    break
-                self.fazMedida()
+            logging.info("<Thread> Repeat")
+            #while True:
+            #    if self._exit:
+            #        break
+            #    self.fazMedida()
         else:
+            logging.info("<Thread> Single")
             self.inst.Sweep_Single
-            time.sleep(1)
-            print(f"{self.inst.Measuring=}")
             self.fazMedida()
 
+        logging.info("<Thread> End")
         self.finished.emit()
 
     def fazMedida(self):
         # [x, y, type="LIN"|"LOG"]
-        if self.trace == "A":
+        measuring = self.inst.Measuring
+        while (measuring != 0):
+            if self._exit:
+                return
+            time.sleep(0.5)
+            measuring = self.inst.Measuring
+
+        if self._exit:
+            return
+
+        if self.memory == "A":
             measurement = self.inst.Memory_Data_DBA
-            self.data['x'] = measurement[0]
+            self.data['x1'] = measurement[0]
             self.data['y1'] = measurement[1]
-            self.data['y2'] = []
-        if self.trace == "B":
-            measurement = self.inst.Memory_Data_DBB
-            self.data['x'] = measurement[0]
-            self.data['y1'] = []
-            self.data['y2'] = measurement[1]
         else:
-            measurementA = self.inst.Memory_Data_DBA
-            measurementB = self.inst.Memory_Data_DBB
-            self.data['x'] = measurementA[0]
-            self.data['y1'] = measurementA[1]
-            self.data['y2'] = measurementB[1]
-            #if self.trace == "AB":
-            #    self.data['y1'] = measurementA[1]
-            #    self.data['y2'] = measurementB[1]
-            #elif self.trace == "A_B":
-            #    self.data['y1'] = measurementA[1] - measurementB[1]
-            #    self.data['y2'] = []
-            #else:
-            #    self.data['y1'] = measurementB[1] - measurementA[1]
-            #    self.data['y2'] = []
+            measurement = self.inst.Memory_Data_DBB
+            self.data['x2'] = measurement[0]
+            self.data['y2'] = measurement[1]
 
         self.plotdata.emit(self.data)

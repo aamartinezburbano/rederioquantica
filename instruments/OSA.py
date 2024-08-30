@@ -5,6 +5,7 @@
 #
 #
 
+import logging
 import numpy as np
 
 
@@ -48,6 +49,18 @@ class OSA(object):
 
 
     @property
+    def list_devices_ex(self):
+        if self._visa:
+            resources = self._rm.list_resources_info('GPIB?*::INSTR')
+            if resources != ():
+                d = {}
+                for i, j in resources.items():
+                    d[i] = [j.alias if j.alias is not None else j.resource_name][0]
+                return d
+        return {}
+
+
+    @property
     def connected(self):
         return self._connected
 
@@ -62,10 +75,16 @@ class OSA(object):
             try:
                 self._instr = self._rm.open_resource(GPIB_Addr)
                 self._instr.write("*CLS")
-                self._instr.timeout = 15000
-                self._connected = True
+                self._instr.timeout = 5000
             except:
+                raise AttributeError("Could not open resource: {}".format(GPIB_Addr))
+
+            if ("ANRITSU,MS9710B" in self._instr.query("*IDN?")):
+                self._connected = True
+                logging.info(f"{self.__class__.__name__}: Connected to MS9710B at {GPIB_Addr}.")
+            else:
                 self._connected = False
+                logging.warning(f"{self.__class__.__name__}: Wrong instrument. Not an MS9710B.")
 
 
     @property
@@ -558,9 +577,12 @@ class OSA(object):
         return [seq[i:i+length] for i in range(0, len(seq), length)]
 
 
-    def __BinaryFormat(self, data):
+    def __BinaryFormat(self, data, ch="A"):
         scale = self.Level_Level_Scale
-        start, stop, n_points = [float(i) for i in self.Memory_Data_Format_A.split(",")]
+        if ch == "A":
+            start, stop, n_points = [float(i) for i in self.Memory_Data_Format_A.split(",")]
+        else:
+            start, stop, n_points = [float(i) for i in self.Memory_Data_Format_B.split(",")]
         dx = np.linspace(start, stop, int(n_points))
         if "LOG" in scale:
             # LOG SCALE
@@ -590,7 +612,7 @@ class OSA(object):
     def Memory_Data_DBA(self):
         self._instr.write("DBA?")
         data = self._instr.read_raw()
-        return self.__BinaryFormat(data)
+        return self.__BinaryFormat(data, "A")
 
 
     @property
@@ -598,7 +620,7 @@ class OSA(object):
     def Memory_Data_DBB(self):
         self._instr.write("DBB?")
         data = self._instr.read_raw()
-        return self.__BinaryFormat(data)
+        return self.__BinaryFormat(data, "B")
 
 
     @property

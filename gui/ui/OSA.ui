@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>993</width>
-    <height>659</height>
+    <height>663</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -298,32 +298,32 @@
           </property>
           <item>
            <property name="text">
-            <string>1 MHz</string>
+            <string>1000000</string>
            </property>
           </item>
           <item>
            <property name="text">
-            <string>100 kHz</string>
+            <string>100000</string>
            </property>
           </item>
           <item>
            <property name="text">
-            <string>10 kHz</string>
+            <string>10000</string>
            </property>
           </item>
           <item>
            <property name="text">
-            <string>1 kHz</string>
+            <string>1000</string>
            </property>
           </item>
           <item>
            <property name="text">
-            <string>100 Hz</string>
+            <string>100</string>
            </property>
           </item>
           <item>
            <property name="text">
-            <string>10 Hz</string>
+            <string>10</string>
            </property>
           </item>
          </widget>
