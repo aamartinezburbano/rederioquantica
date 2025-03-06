@@ -29,7 +29,7 @@ class ILX_Lightwave:
         self._configured = False
 
         if address is not None:
-            self.configure(address)
+            self.connect(address)
 
         logging.info(f"{self.__class__.__name__}: ILX started..")
 
@@ -51,6 +51,15 @@ class ILX_Lightwave:
         if ("ILX Lightwave,7900 System" in self._instr.query("*IDN?")):
             self._configured = True
             logging.info(f"{self.__class__.__name__}: Connected to ILX Lightwave at {address}.")
+            self._instr.write("ENABle:EVEnt")
+            self._instr.write("MESSAGE \"HELLO WORLD\"")
+            self._instr.write("CH 9")
+            self._instr.write(":SHUTTER 1")
+            self._instr.write(":MODE 1")
+            self._instr.write(":COH 0")
+            self._instr.write(":MOD 0")
+            self._instr.write("*CLS")
+            
         else:
             logging.warning(f"{self.__class__.__name__}: Wrong instrument. Not an ILX Lightwave.")
 
