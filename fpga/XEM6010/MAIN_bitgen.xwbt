@@ -1,8 +1,0 @@
-INTSTYLE=ise
-INFILE=/shared/ContadorFPGA/VHDL/MAIN.ncd
-OUTFILE=/shared/ContadorFPGA/VHDL/MAIN.bit
-FAMILY=Spartan3E
-PART=xc3s1200e-4ft256
-WORKINGDIR=/shared/ContadorFPGA/VHDL
-LICENSE=WebPack
-USER_INFO=__0_0_0
