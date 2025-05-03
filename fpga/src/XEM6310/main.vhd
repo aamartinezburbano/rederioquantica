@@ -78,6 +78,7 @@ architecture Behavioral of main is
     signal PULSE_COUNTER                    : COUNTER_ARRAY_T(3 downto 0) := (others => COUNTER_ZERO);
     
     signal RESET            : std_logic := '0';
+    signal OR_RESET_ONE_SEG : std_logic := '0';
 
     signal COMP_ONE_SEG     : std_logic := '0';
     signal COUNTER_SEG      : unsigned(27 downto 0) := (others => '0');
@@ -104,16 +105,18 @@ begin
     one_seg_counter_process : process(LOCAL_CLOCK)
     begin
         if (LOCAL_CLOCK'event and LOCAL_CLOCK = '1') then
-            if (COMP_ONE_SEG = '1') then
+            if (RESET = '1') or (COMP_ONE_SEG = '1') then
                 COUNTER_SEG <= (0 => '1', others => '0');
             else
                 COUNTER_SEG <= COUNTER_SEG_COMB;
-            end if;      
+            end if;
         end if;
     end process;
     
     COMP_ONE_SEG <= '1' when COUNTER_SEG = 100_000_000 else '0';
     COUNTER_SEG_COMB <= COUNTER_SEG + 1;
+    
+    OR_RESET_ONE_SEG <= COMP_ONE_SEG OR RESET;
 
     LED_SEG_PROCESS : process(LOCAL_CLOCK)
     begin
@@ -131,7 +134,7 @@ begin
     u_PULSE_COUNTER_0 : entity work.contador(Behavioral)
         port map(
             LOCAL_CLOCK => LOCAL_CLOCK,
-            RESET       => COMP_ONE_SEG,
+            RESET       => OR_RESET_ONE_SEG, -- COMP_ONE_SEG,
             PULSE       => SMA_INPUT(0),
             COUNTS      => PULSE_COUNTER(0).value
         );
@@ -139,7 +142,7 @@ begin
     u_PULSE_COUNTER_1 : entity work.contador(Behavioral)
         port map(
             LOCAL_CLOCK => LOCAL_CLOCK,
-            RESET       => COMP_ONE_SEG,
+            RESET       => OR_RESET_ONE_SEG, -- COMP_ONE_SEG,
             PULSE       => SMA_INPUT(1),
             COUNTS      => PULSE_COUNTER(1).value
         );
@@ -147,7 +150,7 @@ begin
     u_PULSE_COUNTER_2 : entity work.contador(Behavioral)
         port map(
             LOCAL_CLOCK => LOCAL_CLOCK,
-            RESET       => COMP_ONE_SEG,
+            RESET       => OR_RESET_ONE_SEG, -- COMP_ONE_SEG,
             PULSE       => SMA_INPUT(2),
             COUNTS      => PULSE_COUNTER(2).value
         );
@@ -155,7 +158,7 @@ begin
     u_PULSE_COUNTER_3 : entity work.contador(Behavioral)
         port map(
             LOCAL_CLOCK => LOCAL_CLOCK,
-            RESET       => COMP_ONE_SEG,
+            RESET       => OR_RESET_ONE_SEG, -- COMP_ONE_SEG,
             PULSE       => SMA_INPUT(3),
             COUNTS      => PULSE_COUNTER(3).value
         );
@@ -170,7 +173,7 @@ begin
             end if;
         end if;
     end process;
-    
+
     -- DAC_CTRL vem da interface Python e pode assumir os seguintes valores:
     --   0 - INDEPENDENT  => saída sempre é o valor que está na interface gráfica (DAC_VALUE_LOW)
     --   1 - COUNTS A     => dependendo do valor de SMA_INPUT(0) a saída será DAC_VALUE_LOW ou DAC_VALUE_HIGH

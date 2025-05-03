@@ -106,7 +106,7 @@ class ui_Stanford(QtWidgets.QWidget):
         widgetName = ["btnConnect", "btnUpdate", "cbxDevices", "ledConnected",
                       "Trigger", "Burst", "Status", "ChAB", "ChCD", "ChEF", "ChGH"]
 
-        self._widgets = Dummy("Stanford")        
+        self._widgets = Dummy("Stanford")
         for i in widgetName:
             widget = getattr(self, i)
             setattr(self._widgets, i, widget)
@@ -202,7 +202,7 @@ class ui_Stanford(QtWidgets.QWidget):
             QtWidgets.QMessageBox.critical(self, "Connect to Stanford",
                                            "<b>Could not connect to this device..</b><p>Maybe it is not an Stanford DG645.</p><p>Press F5 to update the list of GPIB devices..</p>", QtWidgets.QMessageBox.StandardButton.Ok, QtWidgets.QMessageBox.StandardButton.Ok)
         else:
-            logging.info(f"Stanford DG645 connected to {self.address}")
+            logging.info(f"Stanford DG645 connected at {self.address}")
             self.ledConnected.setState(True)
             self.setControlsState(True)
 
@@ -403,19 +403,19 @@ class ui_Stanford(QtWidgets.QWidget):
         # Ensures all widgets are mapped correctly
         self.mapVariables()
 
-        # Set default values for each widget group
-        for group_name, group_widgets in self._widgets.__dict__.items():
-            if isinstance(group_widgets, dict):
-                for widget_name, widget in group_widgets.items():
-                    # Set default values according to widget type
-                    if isinstance(widget, QtWidgets.QComboBox):
-                        widget.setCurrentIndex(0)  # Assume the first item is the default value
-                    elif isinstance(widget, (QtWidgets.QSpinBox, QtWidgets.QDoubleSpinBox)):
-                        widget.setValue(0)  # General default for SpinBoxes
-                    elif isinstance(widget, QtWidgets.QLineEdit):
-                        widget.setText("")  # Default for LineEdit
-                    elif isinstance(widget, QtWidgets.QRadioButton):
-                        widget.setChecked(False)  # Deselect all RadioButtons
+        # # Set default values for each widget group
+        # for group_name, group_widgets in self._widgets.__dict__.items():
+        #     if isinstance(group_widgets, dict):
+        #         for widget_name, widget in group_widgets.items():
+        #             # Set default values according to widget type
+        #             if isinstance(widget, QtWidgets.QComboBox):
+        #                 widget.setCurrentIndex(0)  # Assume the first item is the default value
+        #             elif isinstance(widget, (QtWidgets.QSpinBox, QtWidgets.QDoubleSpinBox)):
+        #                 widget.setValue(0)  # General default for SpinBoxes
+        #             elif isinstance(widget, QtWidgets.QLineEdit):
+        #                 widget.setText("")  # Default for LineEdit
+        #             elif isinstance(widget, QtWidgets.QRadioButton):
+        #                 widget.setChecked(False)  # Deselect all RadioButtons
 
 
     def save_settings(self):

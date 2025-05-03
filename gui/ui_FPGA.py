@@ -4,6 +4,8 @@ import time
 import logging
 import datetime
 
+import pyqtgraph as pg
+
 from PyQt5 import QtCore, QtGui, QtWidgets, uic
 
 from core.containers import Dummy
@@ -33,6 +35,9 @@ class ui_FPGA(QtWidgets.QWidget):
 
         # disable all controls
         self.setControlsState(False)
+
+        # 
+        self.criaPyqtgraph()
 
     def mapVariables(self):
         self.Counts = { "CountsA": self.CountsA, "CountsB": self.CountsB, "CountsC": self.CountsC, "CountsD": self.CountsD }
@@ -66,6 +71,30 @@ class ui_FPGA(QtWidgets.QWidget):
         for i in range(1, 4):
             groupBox = getattr(self, f"groupBox_{i}")
             groupBox.setEnabled(status)
+
+    def criaPyqtgraph(self):
+        self.plot_x = []
+        self.plot_y1 = []
+        self.plot_y2 = []
+        self.plot_y3 = []
+        self.plot_y4 = []
+        # pyqtgraph
+        self.plot_graph = pg.PlotWidget()
+        color = self.palette().color(QtGui.QPalette.Window)
+        self.plot_graph.setBackground(color)
+        self.plot_graph.showAxes(True)
+        self.plot_graph.setDefaultPadding(0)
+        self.plot_graph.setContentsMargins(0, 0, 0, 0)
+        self.plot_graph.showGrid(True, True, 0.1)
+        self.plot_graph.addLegend()
+        #self.plot_graph.setBackground("w")
+        self.plot_graph.setBackground(QtGui.QColor(0, 0, 0, 128))
+        self.plot1 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y1, pen='r', name='A')
+        self.plot2 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y2, pen='g', name='B')
+        self.plot3 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y3, pen='b', name='C')
+        self.plot4 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y4, pen='w', name='D')
+        # add to layout
+        self.layout().addWidget(self.plot_graph, 0, 1, 4, 1)
 
     # -------------------------------------------------------------------------
     # Class Logic
@@ -163,6 +192,7 @@ class ui_FPGA(QtWidgets.QWidget):
             self.thread.start()
             # Worker connect signals and slots
             self.worker.status.connect(self.cmdMedidaAtualizaValorMod)
+            self.worker.plotdata.connect(self.cmdPlotData)
             self.thread.finished.connect(self.eventFinish)
         else:
             obj.setText("&Start")
@@ -186,14 +216,23 @@ class ui_FPGA(QtWidgets.QWidget):
 
 
     def cmdMedidaAtualizaValorMod(self, v:int):
-        self.DacValueHigh.setValue(v)
+        if self.cbDacCTRL.currentIndex() == 0:
+            self.DacValueLow.setValue(v)
+        else:
+            self.DacValueHigh.setValue(v)
 
+    def cmdPlotData(self, data):
+        self.plot1.setData(x=data['x'], y=data['y1'])
+        self.plot2.setData(x=data['x'], y=data['y2'])
+        self.plot3.setData(x=data['x'], y=data['y3'])
+        self.plot4.setData(x=data['x'], y=data['y4'])
 
 
 class Worker(QtCore.QObject):
     finished = QtCore.pyqtSignal() # signal <---
     exit = QtCore.pyqtSignal() # slot --->
     status = QtCore.pyqtSignal(int) # signal <---
+    plotdata = QtCore.pyqtSignal(object) # signal <---
 
     def __init__(self, fpga, dacStep, timeStep, mode, valueLow, valueHigh):
         super().__init__()
@@ -221,6 +260,8 @@ class Worker(QtCore.QObject):
 
         self.actualValue = 0
 
+        self.data = {'x':[], 'y1':[], 'y2':[], 'y3':[], 'y4':[]}
+
         with open(self.filename, "w") as self.file:
             self.file.write("#Tensão de Repouso;Tensão de Modulação;Contagens A;Contagens B;Contagens C;Contagens D\n")
             while True:
@@ -234,10 +275,15 @@ class Worker(QtCore.QObject):
 
     def fazMedida(self):
         self.status.emit( int(self.actualValue) )
-        dacValue = self.valueLow + (self.actualValue << 12) + (self.mode << 24)
+        if self.mode == 0:
+            dacValue = self.actualValue + (self.actualValue << 12) + (self.mode << 24)
+        else:
+            dacValue = self.valueLow + (self.actualValue << 12) + (self.mode << 24)
         self.fpga.SetDAC(dacValue)
         time.sleep(0.1)
         total = [0, 0, 0, 0]
+
+        self.data['x'].append(self.actualValue)
 
         for i in range(self.timeStep):
             if self._exit:
@@ -246,7 +292,12 @@ class Worker(QtCore.QObject):
             c = self.fpga.GetCounts()
             for j in range(4):
                 total[j] += int( c[j] )
+                varDict = self.data.get(f"y{j+1}")
+                varDict.append(c[j])
 
         self.file.write(f"{self.valueLow:4d};{self.actualValue:4d};{total[0]/self.timeStep:.2f};{total[1]/self.timeStep:.2f};{total[2]/self.timeStep:.2f};{total[3]/self.timeStep:.2f}\n")
         self.file.flush()
         self.actualValue += self.dacStep
+
+        self.plotdata.emit(self.data)
+
