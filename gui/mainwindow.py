@@ -18,6 +18,7 @@ from gui.ui_ILX import ui_ILX
 from gui.ui_FPGA import ui_FPGA
 from gui.ui_Stanford import ui_Stanford
 from gui.ui_OSA import ui_OSA
+from gui.ui_Learning import ui_Learning
 
 class MainWindow(QtWidgets.QMainWindow):
     companyName = appinfo.__companyName__
@@ -121,6 +122,12 @@ class MainWindow(QtWidgets.QMainWindow):
         self.stackedWidget.addWidget(self.myApp.OSA)
         sideBarButton = self.myApp.sideBar.addButton("OSA", "OSA", "ic_fluent_bezier_curve_square_20_regular.svg", self.myApp.sideBar.iconColor, True, True, False)
         sideBarButton.toggled.connect( lambda : self.showCenterWidget(self.myApp.OSA) )
+
+        # Learning
+        self.myApp.Learning = ui_Learning(self, "Learning")
+        self.stackedWidget.addWidget(self.myApp.Learning)
+        sideBarButton = self.myApp.sideBar.addButton("Learning", "Learning", "ic_fluent_info_48_regular.svg", self.myApp.sideBar.iconColor, True, True, False)
+        sideBarButton.toggled.connect( lambda : self.showCenterWidget(self.myApp.Learning) )
 
         # add more buttons
         # add more buttons

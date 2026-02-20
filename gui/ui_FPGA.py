@@ -22,6 +22,7 @@ class ui_FPGA(QtWidgets.QWidget):
         self.name = name
 
         uic.loadUi("gui/ui/FPGA.ui", self)
+        self._applyVisualTheme()
 
         # Variables
         self.mapVariables()
@@ -48,6 +49,65 @@ class ui_FPGA(QtWidgets.QWidget):
         for i in vars:
             widget = getattr(self, i)
             setattr(self._widgets, i, widget)
+
+    def _applyVisualTheme(self):
+        self.setObjectName("FPGAView")
+        self.setAttribute(QtCore.Qt.WA_StyledBackground, True)
+        self.setStyleSheet(
+            "QWidget#FPGAView {"
+            "background: qlineargradient(x1:0, y1:0, x2:1, y2:1,"
+            "stop:0 rgba(2,12,24,255), stop:0.45 rgba(4,22,42,255), stop:1 rgba(2,10,20,255));"
+            "}"
+            "QGroupBox {"
+            "border: 1px solid rgba(34, 116, 158, 170);"
+            "border-radius: 10px;"
+            "margin-top: 10px;"
+            "padding-top: 10px;"
+            "background: rgba(5, 18, 31, 170);"
+            "color: rgba(200, 241, 255, 220);"
+            "font-weight: 600;"
+            "}"
+            "QGroupBox::title {"
+            "subcontrol-origin: margin;"
+            "left: 10px;"
+            "padding: 0 6px;"
+            "color: rgba(118, 205, 255, 235);"
+            "}"
+            "QPushButton {"
+            "background: rgba(9, 31, 49, 220);"
+            "border: 1px solid rgba(47, 150, 205, 190);"
+            "border-radius: 8px;"
+            "padding: 5px 10px;"
+            "color: rgba(214, 248, 255, 240);"
+            "}"
+            "QPushButton:hover {"
+            "background: rgba(14, 43, 66, 235);"
+            "border: 1px solid rgba(88, 210, 255, 235);"
+            "}"
+            "QPushButton:pressed {"
+            "background: rgba(8, 24, 36, 245);"
+            "}"
+            "QLabel {"
+            "color: rgba(205, 240, 255, 225);"
+            "background: transparent;"
+            "}"
+            "QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox {"
+            "background: rgba(7, 23, 36, 225);"
+            "border: 1px solid rgba(39, 123, 167, 190);"
+            "border-radius: 6px;"
+            "padding: 4px 6px;"
+            "color: rgba(216, 248, 255, 240);"
+            "selection-background-color: rgba(44, 154, 211, 220);"
+            "}"
+            "QLineEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QComboBox:focus {"
+            "border: 1px solid rgba(74, 222, 255, 245);"
+            "}"
+            "QComboBox QAbstractItemView {"
+            "background: rgba(8, 24, 38, 245);"
+            "border: 1px solid rgba(43, 133, 180, 220);"
+            "selection-background-color: rgba(17, 54, 80, 240);"
+            "}"
+        )
 
     def setupSettings(self):
         self.path = self.name.replace(" ", "").lower() + "/"
@@ -80,19 +140,16 @@ class ui_FPGA(QtWidgets.QWidget):
         self.plot_y4 = []
         # pyqtgraph
         self.plot_graph = pg.PlotWidget()
-        color = self.palette().color(QtGui.QPalette.Window)
-        self.plot_graph.setBackground(color)
+        self.plot_graph.setBackground(QtGui.QColor(2, 12, 24))
         self.plot_graph.showAxes(True)
         self.plot_graph.setDefaultPadding(0)
         self.plot_graph.setContentsMargins(0, 0, 0, 0)
-        self.plot_graph.showGrid(True, True, 0.1)
+        self.plot_graph.showGrid(True, True, 0.22)
         self.plot_graph.addLegend()
-        #self.plot_graph.setBackground("w")
-        self.plot_graph.setBackground(QtGui.QColor(0, 0, 0, 128))
-        self.plot1 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y1, pen='r', name='A')
-        self.plot2 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y2, pen='g', name='B')
-        self.plot3 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y3, pen='b', name='C')
-        self.plot4 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y4, pen='w', name='D')
+        self.plot1 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y1, pen=pg.mkPen("#35f2ff", width=2), name='A')
+        self.plot2 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y2, pen=pg.mkPen("#59ff9f", width=2), name='B')
+        self.plot3 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y3, pen=pg.mkPen("#6ea8ff", width=2), name='C')
+        self.plot4 = self.plot_graph.plot(x=self.plot_x, y=self.plot_y4, pen=pg.mkPen("#ff4bd8", width=2), name='D')
         # add to layout
         self.layout().addWidget(self.plot_graph, 0, 1, 4, 1)
 
